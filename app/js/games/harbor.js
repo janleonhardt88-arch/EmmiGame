@@ -47,21 +47,89 @@ const routeD = () => {
   for (let i = 1; i < PORTS.length; i++) pts.push(...(PORTS[i].via || []), [PORTS[i].x, PORTS[i].y]);
   return 'M' + pts.map((p) => p.join(' ')).join(' L');
 };
+// Kleine Textversätze, damit kein Hafenname abgeschnitten oder überdeckt wird (Punkte bleiben exakt auf p.x/p.y)
+const PORT_LBL = {
+  hamburg: [2.5, -2.7, 'middle'],
+  amsterdam: [-1, -2.7, 'middle'],
+  lisboa: [0, -3.5, 'middle'],
+  funchal: [-2.8, -3.1, 'start'],
+  barcelona: [-3.4, -2.6, 'middle'],
+  marseille: [-1.4, -2.7, 'middle'],
+  genova: [2.4, -2.6, 'middle'],
+  athina: [0, -2.8, 'middle'],
+};
+// Kleines gezeichnetes Schiffchen für die Seekarte (Mitte bei 0/0)
+const CHART_SHIP = `
+  <path d="M-4.6 1.5 Q-2.2 .8 0 1.5 T4.6 1.5" fill="none" stroke="#fff" stroke-width=".75" stroke-linecap="round" opacity=".9"/>
+  <rect x="-1.2" y="-3.3" width="1.7" height="1.9" rx=".4" fill="#ffd23b" stroke="#c98500" stroke-width=".35"/>
+  <rect x="-1.2" y="-3.3" width="1.7" height=".55" rx=".2" fill="#3a2a35"/>
+  <rect x="-2.4" y="-2.1" width="4.8" height="1.8" rx=".7" fill="#fffdf8" stroke="#9aa4bd" stroke-width=".38"/>
+  <circle cx="-1.1" cy="-1.2" r=".42" fill="#4fb3ff"/><circle cx="0" cy="-1.2" r=".42" fill="#4fb3ff"/><circle cx="1.1" cy="-1.2" r=".42" fill="#4fb3ff"/>
+  <path d="M-4 -.4 L4.2 -.4 C3.9 1.1 3 1.6 1.8 1.6 L-2.4 1.6 C-3.4 1.6 -3.9 1 -4 -.4Z" fill="#ff5a66" stroke="#c43440" stroke-width=".42" stroke-linejoin="round"/>
+  <path d="M-3.5 .1 H3.8" stroke="#fff" stroke-width=".42" stroke-linecap="round" opacity=".88"/>`;
 function chart(pos, shipAt) {
   const [sx, sy] = shipAt || [PORTS[pos].x, PORTS[pos].y];
   return art.svg(`
-    <rect width="100" height="70" rx="4" fill="#9fd8ff"/>
-    ${LAND.map((d) => `<path d="${d}" fill="#f6e7bf" stroke="#d9bf86" stroke-width=".6" stroke-linejoin="round"/>`).join('')}
-    <path d="${routeD()}" fill="none" stroke="#ff7eb6" stroke-width=".9" stroke-dasharray="1.6 1.6" stroke-linecap="round"/>
-    ${PORTS.map((p, i) => `<g class="cport ${i <= pos ? 'been' : ''}">
-      ${p.id === 'funchal' ? `<ellipse cx="${p.x}" cy="${p.y}" rx="3" ry="2" fill="#f6e7bf" stroke="#d9bf86" stroke-width=".5"/>` : ''}
-      <circle cx="${p.x}" cy="${p.y}" r="1.6" fill="${i <= pos ? '#ff5a7a' : '#fff'}" stroke="#7a4a2c" stroke-width=".5"/>
-      <text x="${p.x}" y="${p.y - 2.6}" text-anchor="middle" font-size="3" font-weight="800" fill="#3a2a35" font-family="Nunito, sans-serif">${p.de}</text></g>`).join('')}
-    <text x="6" y="66" font-size="3" fill="#2f66a8" font-style="italic" font-family="Nunito, sans-serif">Atlantik</text>
-    <text x="54" y="63" font-size="3" fill="#2f66a8" font-style="italic" font-family="Nunito, sans-serif">Mittelmeer</text>
-    <text x="40" y="8" font-size="3" fill="#2f66a8" font-style="italic" font-family="Nunito, sans-serif">Nordsee</text>
-    <g id="chart-ship" transform="translate(${sx} ${sy})"><text x="0" y="1.5" text-anchor="middle" font-size="7">🚢</text></g>
-    <g transform="translate(92 12)"><circle r="5" fill="#fff" stroke="#d9bf86" stroke-width=".5"/><path d="M0 -4 L1.2 0 L0 4 L-1.2 0Z" fill="#ff5a5a"/><text y="-5.6" text-anchor="middle" font-size="2.6" font-weight="800" fill="#3a2a35">N</text></g>`,
+    <defs>
+      <linearGradient id="harbor-sea" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#b4e7ff"/>
+        <stop offset=".55" stop-color="#7ecaf7"/>
+        <stop offset="1" stop-color="#58b0ea"/>
+      </linearGradient>
+      <linearGradient id="harbor-land" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fbf0cc"/>
+        <stop offset="1" stop-color="#efd69e"/>
+      </linearGradient>
+    </defs>
+    <rect width="100" height="70" rx="4" fill="url(#harbor-sea)"/>
+    <g stroke="#fff" stroke-width=".28" stroke-dasharray="1.4 1.6" opacity=".42">
+      <path d="M0 18 H100 M0 36 H100 M0 54 H100 M25 0 V70 M50 0 V70 M75 0 V70"/>
+    </g>
+    <g fill="none" stroke="#d8f4ff" stroke-width=".55" stroke-linecap="round" opacity=".68">
+      <path d="M7 22 Q10 20.6 13 22 T19 22"/>
+      <path d="M18 35 Q20.5 33.8 23 35 T28 35"/>
+      <path d="M14 61 Q17 59.6 20 61 T26 61"/>
+      <path d="M59 57 Q61.5 55.8 64 57 T69 57"/>
+      <path d="M40 13 Q42 12 44 13 T48 13"/>
+    </g>
+    <g transform="translate(20 26)" opacity=".55">
+      <path d="M-3 .8 C-2.5 -1 1 -1.2 2.4 .4 L3.7 -.6 L3.3 .8 L4 1.6 L2.4 1.1 C.8 1.5 -1.8 1.5 -3 .8Z" fill="#4692cf"/>
+      <path d="M-.4 -.8 Q-.8 -2.1 -1.5 -1.9 M-.1 -.8 Q.4 -2 1 -1.8" stroke="#fff" stroke-width=".35" fill="none" stroke-linecap="round"/>
+    </g>
+    ${LAND.map((d) => `<path d="${d}" fill="none" stroke="#c8f0ff" stroke-width="2.1" stroke-linejoin="round" opacity=".75"/>`).join('')}
+    ${LAND.map((d) => `<path d="${d}" fill="url(#harbor-land)" stroke="#cfa866" stroke-width=".75" stroke-linejoin="round"/>`).join('')}
+    <path d="M48 25 Q54 22 61 24 M65 18 Q74 15 84 19 M22 39 Q27 37 32 39" fill="none" stroke="#c9b87a" stroke-width=".5" stroke-linecap="round" opacity=".45"/>
+    <path d="${routeD()}" fill="none" stroke="#fff" stroke-width="1.65" stroke-dasharray="1.8 1.8" stroke-linecap="round" opacity=".7"/>
+    <path d="${routeD()}" fill="none" stroke="#ff66a8" stroke-width=".95" stroke-dasharray="1.8 1.8" stroke-linecap="round"/>
+    ${PORTS.map((p, i) => {
+      const [dx, dy, anc] = PORT_LBL[p.id] || [0, -2.7, 'middle'];
+      const been = i <= pos;
+      return `<g class="cport ${been ? 'been' : ''}">
+      ${p.id === 'funchal' ? `<ellipse cx="${p.x}" cy="${p.y}" rx="3.4" ry="2.4" fill="#c8f0ff" opacity=".8"/><ellipse cx="${p.x}" cy="${p.y}" rx="2.8" ry="1.9" fill="url(#harbor-land)" stroke="#cfa866" stroke-width=".6"/>` : ''}
+      <circle cx="${p.x}" cy="${p.y}" r="1.85" fill="${been ? '#ff5a7a' : '#fffdf8'}" stroke="${been ? '#b82e4d' : '#7a5230'}" stroke-width=".55"/>
+      <circle cx="${p.x}" cy="${p.y}" r=".65" fill="${been ? '#ffe27a' : '#9b7bff'}"/>
+      <text x="${p.x + dx}" y="${p.y + dy}" text-anchor="${anc}" font-size="3" font-weight="800" fill="#3a2a35" stroke="#fffaf0" stroke-width="1.15" paint-order="stroke" stroke-linejoin="round" font-family="Nunito, sans-serif">${p.de}</text></g>`;
+    }).join('')}
+    <text x="11" y="66.5" font-size="2.9" font-weight="700" fill="#235c9c" stroke="#cceeff" stroke-width=".7" paint-order="stroke" font-style="italic" font-family="Nunito, sans-serif">Atlantik</text>
+    <text x="53" y="64.5" font-size="2.9" font-weight="700" fill="#235c9c" stroke="#cceeff" stroke-width=".7" paint-order="stroke" font-style="italic" font-family="Nunito, sans-serif">Mittelmeer</text>
+    <text x="39" y="7.5" font-size="2.9" font-weight="700" fill="#235c9c" stroke="#cceeff" stroke-width=".7" paint-order="stroke" font-style="italic" font-family="Nunito, sans-serif">Nordsee</text>
+    <g id="chart-ship" transform="translate(${sx} ${sy})">${CHART_SHIP}</g>
+    <g transform="translate(91 12.8)">
+      <circle r="6" fill="#fffaf0" stroke="#cfa45c" stroke-width=".7"/>
+      <circle r="4.9" fill="none" stroke="#ead3a2" stroke-width=".35"/>
+      <path d="M-2.7 -2.7 L0 -.9 L2.7 -2.7 L.9 0 L2.7 2.7 L0 .9 L-2.7 2.7 L-.9 0Z" fill="#ffd23b" stroke="#d49400" stroke-width=".25" stroke-linejoin="round"/>
+      <path d="M0 -4.8 L1.2 0 L0 4.8 L-1.2 0Z" fill="#9b7bff" stroke="#5d42b8" stroke-width=".25" stroke-linejoin="round"/>
+      <path d="M-4.8 0 L0 -1.2 L4.8 0 L0 1.2Z" fill="#9b7bff" stroke="#5d42b8" stroke-width=".25" stroke-linejoin="round"/>
+      <path d="M0 -4.9 L1.3 0 L0 -.3 L-1.3 0Z" fill="#ff5a66" stroke="#b82e3c" stroke-width=".25" stroke-linejoin="round"/>
+      <path d="M0 -4.9 L1.3 0 L0 -.3Z" fill="#e03a48"/>
+      <circle r="1" fill="#ffd23b" stroke="#a66e00" stroke-width=".25"/>
+      <circle cx="-.25" cy="-.25" r=".35" fill="#fff" opacity=".85"/>
+      <text y="-6.6" text-anchor="middle" font-size="2.7" font-weight="900" fill="#c43440" stroke="#fffaf0" stroke-width=".7" paint-order="stroke" font-family="Nunito, sans-serif">N</text>
+      <text y="8.4" text-anchor="middle" font-size="2.1" font-weight="800" fill="#5e4b61" stroke="#fffaf0" stroke-width=".6" paint-order="stroke" font-family="Nunito, sans-serif">S</text>
+      <text x="7.4" y=".8" text-anchor="middle" font-size="2.1" font-weight="800" fill="#5e4b61" stroke="#fffaf0" stroke-width=".6" paint-order="stroke" font-family="Nunito, sans-serif">O</text>
+      <text x="-7.6" y=".8" text-anchor="middle" font-size="2.1" font-weight="800" fill="#5e4b61" stroke="#fffaf0" stroke-width=".6" paint-order="stroke" font-family="Nunito, sans-serif">W</text>
+    </g>
+    <rect x=".6" y=".6" width="98.8" height="68.8" rx="3.5" fill="none" stroke="#fffaf0" stroke-width=".65" opacity=".7"/>`,
   { vb: '0 0 100 70' });
 }
 

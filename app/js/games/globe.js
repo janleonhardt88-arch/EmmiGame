@@ -33,10 +33,20 @@ const top = () => `<div class="wood-bar"><span>🛂 <b>${Object.keys(state.stamp
 const bg = '<div class="globe-bg"></div>';
 
 // Kleines Flugzeug, zeigt nach rechts
-const PLANE = `<g class="plane-ico"><path d="M-6 -.9 L4 -.9 Q7 0 4 .9 L-6 .9Z" fill="#fff" stroke="#3a2a35" stroke-width=".35"/>
-  <path d="M-1 -.6 L-3.4 -4.2 L-1.6 -4.2 L2 -.6Z M-1 .6 L-3.4 4.2 L-1.6 4.2 L2 .6Z" fill="#ff7eb6" stroke="#3a2a35" stroke-width=".3"/>
-  <path d="M-5.6 -.6 L-7 -2.6 L-6 -2.6 L-4.2 -.6Z M-5.6 .6 L-7 2.6 L-6 2.6 L-4.2 .6Z" fill="#ff7eb6" stroke="#3a2a35" stroke-width=".3"/>
-  <circle cx="2.4" cy="0" r=".45" fill="#7cc8ff"/><circle cx=".8" cy="0" r=".45" fill="#7cc8ff"/><circle cx="-.8" cy="0" r=".45" fill="#7cc8ff"/></g>`;
+const PLANE = `<g class="plane-ico">
+  <path d="M-1.2 -.9 L-4 -5.1 Q-3.2 -5.8 -1.8 -5.2 L2.5 -.9Z M-1.2 .9 L-4 5.1 Q-3.2 5.8 -1.8 5.2 L2.5 .9Z" fill="#ff7eb6" stroke="#c93d7d" stroke-width=".36" stroke-linejoin="round"/>
+  <path d="M-2.2 -4.7 L-3.6 -4.9 L-1.4 -1.2 L-.4 -1.2Z M-2.2 4.7 L-3.6 4.9 L-1.4 1.2 L-.4 1.2Z" fill="#ffd23b"/>
+  <path d="M-5.4 -.7 L-7.4 -3 Q-6.8 -3.4 -5.8 -3 L-3.6 -.7Z M-5.4 .7 L-7.4 3 Q-6.8 3.4 -5.8 3 L-3.6 .7Z" fill="#ff7eb6" stroke="#c93d7d" stroke-width=".34" stroke-linejoin="round"/>
+  <path d="M-6.4 -.9 L3.8 -1.3 C6.2 -1.2 7.4 -.5 7.4 0 C7.4 .5 6.2 1.2 3.8 1.3 L-6.4 .9 Q-7.2 0 -6.4 -.9Z" fill="#fffdf8" stroke="#6f607a" stroke-width=".38" stroke-linejoin="round"/>
+  <path d="M-6.2 .2 L4.2 .4 C5.8 .4 6.8 .2 7.2 0 C6.9 .6 5.6 1.1 3.8 1.2 L-6.2 .8Z" fill="#e6deef"/>
+  <path d="M-5.6 0 L3.4 0" stroke="#ff7eb6" stroke-width=".42" stroke-linecap="round"/>
+  <path d="M3.6 -.9 C4.8 -.9 5.5 -.4 5.5 0 C5.5 .4 4.8 .9 3.6 .9 C4.1 .4 4.1 -.4 3.6 -.9Z" fill="#4fb3ff" stroke="#2c7ec4" stroke-width=".24"/>
+  <circle cx="2" cy="-.05" r=".48" fill="#7cc8ff" stroke="#3b8fd6" stroke-width=".16"/>
+  <circle cx=".4" cy="-.05" r=".48" fill="#7cc8ff" stroke="#3b8fd6" stroke-width=".16"/>
+  <circle cx="-1.2" cy="-.05" r=".48" fill="#7cc8ff" stroke="#3b8fd6" stroke-width=".16"/>
+  <circle cx="-2.8" cy="-.05" r=".48" fill="#7cc8ff" stroke="#3b8fd6" stroke-width=".16"/>
+  <path d="M-4.6 -.75 H2.8" stroke="#fff" stroke-width=".32" stroke-linecap="round" opacity=".85"/>
+</g>`;
 
 function mapSvg({ fly = false } = {}) {
   const [vx, vy, vw, vh] = VIEWS[view];
@@ -45,25 +55,72 @@ function mapSvg({ fly = false } = {}) {
   const pin = (c) => {
     const [x, y] = XY(c.id);
     const done = state.stamps[c.id];
-    return `<g class="pin ${done ? 'done' : ''} ${c.id === here() ? 'here' : ''}" ${fly ? '' : `data-act="globe-pick" data-id="${c.id}"`} transform="translate(${x} ${y}) scale(${k})">
-      <circle r="4.6" fill="${c.id === here() ? '#ff7eb6' : done ? '#ffd23b' : '#fff'}" stroke="#3a2a35" stroke-width=".5"/>
-      <text y="1.9" text-anchor="middle" font-size="5.4">${c.flag}</text>
-      ${done ? '<circle cx="3.6" cy="-3.4" r="1.7" fill="#62cc5c" stroke="#fff" stroke-width=".4"/><path d="M2.8 -3.4 L3.4 -2.7 L4.4 -4" stroke="#fff" stroke-width=".55" fill="none"/>' : ''}
+    const isHere = c.id === here();
+    const fill = isHere ? '#ff7eb6' : done ? '#ffd954' : '#fffdf8';
+    const stroke = isHere ? '#c93877' : done ? '#d48d00' : '#5f83a8';
+    return `<g class="pin ${done ? 'done' : ''} ${isHere ? 'here' : ''}" ${fly ? '' : `data-act="globe-pick" data-id="${c.id}"`} transform="translate(${x} ${y}) scale(${k})">
+      <circle r="4.8" fill="${fill}" stroke="${stroke}" stroke-width=".62"/>
+      <path d="M-1.5 4.4 L0 6.3 L1.5 4.4Z" fill="${fill}" stroke="${stroke}" stroke-width=".42" stroke-linejoin="round"/>
+      <circle r="4.1" fill="${fill}"/>
+      <path d="M-2.7 -2.6 A3.7 3.7 0 0 1 2.2 -3" fill="none" stroke="#fff" stroke-width=".65" stroke-linecap="round" opacity=".75"/>
+      <text y="1.85" text-anchor="middle" font-size="5.2">${c.flag}</text>
+      ${done ? '<circle cx="3.7" cy="-3.5" r="1.95" fill="#62cc5c" stroke="#fff" stroke-width=".48"/><path d="M2.8 -3.5 L3.5 -2.75 L4.65 -4.15" stroke="#fff" stroke-width=".62" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' : ''}
     </g>`;
   };
   const eu = view === 'world' ? `<g class="pin cluster" ${fly ? '' : 'data-act="globe-view" data-v="europe"'} transform="translate(193 38) scale(${k})">
-      <rect x="-14.5" y="-5.6" width="29" height="11.2" rx="5.6" fill="#9b7bff" stroke="#fff" stroke-width=".7"/>
-      <text y="1.9" text-anchor="middle" font-size="4.6" font-weight="800" fill="#fff" font-family="Nunito, sans-serif">Europa 🔍</text></g>` : '';
-  const shapes = Object.entries(SHAPES).map(([id, d]) => (state.stamps[id] || id === here()
-    ? `<path d="${d}" fill="${id === here() ? '#ffb8d6' : '#ffe27a'}" stroke="#e6a100" stroke-width="${0.25 * vw / 72}"/>` : '')).join('');
+      <rect x="-15.4" y="-6.2" width="30.8" height="12.4" rx="6.2" fill="#9b7bff" stroke="#fff" stroke-width=".85"/>
+      <rect x="-14.4" y="-5.2" width="28.8" height="10.4" rx="5.2" fill="none" stroke="#6845d6" stroke-width=".45" opacity=".7"/>
+      <path d="M-10.5 -4.2 H10.5" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".38"/>
+      <text x="-2.2" y="1.7" text-anchor="middle" font-size="4.7" font-weight="800" fill="#fff" font-family="Nunito, sans-serif">Europa</text>
+      <g transform="translate(9.4 -.3)"><circle r="2.2" fill="#d9f0ff" stroke="#fff" stroke-width=".65"/><path d="M1.6 1.6 L3.2 3.2" stroke="#fff" stroke-width=".85" stroke-linecap="round"/></g></g>` : '';
+  const shapes = Object.entries(SHAPES).map(([id, d]) => {
+    if (!state.stamps[id] && id !== here()) return '';
+    const isHere = id === here();
+    return `<path d="${d}" fill="${isHere ? '#ffa1ca' : '#ffe26e'}" stroke="${isHere ? '#d43d7e' : '#d98d00'}" stroke-width="${0.34 * vw / 72}" stroke-linejoin="round"/>`;
+  }).join('');
+  const grid = view === 'world'
+    ? `<g stroke="#fff" stroke-width=".45" opacity=".32" fill="none">
+        <path d="M0 90 H360" stroke-dasharray="3 2.5" stroke-width=".7" opacity=".75"/>
+        <path d="M0 45 H360 M0 135 H360 M60 0 V180 M120 0 V180 M180 0 V180 M240 0 V180 M300 0 V180" stroke-dasharray="2 3"/>
+      </g>
+      <g fill="none" stroke="#dbf5ff" stroke-width=".95" stroke-linecap="round" opacity=".55">
+        <path d="M22 80 Q28 77.5 34 80 T46 80"/>
+        <path d="M132 108 Q138 105.5 144 108 T156 108"/>
+        <path d="M242 126 Q248 123.5 254 126 T266 126"/>
+        <path d="M312 68 Q318 65.5 324 68 T336 68"/>
+      </g>
+      <g transform="translate(34 132)" opacity=".88">
+        <circle r="11" fill="#fffaf0" stroke="#cfa45c" stroke-width="1.1"/>
+        <circle r="8.8" fill="none" stroke="#ead3a2" stroke-width=".6"/>
+        <path d="M-4.6 -4.6 L0 -1.5 L4.6 -4.6 L1.5 0 L4.6 4.6 L0 1.5 L-4.6 4.6 L-1.5 0Z" fill="#ffd23b"/>
+        <path d="M0 -8.5 L2.1 0 L0 8.5 L-2.1 0Z M-8.5 0 L0 -2.1 L8.5 0 L0 2.1Z" fill="#9b7bff"/>
+        <path d="M0 -8.8 L2.2 0 L0 -.4 L-2.2 0Z" fill="#ff5a66"/>
+        <circle r="1.7" fill="#ffd23b" stroke="#b57a00" stroke-width=".45"/>
+        <text y="-12.4" text-anchor="middle" font-size="4.6" font-weight="900" fill="#fff" stroke="#3d7eb8" stroke-width="1.3" paint-order="stroke" font-family="Nunito, sans-serif">N</text>
+      </g>`
+    : `<g stroke="#fff" stroke-width=".18" stroke-dasharray="1 1.3" opacity=".35" fill="none">
+        <path d="M150 35 H230 M150 45 H230 M170 20 V60 M190 20 V60 M210 20 V60"/>
+      </g>`;
   return art.svg(`
-    <defs><radialGradient id="ocean" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#7cc4f2"/></radialGradient></defs>
-    <rect x="-20" y="-20" width="400" height="220" fill="url(#ocean)"/>
-    <path d="${LAND}" fill="#c9eba5" stroke="#8cc46a" stroke-width="${0.35 * vw / 120}" stroke-linejoin="round"/>
+    <defs>
+      <radialGradient id="globe-ocean" cx="50%" cy="40%" r="72%">
+        <stop offset="0" stop-color="#c9f0ff"/>
+        <stop offset=".55" stop-color="#87cef6"/>
+        <stop offset="1" stop-color="#5cb2ea"/>
+      </radialGradient>
+      <linearGradient id="globe-land" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cff0a5"/>
+        <stop offset="1" stop-color="#a8de7d"/>
+      </linearGradient>
+    </defs>
+    <rect x="-20" y="-20" width="400" height="220" fill="url(#globe-ocean)"/>
+    ${grid}
+    <path d="${LAND}" fill="none" stroke="#d8f6ff" stroke-width="${1.2 * vw / 120}" stroke-linejoin="round" opacity=".78"/>
+    <path d="${LAND}" fill="url(#globe-land)" stroke="#6cb558" stroke-width="${0.48 * vw / 120}" stroke-linejoin="round"/>
     ${shapes}
-    <path id="fly-trail" d="" fill="none" stroke="#ff5a7a" stroke-width="${vw / 260}" stroke-dasharray="${vw / 120} ${vw / 120}" stroke-linecap="round"/>
+    <path id="fly-trail" d="" fill="none" stroke="#ff5a7a" stroke-width="${vw / 220}" stroke-dasharray="${vw / 110} ${vw / 110}" stroke-linecap="round"/>
     ${pins.map(pin).join('')}${eu}
-    <g id="fly-plane" transform="translate(-50 -50)"><g transform="scale(${k * 1.2})">${PLANE}</g></g>`,
+    <g id="fly-plane" transform="translate(-50 -50)"><g transform="scale(${k * 1.25})">${PLANE}</g></g>`,
   { vb: VIEWS[view].join(' '), par: 'xMidYMid slice' });
 }
 

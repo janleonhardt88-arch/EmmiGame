@@ -184,23 +184,27 @@ export const CABIN = {
   plant: { ico: '🪴', de: 'die Pflanze', pt: 'a planta', en: 'plant', price: 6, x: 92, y: 76, s: 9 },
 };
 
+// Hilfsfunktion für gekachelte SVG-Muster (ohne Anführungszeichen, passend für style="background:...")
+const ctile = (w, h, body, bg = '', size = `${w}px ${h}px`) =>
+  `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`)}') 0 0 / ${size}${bg ? `, ${bg}` : ''}`;
+
 // Kabinenwände und -böden zum Aussuchen
 export const CABIN_WALLS = {
-  blue: { de: 'Blaue Planken', css: 'repeating-linear-gradient(90deg, #9fcfe8 0 46px, #8fc3de 46px 48px)' },
-  white: { de: 'Weißes Holz', css: 'repeating-linear-gradient(90deg, #fbf7f0 0 46px, #ece4d6 46px 48px)' },
-  waves: { de: 'Wellen', css: 'radial-gradient(circle at 50% 100%, transparent 38%, #bfe3f7 40% 48%, transparent 50%) 0 0 / 40px 22px, #e6f5fd' },
-  stripes: { de: 'Matrosenstreifen', css: 'repeating-linear-gradient(0deg, #ffffff 0 22px, #6f9fe0 22px 34px)' },
-  shells: { de: 'Muscheln', css: 'radial-gradient(circle, #ffc2dc 0 5px, transparent 6px) 0 0 / 36px 36px, radial-gradient(circle, #ffe7a8 0 4px, transparent 5px) 18px 18px / 36px 36px, #fff5f0' },
-  coral: { de: 'Korallenrot', css: 'repeating-linear-gradient(90deg, #ffb8a8 0 46px, #ffaa98 46px 48px)' },
-  night: { de: 'Nachtmeer', css: 'radial-gradient(circle, #fff6a0 0 2px, transparent 3px) 0 0 / 30px 30px, radial-gradient(circle, #fff 0 1.5px, transparent 2.5px) 15px 12px / 30px 30px, #2f4a8a' },
+  blue: { de: 'Blaue Planken', css: ctile(48, 48, '<path d="M47 0 V48" stroke="#7bb3d1" stroke-width="2"/><path d="M2 0 V48" stroke="#bce2f5" stroke-width="1.2" opacity=".7"/><path d="M16 0 Q19 24 16 48 M32 0 Q29 24 32 48" stroke="#8dc2de" stroke-width="1.1" fill="none" opacity=".6"/><circle cx="24" cy="12" r="1.2" fill="#6b9db8" opacity=".6"/>', '#9fd0e8') },
+  white: { de: 'Weißes Holz', css: ctile(48, 48, '<path d="M47 0 V48" stroke="#dfd5c3" stroke-width="2"/><path d="M2 0 V48" stroke="#fff" stroke-width="1.4"/><path d="M16 0 Q18 24 16 48 M33 0 Q30 24 33 48" stroke="#ece3d4" stroke-width="1.2" fill="none"/>', '#faf5ec') },
+  waves: { de: 'Wellen', css: ctile(44, 26, '<path d="M0 13 Q11 2 22 13 T44 13 V26 H0Z" fill="#c7e8fa"/><path d="M0 13 Q11 2 22 13 T44 13" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 26 Q11 15 22 26 T44 26" fill="none" stroke="#99d4f5" stroke-width="1.8"/>', '#e6f5fd') },
+  stripes: { de: 'Matrosenstreifen', css: ctile(40, 32, '<rect y="18" width="40" height="12" fill="#6899de"/><path d="M0 18 H40" stroke="#4f7fc4" stroke-width="1.2"/><path d="M0 30 H40" stroke="#99bff2" stroke-width="1.2"/>', '#fffdf8') },
+  shells: { de: 'Muscheln', css: ctile(48, 48, '<g transform="translate(13 14)"><path d="M-7 2 C-8 -5 8 -5 7 2 L4 6 H-4Z" fill="#ffa8d0" stroke="#d95c98" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3 V5 M-3.5 -2 L-1.8 5 M3.5 -2 L1.8 5" stroke="#fff" stroke-width=".9" opacity=".75"/></g><g transform="translate(36 36)"><path d="M-6.5 2 C-7.5 -4.5 7.5 -4.5 6.5 2 L3.5 5.5 H-3.5Z" fill="#ffe184" stroke="#d69c24" stroke-width="1" stroke-linejoin="round"/><path d="M0 -2.5 V4.5 M-3 -1.5 L-1.5 4.5 M3 -1.5 L1.5 4.5" stroke="#fff" stroke-width=".9" opacity=".75"/></g><circle cx="37" cy="12" r="2" fill="#bce6ff"/><circle cx="13" cy="38" r="1.8" fill="#ffd2e6"/>', '#fff6f0') },
+  coral: { de: 'Korallenrot', css: ctile(48, 48, '<path d="M47 0 V48" stroke="#e88d7c" stroke-width="2"/><path d="M2 0 V48" stroke="#ffd4ca" stroke-width="1.3" opacity=".75"/><path d="M16 0 Q19 24 16 48 M33 0 Q30 24 33 48" stroke="#f5a190" stroke-width="1.1" fill="none"/>', '#ffb7a7') },
+  night: { de: 'Nachtmeer', css: ctile(54, 54, '<path d="M14 7 L16 12 L21.2 12.4 L17.2 15.8 L18.5 21 L14 18.2 L9.5 21 L10.8 15.8 L6.8 12.4 L12 12Z" fill="#ffe47a" stroke="#d99a18" stroke-width=".7" stroke-linejoin="round"/><path d="M41 29 A6 6 0 1 1 35 38.5 A4.6 4.6 0 1 0 41 29Z" fill="#fff5b8"/><path d="M40 11 L41.2 14.3 L44.5 15.5 L41.2 16.7 L40 20 L38.8 16.7 L35.5 15.5 L38.8 14.3Z" fill="#fff" opacity=".88"/><circle cx="15" cy="40" r="1.6" fill="#9bc7ff"/><circle cx="29" cy="23" r="1.3" fill="#fff" opacity=".75"/>', 'linear-gradient(#243c78, #37579c)') },
 };
 export const CABIN_FLOORS = {
-  wood: { de: 'Holz', css: 'repeating-linear-gradient(90deg, #c99257 0 70px, #b47e45 70px 72px)' },
-  deck: { de: 'Schiffsdeck', css: 'repeating-linear-gradient(90deg, #e8c48e 0 40px, #8a5a2e 40px 42px)' },
-  sand: { de: 'Sand', css: 'radial-gradient(circle, #e0c287 0 1.5px, transparent 2.5px) 0 0 / 12px 12px, #f6e2b0' },
-  carpet: { de: 'Blauer Teppich', css: 'radial-gradient(circle, rgba(255,255,255,.25) 0 1px, transparent 2px) 0 0 / 10px 10px, #6f9fe0' },
-  pink: { de: 'Rosa Teppich', css: 'radial-gradient(circle, rgba(255,255,255,.3) 0 1px, transparent 2px) 0 0 / 10px 10px, #f7a9cb' },
-  tiles: { de: 'Fliesen', css: 'repeating-conic-gradient(#fff 0 25%, #cfe8f7 0 50%) 0 0 / 40px 40px' },
+  wood: { de: 'Holz', css: ctile(64, 40, '<rect width="32" height="40" fill="#cf975b"/><rect x="32" width="32" height="40" fill="#c48b4f"/><path d="M0 0 H64 M32 0 V40 M63.5 0 V40 M0 20 H32 M32 32 H64" stroke="#9e6933" stroke-width="1.5"/><path d="M8 8 Q16 12 24 8 M40 16 Q48 20 56 16" stroke="#b37c42" stroke-width="1.1" fill="none" opacity=".7"/>', '#c99257') },
+  deck: { de: 'Schiffsdeck', css: ctile(44, 44, '<rect width="44" height="44" fill="#e8c38c"/><path d="M42.5 0 V44 M0 22 H44" stroke="#7d4f26" stroke-width="2"/><path d="M2 0 V44" stroke="#f5dbb0" stroke-width="1.2" opacity=".7"/><circle cx="10" cy="4" r="1.4" fill="#7d4f26"/><circle cx="32" cy="4" r="1.4" fill="#7d4f26"/><circle cx="10" cy="26" r="1.4" fill="#7d4f26"/><circle cx="32" cy="26" r="1.4" fill="#7d4f26"/>', '#e8c48e') },
+  sand: { de: 'Sand', css: ctile(44, 36, '<circle cx="8" cy="10" r="1.5" fill="#dfb97a"/><circle cx="22" cy="6" r="1.1" fill="#fff" opacity=".7"/><circle cx="34" cy="14" r="1.6" fill="#d4ab6a"/><circle cx="14" cy="26" r="1.3" fill="#dfb97a"/><path d="M25 27 C24.5 23 31.5 23 31 27 L29.5 29 H26.5Z" fill="#ffb8d4" stroke="#d9729e" stroke-width=".7"/>', '#f6e2b0') },
+  carpet: { de: 'Blauer Teppich', css: ctile(28, 28, '<path d="M0 14 L14 0 L28 14 L14 28Z" fill="none" stroke="#96bcf0" stroke-width="1" opacity=".55"/><circle cx="14" cy="14" r="1.4" fill="#fff" opacity=".45"/>', '#6c9cde') },
+  pink: { de: 'Rosa Teppich', css: ctile(28, 28, '<path d="M0 14 L14 0 L28 14 L14 28Z" fill="none" stroke="#ffd2e7" stroke-width="1" opacity=".6"/><circle cx="14" cy="14" r="1.4" fill="#fff" opacity=".5"/>', '#f7a5c9') },
+  tiles: { de: 'Fliesen', css: ctile(40, 40, '<rect width="20" height="20" fill="#fffdf8"/><rect x="20" y="20" width="20" height="20" fill="#fffdf8"/><rect x="20" width="20" height="20" fill="#c7e6fa"/><rect y="20" width="20" height="20" fill="#c7e6fa"/><path d="M2 2 H18 M22 22 H38" stroke="#fff" stroke-width="1.2" opacity=".75"/><path d="M20 0 V40 M0 20 H40 M39.5 0 V40 M0 39.5 H40" stroke="#9ecae6" stroke-width="1"/>', '#e0f2fc') },
 };
 
 // Schiff bemalen

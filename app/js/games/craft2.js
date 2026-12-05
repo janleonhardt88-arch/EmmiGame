@@ -9,6 +9,7 @@ export { ORIGAMI };
 
 // ---------- Bügelperlen ----------
 const COL = { R: '#ff5a5a', P: '#ff8cc6', Y: '#ffd23b', G: '#62cc5c', V: '#9b7bff', B: '#8a5a2e', K: '#3a2a35', O: '#ff9a2e', W: '#ffffff', S: '#f3dfb8', L: '#fff1d6', D: '#a8703e', U: '#4fb3ff' };
+const COL_D = { R: '#c9343a', P: '#d64c93', Y: '#d49400', G: '#2f913a', V: '#6847d6', B: '#5e3818', K: '#1e141c', O: '#cc680e', W: '#b9afc6', S: '#c2a270', L: '#d6be86', D: '#6e4520', U: '#287ec7' };
 const NAMES = { R: 'Rot', P: 'Rosa', Y: 'Gelb', G: 'Grün', V: 'Lila', B: 'Braun', K: 'Schwarz', O: 'Orange', W: 'Weiß', S: 'Beige', L: 'Hellgelb', D: 'Dunkelbraun', U: 'Blau' };
 export const PICTURES = {
   heart: { de: 'Herz', rows: ['........', '.RR..RR.', 'RPRRRRPR', 'RRRRRRRR', '.RRRRRR.', '..RRRR..', '...RR...', '........'] },
@@ -48,15 +49,30 @@ function boardSvg(cells, { wrong = new Set(), small = false } = {}) {
   const s = 10;
   const dots = cells.map((c, i) => {
     const x = (i % N) * s + s / 2, y = Math.floor(i / N) * s + s / 2;
-    const fill = c === '.' ? '#f4eee8' : COL[c];
+    const empty = c === '.';
+    const fill = empty ? '#f2e6d5' : COL[c];
+    const dark = empty ? '#d6c4ab' : COL_D[c];
+    // Hinweis: <circle> muss erstes Kind von .bcell bleiben (CSS .bcell.flash circle:first-child)
     return `<g ${small ? '' : `data-act="sym-cell" data-cell="${i}"`} class="${small ? '' : isRight(i) ? 'bcell r' : 'bcell'}">
-      <circle cx="${x}" cy="${y}" r="${c === '.' ? 1.6 : 4.3}" fill="${fill}" stroke="${c === '.' ? '#e2d6c6' : 'rgba(0,0,0,.18)'}" stroke-width=".7"/>
-      ${c !== '.' ? `<circle cx="${x}" cy="${y}" r="1.4" fill="rgba(255,255,255,.55)"/>` : ''}
+      <circle cx="${x}" cy="${y}" r="${empty ? 1.8 : 4.35}" fill="${fill}" stroke="${dark}" stroke-width="${empty ? .65 : .78}"/>
+      ${empty
+        ? `<circle cx="${x - .48}" cy="${y - .48}" r=".52" fill="#fff" opacity=".82"/>`
+        : `<path d="M${x + 2.7} ${y + 1.8} A3.4 3.4 0 0 1 ${x - 2.1} ${y + 2.7}" fill="none" stroke="${dark}" stroke-width=".75" stroke-linecap="round" opacity=".32"/>
+           <path d="M${x - 2.6} ${y - 2.1} A3.3 3.3 0 0 1 ${x + 1.8} ${y - 2.8}" fill="none" stroke="#fff" stroke-width=".85" stroke-linecap="round" opacity=".68"/>
+           <circle cx="${x}" cy="${y}" r="1.48" fill="#fffaf2" stroke="${dark}" stroke-width=".42" opacity=".9"/>`}
       ${!small ? `<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" fill="transparent"/>` : ''}
-      ${wrong.has(i) ? `<circle cx="${x}" cy="${y}" r="4.8" fill="none" stroke="#ff2f5a" stroke-width="1.2" stroke-dasharray="2 1.4"/>` : ''}
+      ${wrong.has(i) ? `<circle cx="${x}" cy="${y}" r="4.85" fill="none" stroke="#ff2f5a" stroke-width="1.25" stroke-dasharray="2 1.4" stroke-linecap="round"/>` : ''}
     </g>`;
   }).join('');
-  return art.svg(`<rect x="0" y="0" width="80" height="80" rx="4" fill="#fffaf3"/>${dots}${small ? '' : '<path d="M40 -2 V82" stroke="#9b7bff" stroke-width=".9" stroke-dasharray="2.4 1.6"/>'}`, { vb: '0 0 80 80' });
+  const mirror = small ? '' : `
+    <rect x="40" y="1" width="39" height="78" rx="3" fill="#9b7bff" opacity=".055"/>
+    <path d="M40 0 V80" stroke="#9b7bff" stroke-width="2.4" opacity=".16"/>
+    <path d="M40 -1 V81" stroke="#8563f0" stroke-width=".95" stroke-dasharray="2.5 1.8" stroke-linecap="round"/>
+    <path d="M40 1.2 L41.3 2.8 L40 4.4 L38.7 2.8Z M40 75.6 L41.3 77.2 L40 78.8 L38.7 77.2Z" fill="#9b7bff" stroke="#fff" stroke-width=".35"/>`;
+  return art.svg(`
+    <rect x=".4" y=".4" width="79.2" height="79.2" rx="4.5" fill="#fffaf2" stroke="#eadbc6" stroke-width=".8"/>
+    <rect x="1.4" y="1.4" width="77.2" height="77.2" rx="3.8" fill="none" stroke="#fff" stroke-width=".6" opacity=".85"/>
+    ${mirror}${dots}`, { vb: '0 0 80 80' });
 }
 
 function renderBeads(wrong) {
