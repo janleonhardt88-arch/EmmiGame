@@ -645,79 +645,244 @@ export const bubbleIcon = () => svg(`
 // ---------- Weltkarte: Gebäude ----------
 const inner = (s) => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
 const put = (s, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${inner(s)}</g>`;
-const SHADOW = '<ellipse cx="60" cy="101" rx="50" ry="7" fill="rgba(0,0,0,.13)"/>';
+const SHADOW = '<ellipse cx="60" cy="102" rx="48" ry="6.5" fill="rgba(40,65,30,.15)"/>';
 
-function house({ wall, wallO, roof, roofO, roofPath = 'M10 52 L60 12 L110 52Z', door = '#a8703e', emblem }) {
+function house({
+  wall, wallO, wallS = 'rgba(120,70,50,.09)', roof, roofO, roofS = 'rgba(70,25,45,.15)',
+  roofPath = 'M10 52 L60 12 L110 52Z', roofTrim = '', door = '#a8703e', doorO = '#734722',
+  emblem, extra = '',
+}) {
+  const win = (x) => `
+    <rect x="${x}" y="61" width="15" height="15" rx="3" fill="#fff2b8" stroke="${wallO}" stroke-width="2.2"/>
+    <path d="M${x + 2} 72 L${x + 10} 63" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+    <path d="M${x + 7.5} 61 V76 M${x} 68.5 H${x + 15}" stroke="${wallO}" stroke-width="1.6"/>
+    <rect x="${x - 1.5}" y="75" width="18" height="4.2" rx="1.8" fill="${door}" stroke="${doorO}" stroke-width="1.4"/>
+    <circle cx="${x + 3}" cy="74.5" r="2.3" fill="#ff7eb6"/><circle cx="${x + 7.5}" cy="73.8" r="2.4" fill="#ffd23b"/><circle cx="${x + 12}" cy="74.5" r="2.3" fill="#62cc5c"/>`;
   return `${SHADOW}
-    <rect x="22" y="48" width="76" height="52" rx="4" fill="${wall}" stroke="${wallO}" stroke-width="3"/>
-    <path d="${roofPath}" fill="${roof}" stroke="${roofO}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M50 100 L50 80 Q60 70 70 80 L70 100Z" fill="${door}" stroke="rgba(0,0,0,.2)" stroke-width="2"/>
-    <rect x="29" y="62" width="14" height="14" rx="3" fill="#bfe8ff" stroke="${wallO}" stroke-width="2.5"/>
-    <rect x="77" y="62" width="14" height="14" rx="3" fill="#bfe8ff" stroke="${wallO}" stroke-width="2.5"/>
-    <circle cx="60" cy="40" r="15" fill="#fff" stroke="${roofO}" stroke-width="3"/>
-    ${put(emblem, 48, 28, 0.24)}`;
+    <rect x="22" y="48" width="76" height="52" rx="4" fill="${wall}" stroke="${wallO}" stroke-width="2.6"/>
+    <path d="M84 48 H94 Q98 48 98 52 V96 Q98 100 94 100 H84Z" fill="${wallS}"/>
+    <rect x="22" y="48" width="76" height="6" fill="rgba(58,42,53,.1)"/>
+    <rect x="20" y="95" width="80" height="5.5" rx="2.5" fill="#d9d2e2" stroke="#9e95ad" stroke-width="1.8"/>
+    <path d="${roofPath}" fill="${roof}" stroke="${roofO}" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M26 42 Q40 28 54 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".32"/>
+    ${roofTrim}
+    <rect x="46" y="97" width="28" height="4" rx="2" fill="#e6dff0" stroke="#9e95ad" stroke-width="1.4"/>
+    <path d="M49 99 V78 Q60 67 71 78 V99Z" fill="${door}" stroke="${doorO}" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M55 78 V98 M65 78 V98" stroke="${doorO}" stroke-width="1.2" opacity=".4"/>
+    <circle cx="66.5" cy="88" r="1.9" fill="#ffd23b" stroke="#c98400" stroke-width=".8"/>
+    ${win(27.5)}${win(77.5)}
+    <circle cx="60" cy="39" r="15" fill="#fffdf8" stroke="${roofO}" stroke-width="2.6"/>
+    <circle cx="60" cy="39" r="12.5" fill="none" stroke="${roofS}" stroke-width="1.2"/>
+    ${put(emblem, 48.5, 27.5, 0.23)}
+    ${extra}`;
 }
 
 const PLACE_ART = {
   harbor: () => `
-    <path d="M14 94 q6 -4 12 0 t12 0 M70 100 q6 -4 12 0 t12 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/>
-    <rect x="4" y="76" width="34" height="8" rx="2" fill="#c99257" stroke="#8a5a2e" stroke-width="2"/>
-    <path d="M10 84 V96 M32 84 V96" stroke="#8a5a2e" stroke-width="3"/>
-    <path d="M100 82 L104 36 L114 36 L118 82Z" fill="#fff" stroke="#c9c2d6" stroke-width="2"/>
-    <path d="M102.6 54 L115.4 54 L116.4 66 L101.6 66Z M103.7 40 L114.3 40 L114.9 46 L103.1 46Z" fill="#ff5a5a"/>
-    <rect x="102" y="28" width="14" height="9" rx="2" fill="#ffd23b" stroke="#e6a100" stroke-width="2"/>
-    <path d="M100 28 L109 20 L118 28Z" fill="#ff5a5a" stroke="#c9443a" stroke-width="2" stroke-linejoin="round"/>
-    <g transform="translate(26 44) scale(.46)">${shipInner({ flags: false, name: '' })}</g>`,
+    <ellipse cx="60" cy="96" rx="55" ry="10" fill="#70c4fc" stroke="#3b94dc" stroke-width="2"/>
+    <ellipse cx="44" cy="94" rx="26" ry="4.5" fill="#9cdbff" opacity=".55"/>
+    <path d="M12 96 q6 -3.5 12 0 t12 0 M72 101 q6 -3.5 12 0 t12 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M10 82 V96 M22 82 V95 M34 82 V96" stroke="#7a4c26" stroke-width="3.4" stroke-linecap="round"/>
+    <rect x="3" y="75" width="38" height="8" rx="2.5" fill="#d49c60" stroke="#8a5a2e" stroke-width="2"/>
+    <path d="M6 78 H38" stroke="#f0c892" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="9" y="70" width="5" height="6" rx="1.5" fill="#6b5c70" stroke="#3a2a35" stroke-width="1.5"/>
+    <ellipse cx="105" cy="87" rx="11.5" ry="5" fill="#b7b1c2" stroke="#857e94" stroke-width="1.8"/>
+    <path d="M101 26 L66 17 L66 40 L101 33Z" fill="#fff3a8" opacity=".36"/>
+    <path d="M96.5 86 L101 36 H111 L115.5 86Z" fill="#fff" stroke="#b6aec4" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M98.7 66 H113.3 L114.3 76 H97.7Z M100.1 48 H111.9 L112.6 56 H99.4Z" fill="#ff5a5a"/>
+    <path d="M108.5 36 H111 L115.5 86 H110Z" fill="rgba(58,42,53,.11)"/>
+    <circle cx="106" cy="61" r="2.2" fill="#7cc8ff" stroke="#3b8fd6" stroke-width="1.2"/>
+    <rect x="97.5" y="34" width="17" height="3.5" rx="1.5" fill="#d8d2e2" stroke="#857e94" stroke-width="1.4"/>
+    <rect x="100" y="25" width="12" height="9.5" rx="2" fill="#ffe066" stroke="#d99400" stroke-width="1.8"/>
+    <path d="M103 26 V34 M109 26 V34" stroke="#d99400" stroke-width="1.2"/>
+    <path d="M98 25 Q106 16 114 25Z" fill="#ff5a5a" stroke="#c93e34" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="106" cy="17.5" r="2" fill="#ffd23b" stroke="#c98400" stroke-width="1.2"/>
+    <g transform="translate(24 44) scale(.46)">${shipInner({ flags: false, name: '' })}</g>`,
   garden: () => `
-    <ellipse cx="60" cy="96" rx="56" ry="11" fill="#7cc35a"/>
-    <path d="M12 92 Q60 80 108 92 L108 98 Q60 106 12 98Z" fill="#9b6a45"/>
-    ${put(plant('sunflower'), -6, 14, 0.82)}
-    ${put(plant('carrot'), 58, 40, 0.56)}
-    ${put(plant('tomato'), 38, 62, 0.36)}
-    ${Array.from({ length: 8 }, (_, i) => { const x = 6 + i * 14; return `<path d="M${x} 104 L${x} 90 L${x + 4.5} 85 L${x + 9} 90 L${x + 9} 104Z" fill="#fff6e8" stroke="#d9b98f" stroke-width="2" stroke-linejoin="round"/>`; }).join('')}`,
-  dojo: () => `${SHADOW}${put(dojoIcon(), 6, 4, 1.08)}`,
-  ballet: () => house({ wall: '#ffe6f0', wallO: '#f0a8c8', roof: '#ff8cc6', roofO: '#e2559a', roofPath: 'M12 52 Q60 -8 108 52Z', door: '#e2559a', emblem: balletIcon() }),
-  stage: () => `${SHADOW}
-    <path d="M34 32 Q60 4 86 32Z" fill="#ffd23b" stroke="#e6a100" stroke-width="3" stroke-linejoin="round"/>
-    <text x="60" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#8a5a00">♪</text>
-    <rect x="14" y="30" width="92" height="70" rx="6" fill="#7b5bd6" stroke="#5a3fb0" stroke-width="3"/>
-    <rect x="24" y="42" width="72" height="50" fill="#2d1f4a"/>
-    <rect x="24" y="90" width="72" height="10" fill="#c98a4c"/>
-    ${put(micIcon(), 44, 48, 0.32)}
-    <path d="M24 42 L50 42 Q44 74 24 88Z" fill="#d6334a"/><path d="M96 42 L70 42 Q76 74 96 88Z" fill="#d6334a"/>
-    <path d="M20 36 H100 V46 Q92 54 84 46 Q76 54 68 46 Q60 54 52 46 Q44 54 36 46 Q28 54 20 46Z" fill="#e8485f" stroke="#b52238" stroke-width="2" stroke-linejoin="round"/>`,
-  craft: () => `<rect x="78" y="18" width="10" height="22" fill="#c9a074" stroke="#9a744a" stroke-width="2.5"/>${house({ wall: '#fff3d6', wallO: '#e0c08a', roof: '#9b7bff', roofO: '#7356e0', emblem: yarnIcon() })}`,
-  climb: () => `${SHADOW}${put(climbIcon(), 10, 8, 1)}
-    <path d="M68 16 L68 2" stroke="#8a6a52" stroke-width="3" stroke-linecap="round"/><path d="M68 2 L86 7 L68 12Z" fill="#ff5a7a" stroke="#d12f4f" stroke-width="1.5" stroke-linejoin="round"/>`,
-  shop: () => `${SHADOW}
-    <rect x="20" y="40" width="6" height="60" fill="#c99257"/><rect x="94" y="40" width="6" height="60" fill="#c99257"/>
-    <rect x="16" y="74" width="88" height="26" rx="4" fill="#f0c48a" stroke="#c99257" stroke-width="3"/>
-    ${put(basket(), 36, 40, 0.48)}
-    <path d="M8 46 L20 18 L100 18 L112 46Z" fill="#fff" stroke="#d6566a" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M20 18 L36 18 L29 46 L8 46Z M52 18 L68 18 L70 46 L50 46Z M84 18 L100 18 L112 46 L91 46Z" fill="#ff7e8a"/>
-    <path d="M8 46 Q18.4 58 28.8 46 Q39.2 58 49.6 46 Q60 58 70.4 46 Q80.8 58 91.2 46 Q101.6 58 112 46Z" fill="#ff7e8a" stroke="#d6566a" stroke-width="2.5" stroke-linejoin="round"/>`,
-};
-PLACE_ART.forest = () => `<ellipse cx="60" cy="101" rx="52" ry="8" fill="rgba(0,0,0,.12)"/>
-    ${[[24, 30, 1], [60, 10, 1.25], [96, 30, 1]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 62 V72 H3 V62Z" fill="#8a5a2e"/><path d="M0 0 L-20 34 H-10 L-24 60 H24 L10 34 H20Z" fill="#3fa34a" stroke="#2a7a33" stroke-width="2.5" stroke-linejoin="round"/></g>`).join('')}
-    <path d="M44 100 Q44 90 54 90 Q64 90 64 100Z" fill="#ff5a4e" stroke="#c9443a" stroke-width="2"/><rect x="51" y="99" width="6" height="7" rx="2" fill="#fff6e8"/>
-    <circle cx="50" cy="95" r="1.6" fill="#fff"/><circle cx="57" cy="93" r="1.6" fill="#fff"/>
-    ${[[82, 98], [92, 98], [87, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#d9a86a" stroke="#8a5a2e" stroke-width="2"/>`).join('')}`;
-PLACE_ART.globe = () => `<ellipse cx="60" cy="102" rx="54" ry="6" fill="rgba(0,0,0,.12)"/>
-    <rect x="4" y="96" width="112" height="8" rx="3" fill="#8a8f9c"/><path d="M12 100 H28 M40 100 H56 M68 100 H84 M96 100 H110" stroke="#fff" stroke-width="1.6"/>
-    <rect x="10" y="64" width="62" height="32" rx="4" fill="#eaf6ff" stroke="#7fa8c9" stroke-width="2.5"/>
-    <path d="M8 64 Q41 50 74 64Z" fill="#9b7bff" stroke="#7356e0" stroke-width="2.2" stroke-linejoin="round"/>
-    ${[18, 30, 42, 54].map((x) => `<rect x="${x}" y="72" width="8" height="12" rx="2" fill="#7cc8ff" stroke="#3b8fd6" stroke-width="1.4"/>`).join('')}
-    <rect x="62" y="80" width="8" height="16" rx="1.5" fill="#ffd23b" stroke="#e6a100" stroke-width="1.4"/>
-    <rect x="82" y="40" width="10" height="56" fill="#eaf6ff" stroke="#7fa8c9" stroke-width="2.2"/>
-    <path d="M76 40 L98 40 L95 28 L79 28Z" fill="#7cc8ff" stroke="#3b8fd6" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M78 28 Q87 20 96 28Z" fill="#ff5a7a" stroke="#c9443a" stroke-width="2"/><circle cx="87" cy="21" r="2" fill="#ff5a7a"/>
-    <g transform="translate(70 18) rotate(-14)">
-      <path d="M-26 -3 L14 -3 Q24 0 14 3 L-26 3Z" fill="#fff" stroke="#3a2a35" stroke-width="1.6"/>
-      <path d="M-6 -2 L-14 -16 L-8 -16 L6 -2Z M-6 2 L-14 16 L-8 16 L6 2Z" fill="#ff7eb6" stroke="#3a2a35" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M-24 -2 L-30 -10 L-26 -10 L-19 -2Z" fill="#ff7eb6" stroke="#3a2a35" stroke-width="1.3" stroke-linejoin="round"/>
-      ${[8, 2, -4, -10, -16].map((x) => `<circle cx="${x}" cy="0" r="1.3" fill="#7cc8ff"/>`).join('')}
+    <ellipse cx="60" cy="96" rx="56" ry="11" fill="#74c454" stroke="#4d9c38" stroke-width="2"/>
+    <ellipse cx="52" cy="93" rx="34" ry="5.5" fill="#99e075" opacity=".6"/>
+    <path d="M12 91 Q60 79 108 91 L108 98 Q60 106 12 98Z" fill="#a36e46" stroke="#754b2c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M22 93 Q60 86 98 93" stroke="#855634" stroke-width="2" fill="none" stroke-linecap="round"/>
+    ${put(plant('sunflower'), -5, 13, 0.80)}
+    ${put(plant('carrot'), 58, 39, 0.56)}
+    ${put(plant('tomato'), 38, 61, 0.37)}
+    <g transform="translate(88 30) rotate(-10)">
+      <path d="M0 0 Q-7 -8 -10 -2 Q-11 4 0 2Z M0 0 Q7 -8 10 -2 Q11 4 0 2Z" fill="#ff8cc6" stroke="#d94e90" stroke-width="1.2"/>
+      <path d="M0 2 Q-6 8 -7 4 Q-6 2 0 2Z M0 2 Q6 8 7 4 Q6 2 0 2Z" fill="#ffd23b" stroke="#d99000" stroke-width="1"/>
+      <rect x="-1.2" y="-3" width="2.4" height="8.5" rx="1.2" fill="${INK}"/>
+      <path d="M-.5 -3 Q-2.5 -7 -4 -6 M.5 -3 Q2.5 -7 4 -6" stroke="${INK}" stroke-width=".9" fill="none" stroke-linecap="round"/>
     </g>
-    <path d="M30 22 Q20 26 8 24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+    <rect x="5" y="92" width="110" height="4.5" rx="2" fill="#ecd5b0" stroke="#c49d6c" stroke-width="1.5"/>
+    ${Array.from({ length: 8 }, (_, i) => {
+      const x = 6 + i * 14;
+      return `<path d="M${x} 105 V90 L${x + 4.5} 84.5 L${x + 9} 90 V105Z" fill="#fff7ea" stroke="#cfa97a" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="M${x + 6.5} 88 L${x + 9} 90 V105 H${x + 6.5}Z" fill="rgba(180,130,80,.16)"/>
+        <circle cx="${x + 4.5}" cy="94" r=".9" fill="#c49d6c"/>`;
+    }).join('')}
+    <circle cx="14" cy="103" r="3" fill="#ff8cc6"/><circle cx="14" cy="103" r="1.2" fill="#ffd23b"/>
+    <circle cx="106" cy="103" r="3" fill="#ffd23b"/><circle cx="106" cy="103" r="1.2" fill="#fff"/>`,
+  dojo: () => `${SHADOW}
+    <rect x="18" y="92" width="84" height="9" rx="3" fill="#c7c0d2" stroke="#877e99" stroke-width="2.2"/>
+    <rect x="44" y="95" width="32" height="6.5" rx="2" fill="#dfd9e8" stroke="#877e99" stroke-width="1.8"/>
+    <rect x="24" y="50" width="72" height="44" rx="2" fill="#fff5e0" stroke="#a66e38" stroke-width="2.6"/>
+    <rect x="82" y="50" width="14" height="44" fill="rgba(166,110,56,.12)"/>
+    <rect x="29" y="57" width="16" height="24" rx="1.5" fill="#fff0b8" stroke="#a66e38" stroke-width="1.8"/>
+    <path d="M37 57 V81 M29 65 H45 M29 73 H45" stroke="#c48a4f" stroke-width="1.2"/>
+    <rect x="75" y="57" width="16" height="24" rx="1.5" fill="#fff0b8" stroke="#a66e38" stroke-width="1.8"/>
+    <path d="M83 57 V81 M75 65 H91 M75 73 H91" stroke="#c48a4f" stroke-width="1.2"/>
+    <rect x="49" y="61" width="22" height="33" rx="1.5" fill="#f7e2bc" stroke="#8a5628" stroke-width="2"/>
+    <path d="M60 61 V94 M49 72 H71 M49 83 H71" stroke="#a66e38" stroke-width="1.5"/>
+    <path d="M24 52 H96" stroke="#8a5628" stroke-width="3"/>
+    <path d="M6 52 Q26 42 42 26 L60 15 L78 26 Q94 42 114 52 Q88 50 60 50 Q32 50 6 52Z" fill="#e64c42" stroke="#a82822" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M24 38 Q60 32 96 38 M34 29 Q60 24 86 29" stroke="#c4332b" stroke-width="1.8" fill="none"/>
+    <path d="M22 44 Q38 34 54 22" stroke="#ff948a" stroke-width="2.8" fill="none" stroke-linecap="round" opacity=".55"/>
+    <path d="M40 16 Q60 10 80 16 L76 22 H44Z" fill="#ffd23b" stroke="#c98400" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="40" cy="15" r="2.4" fill="#ffd23b" stroke="#c98400" stroke-width="1.4"/>
+    <circle cx="80" cy="15" r="2.4" fill="#ffd23b" stroke="#c98400" stroke-width="1.4"/>
+    <rect x="46" y="45" width="28" height="12" rx="3" fill="#fffdf6" stroke="#8a5628" stroke-width="2"/>
+    <path d="M51 51 H69" stroke="#3a2a35" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="60" cy="51" r="2.6" fill="#3a2a35"/>
+    <path d="M58 52 L55 56 M62 52 L65 56" stroke="#3a2a35" stroke-width="2" stroke-linecap="round"/>
+    ${[17, 103].map((x) => `<path d="M${x} 51 V56" stroke="#3a2a35" stroke-width="1.6"/>
+      <ellipse cx="${x}" cy="62" rx="5.2" ry="6.5" fill="#ff6454" stroke="#b82c24" stroke-width="1.6"/>
+      <path d="M${x - 4.5} 62 H${x + 4.5}" stroke="#b82c24" stroke-width="1.1"/>
+      <ellipse cx="${x - 1.5}" cy="60" rx="1.4" ry="2.6" fill="#fff" opacity=".45"/>
+      <path d="M${x} 68.5 V73" stroke="#ffd23b" stroke-width="1.8" stroke-linecap="round"/>`).join('')}`,
+  ballet: () => house({
+    wall: '#fff0f6', wallO: '#e89bbf', wallS: 'rgba(226,85,154,.1)',
+    roof: '#ff88c4', roofO: '#d6458c',
+    roofPath: 'M10 52 Q60 -2 110 52Z',
+    roofTrim: `<path d="M12 52 Q20 58 28 52 Q36 58 44 52 Q52 58 60 52 Q68 58 76 52 Q84 58 92 52 Q100 58 108 52" fill="#ff6cb8" stroke="#d6458c" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="60" cy="18" r="3.4" fill="#ffd23b" stroke="#d68f00" stroke-width="1.6"/>`,
+    door: '#eb6ca9', doorO: '#bd3b7b',
+    emblem: balletIcon(),
+    extra: `<path d="M52 54 C47 50 46 57 52 58 L60 56 L68 58 C74 57 73 50 68 54 L60 55Z" fill="#ff7eb6" stroke="#d6458c" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="60" cy="55.5" r="2.2" fill="#ffd23b" stroke="#d68f00" stroke-width="1.1"/>`,
+  }),
+  stage: () => `${SHADOW}
+    <path d="M32 32 Q60 3 88 32Z" fill="#ffd23b" stroke="#d99400" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M40 28 Q60 10 80 28" fill="none" stroke="#fff6b8" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="60" y="25" text-anchor="middle" font-size="14" font-weight="800" fill="#8a5200">♪</text>
+    <path d="M22 22 L23.5 18 L25 22 L29 23.5 L25 25 L23.5 29 L22 25 L18 23.5Z M96 18 L97 15 L98 18 L101 19 L98 20 L97 23 L96 20 L93 19Z" fill="#ffd23b"/>
+    <rect x="13" y="30" width="94" height="70" rx="7" fill="#8462de" stroke="#583ab0" stroke-width="2.8"/>
+    <rect x="94" y="30" width="13" height="70" rx="5" fill="rgba(45,25,95,.18)"/>
+    <rect x="23" y="42" width="74" height="48" rx="2" fill="#2c1d4c"/>
+    <path d="M34 42 L56 90 H42Z M86 42 L64 90 H78Z" fill="#fff3b0" opacity=".14"/>
+    <circle cx="38" cy="52" r="1.4" fill="#fff6b0" opacity=".8"/><circle cx="82" cy="50" r="1.6" fill="#fff6b0" opacity=".8"/><circle cx="72" cy="60" r="1.2" fill="#fff" opacity=".7"/>
+    <rect x="22" y="88" width="76" height="11" rx="2" fill="#d49353" stroke="#8a5628" stroke-width="2"/>
+    <path d="M24 93 H96" stroke="#f0ba7d" stroke-width="1.8" opacity=".6"/>
+    ${put(micIcon(), 44, 47, 0.32)}
+    <path d="M23 42 L50 42 Q43 72 23 87Z" fill="#d6334a" stroke="#9e1c30" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M29 44 Q28 65 23 80" stroke="#ff7084" stroke-width="2" fill="none" opacity=".5"/>
+    <path d="M97 42 L70 42 Q77 72 97 87Z" fill="#d6334a" stroke="#9e1c30" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M91 44 Q92 65 97 80" stroke="#ff7084" stroke-width="2" fill="none" opacity=".5"/>
+    <path d="M23 70 Q32 72 36 68 M97 70 Q88 72 84 68" stroke="#ffd23b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M19 36 H101 V46 Q92.8 54 84.6 46 Q76.4 54 68.2 46 Q60 54 51.8 46 Q43.6 54 35.4 46 Q27.2 54 19 46Z" fill="#ee4b62" stroke="#ad2036" stroke-width="2" stroke-linejoin="round"/>
+    ${[18, 102].map((x) => [44, 58, 72, 86].map((y) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#ffe066" stroke="#c98400" stroke-width=".9"/>`).join('')).join('')}
+    ${[34, 50, 70, 86].map((x) => `<ellipse cx="${x}" cy="90" rx="3.4" ry="2.2" fill="#fff2a0"/>`).join('')}`,
+  craft: () => `
+    <circle cx="89" cy="11" r="4" fill="#fff" opacity=".82"/><circle cx="96" cy="7" r="5" fill="#fff" opacity=".68"/>
+    <rect x="80" y="16" width="12" height="24" rx="1.5" fill="#d48966" stroke="#9c563a" stroke-width="2.2"/>
+    <rect x="78" y="14" width="16" height="4.5" rx="1.5" fill="#b86c4e" stroke="#85442c" stroke-width="1.8"/>
+    ${house({
+      wall: '#fff4d6', wallO: '#d9b273', wallS: 'rgba(190,130,50,.11)',
+      roof: '#9b7bff', roofO: '#6c4cd6',
+      roofTrim: `<path d="M22 43 H98 M35 33 H85 M48 23 H72" stroke="#7d5ee6" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M16 53 Q60 60 104 53" stroke="#6c4cd6" stroke-width="1.3" fill="none"/>
+        ${[['#ff7eb6', 24], ['#ffd23b', 38], ['#4fb3ff', 52], ['#62cc5c', 68], ['#ff9a2e', 82], ['#ff7eb6', 96]].map(([c, x]) => `<path d="M${x - 4} 54 L${x + 4} 54 L${x} 61Z" fill="${c}" stroke="rgba(58,42,53,.2)" stroke-width=".8"/>`).join('')}`,
+      door: '#c4834b', doorO: '#855024',
+      emblem: yarnIcon(),
+    })}`,
+  climb: () => `${SHADOW}
+    <path d="M68 17 V4" stroke="#8a6042" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M68 4 L90 9.5 L68 15Z" fill="#ff5a7a" stroke="#c92c4e" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="75" cy="9.5" r="1.6" fill="#ffd23b"/>
+    <path d="M18 93 L28 16 H84 L96 93Z" fill="#c6d5e6" stroke="#7a8ea6" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M28 16 H56 L46 58 L23 54Z" fill="#dce7f4"/>
+    <path d="M56 16 H84 L96 93 H66 L54 54Z" fill="#b0c2d6"/>
+    <path d="M23 54 L54 54 L89 48 M56 16 L54 54 L66 93" stroke="#8fa3ba" stroke-width="1.6" fill="none"/>
+    <path d="M18 93 L28 16 M84 16 L96 93 M27 16 H85" stroke="#b57c46" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M74 17 Q84 44 76 66 Q70 80 80 91" stroke="#ff9a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M74 17 Q84 44 76 66 Q70 80 80 91" stroke="#fff3c4" stroke-width="1.1" stroke-dasharray="2.5 3.5" fill="none"/>
+    ${[
+      [40, 29, 6.2, '#ff7eb6', '#d6458c'], [62, 27, 5.6, '#ffd23b', '#d99400'],
+      [48, 44, 6.4, '#62cc5c', '#2f8f3a'], [71, 46, 5.8, '#9b7bff', '#6c4cd6'],
+      [34, 61, 6.2, '#ff9a2e', '#d66d14'], [56, 65, 6.4, '#4fb3ff', '#267ec9'],
+      [38, 79, 5.8, '#ffd23b', '#d99400'], [66, 80, 6.2, '#ff5a7a', '#c92c4e'],
+    ].map(([x, y, r, c, o]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.78}" fill="${c}" stroke="${o}" stroke-width="1.8"/>
+      <ellipse cx="${x - 1.8}" cy="${y - 1.5}" rx="${r * 0.34}" ry="${r * 0.2}" fill="#fff" opacity=".5"/>
+      <circle cx="${x + 1}" cy="${y + 1}" r="1.1" fill="${o}"/>`).join('')}
+    <rect x="10" y="90" width="100" height="12" rx="5" fill="#4fb3ff" stroke="#2575bf" stroke-width="2.4"/>
+    <path d="M15 93.5 H105" stroke="#8fd4ff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M44 90 V102 M76 90 V102" stroke="#2575bf" stroke-width="1.6"/>
+    <rect x="86" y="79" width="11" height="12" rx="3" fill="#ff7eb6" stroke="#d6458c" stroke-width="1.8"/>
+    <ellipse cx="91.5" cy="80" rx="5.5" ry="2.2" fill="#fff" stroke="#d6458c" stroke-width="1.4"/>`,
+  shop: () => `${SHADOW}
+    <rect x="19" y="42" width="7" height="58" rx="1.5" fill="#c99053" stroke="#8a5628" stroke-width="2"/>
+    <rect x="94" y="42" width="7" height="58" rx="1.5" fill="#c99053" stroke="#8a5628" stroke-width="2"/>
+    <rect x="24" y="60" width="16" height="14" rx="2" fill="#d9a366" stroke="#8a5628" stroke-width="1.8"/>
+    <circle cx="29" cy="60" r="3.6" fill="#ff5a4e" stroke="#c9362c" stroke-width="1.3"/><circle cx="35" cy="60" r="3.6" fill="#62cc5c" stroke="#2f8f3a" stroke-width="1.3"/>
+    <rect x="82" y="61" width="10" height="12" rx="2" fill="#bfe8ff" stroke="#5a9bc4" stroke-width="1.5"/>
+    <circle cx="85" cy="58" r="3" fill="#ffd23b"/><circle cx="89" cy="56" r="3" fill="#ff7eb6"/>
+    ${put(basket(), 36, 36, 0.48)}
+    <rect x="14" y="72" width="92" height="28" rx="4" fill="#f0c184" stroke="#a66e38" stroke-width="2.6"/>
+    <path d="M16 82 H104 M16 91 H104" stroke="#cfa065" stroke-width="1.6"/>
+    <rect x="11" y="69" width="98" height="7" rx="3" fill="#f7d29c" stroke="#a66e38" stroke-width="2.2"/>
+    <rect x="44" y="79" width="32" height="16" rx="3" fill="#426b4e" stroke="#8a5628" stroke-width="2"/>
+    <path d="M60 91 C57 88 55 86 56.5 84 C58 82.8 59.4 83.4 60 84.8 C60.6 83.4 62 82.8 63.5 84 C65 86 63 88 60 91Z" fill="#ff8cc6"/>
+    <path d="M7 46 L19 18 H101 L113 46Z" fill="#fffaf2" stroke="#cc485d" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M19 18 H35.4 L28 46 H7Z M51.8 18 H68.2 L70.5 46 H49.5Z M84.6 18 H101 L113 46 H92Z" fill="#ff7383"/>
+    <path d="M22 23 H98" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".35"/>
+    <path d="M7 46 Q17.6 58 28.2 46 Q38.8 58 49.4 46 Q60 58 70.6 46 Q81.2 58 91.8 46 Q102.4 58 113 46Z" fill="#ff7383" stroke="#cc485d" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="19" cy="17" r="2.6" fill="#ffd23b" stroke="#c98400" stroke-width="1.4"/>
+    <circle cx="101" cy="17" r="2.6" fill="#ffd23b" stroke="#c98400" stroke-width="1.4"/>`,
+};
+PLACE_ART.forest = () => `
+    <ellipse cx="60" cy="101" rx="52" ry="8" fill="#6ec25a" stroke="#469638" stroke-width="2"/>
+    <ellipse cx="52" cy="99" rx="30" ry="4" fill="#94de78" opacity=".55"/>
+    ${[[24, 28, 0.98], [96, 28, 0.98], [60, 7, 1.24]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">
+      <rect x="-4" y="56" width="8" height="16" rx="2" fill="#8f5b30" stroke="#5e391b" stroke-width="1.8"/>
+      <path d="M0 0 L-16 24 H-8 L-20 44 H-11 L-24 62 H24 L11 44 H20 L8 24 H16Z" fill="#46b050" stroke="#257530" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M0 0 L16 24 H8 L20 44 H11 L24 62 H0Z" fill="rgba(20,75,35,.15)"/>
+      <path d="M-3 9 L-10 20 M-5 28 L-14 40 M-6 46 L-16 57" stroke="#8de07a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+    </g>`).join('')}
+    <rect x="48" y="96" width="7" height="9" rx="2.5" fill="#fff6e6" stroke="#cfa97a" stroke-width="1.6"/>
+    <path d="M40 98 Q51.5 84 63 98Z" fill="#ff5a4e" stroke="#c4342a" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="47" cy="93" r="1.8" fill="#fff"/><circle cx="55" cy="91" r="2" fill="#fff"/><circle cx="57" cy="95.5" r="1.2" fill="#fff"/>
+    <rect x="33" y="100" width="5" height="5.5" rx="1.8" fill="#fff6e6" stroke="#cfa97a" stroke-width="1.3"/>
+    <path d="M28 101 Q35.5 92 43 101Z" fill="#ff5a4e" stroke="#c4342a" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="35" cy="97.5" r="1.3" fill="#fff"/>
+    ${[[79, 98], [90, 98], [100, 98], [84.5, 91], [95, 91], [90, 84.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.2" fill="#e6b97c" stroke="#8a5628" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="2.2" fill="none" stroke="#b87e42" stroke-width="1.1"/>`).join('')}
+    <circle cx="18" cy="100" r="2.8" fill="#ffd23b"/><circle cx="24" cy="103" r="2.4" fill="#ff8cc6"/>`;
+PLACE_ART.globe = () => `<ellipse cx="60" cy="103" rx="54" ry="5.5" fill="rgba(40,65,30,.14)"/>
+    <rect x="4" y="95" width="112" height="9" rx="3.5" fill="#7c8494" stroke="#565d6b" stroke-width="1.8"/>
+    <path d="M12 99.5 H26 M38 99.5 H52 M64 99.5 H78 M90 99.5 H106" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    ${[14, 34, 54, 74, 94, 108].map((x) => `<circle cx="${x}" cy="96" r="1.2" fill="#ffe066"/>`).join('')}
+    <rect x="9" y="64" width="64" height="31" rx="4" fill="#edf7ff" stroke="#76a2c4" stroke-width="2.4"/>
+    <rect x="61" y="64" width="12" height="31" rx="2" fill="rgba(70,120,170,.1)"/>
+    <path d="M6 65 Q41 49 76 65Z" fill="#9b7bff" stroke="#6c4cd6" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M20 60 Q41 53 62 60" stroke="#c8b6ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    ${[16, 28, 40, 52].map((x) => `<rect x="${x}" y="71" width="9" height="13" rx="2" fill="#7cc8ff" stroke="#3688cf" stroke-width="1.5"/>
+      <path d="M${x + 2} 79 L${x + 6} 73" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>`).join('')}
+    <rect x="61" y="79" width="9" height="16" rx="1.8" fill="#ffd23b" stroke="#d48c00" stroke-width="1.5"/>
+    <path d="M82 95 L84 40 H94 L96 95Z" fill="#edf7ff" stroke="#76a2c4" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M91 40 H94 L96 95 H92Z" fill="rgba(70,120,170,.12)"/>
+    <path d="M76 41 H102 L98 28 H80Z" fill="#7cc8ff" stroke="#3688cf" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M84 28 V41 M94 28 V41" stroke="#3688cf" stroke-width="1.3"/>
+    <path d="M80 35 L86 30" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+    <path d="M79 28 Q89 19 99 28Z" fill="#ff5a7a" stroke="#c92c4e" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M89 20 V14" stroke="#565d6b" stroke-width="2" stroke-linecap="round"/><circle cx="89" cy="13" r="2.2" fill="#ffd23b" stroke="#c98400" stroke-width="1.2"/>
+    <path d="M32 25 Q20 29 8 25" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".82"/>
+    <path d="M24 31 Q15 33 10 31" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".6"/>
+    <g transform="translate(65 18) rotate(-14)">
+      <path d="M-24 -2 L-31 -11 L-25 -11 L-17 -2Z" fill="#ff7eb6" stroke="#c93e80" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M-4 -2 L-13 -16 L-6 -16 L7 -2Z" fill="#ff7eb6" stroke="#c93e80" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M-26 -4 L13 -4 Q25 -1 14 4 L-26 4 Q-28 0 -26 -4Z" fill="#fff" stroke="#62556b" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M-25 1 H17 Q14 4 -25 4Z" fill="#e6e0f0"/>
+      <path d="M12 -3.5 Q18 -2.5 19 0 H12Z" fill="#7cc8ff"/>
+      <path d="M-4 2 L-13 16 L-6 16 L7 2Z" fill="#ff7eb6" stroke="#c93e80" stroke-width="1.5" stroke-linejoin="round"/>
+      ${[7, 1, -5, -11, -17].map((x) => `<circle cx="${x}" cy="-0.5" r="1.4" fill="#4fb3ff"/>`).join('')}
+    </g>`;
 
 export function place(id, stage = 0) {
   if (id === 'house') return svg(`<g transform="translate(-10 -12) scale(.7)">${inner(homeStage(stage))}</g>`, { vb: '0 0 120 110', par: 'xMidYMax meet' });
@@ -725,51 +890,116 @@ export function place(id, stage = 0) {
 }
 
 export const mapIcon = () => svg(`
-  <path d="M10 26 L36 16 L64 26 L90 16 L90 78 L64 88 L36 78 L10 88Z" fill="#fff3d6" stroke="#c99257" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M36 16 V78 M64 26 V88" stroke="#e0c08a" stroke-width="4"/>
-  <path d="M50 28 C38 28 34 42 50 62 C66 42 62 28 50 28Z" fill="#ff5a7a" stroke="#d12f4f" stroke-width="3"/><circle cx="50" cy="40" r="4.5" fill="#fff"/>`);
+  <path d="M10 26 L36 16 L64 26 L90 16 V78 L64 88 L36 78 L10 88Z" fill="#fff5d9" stroke="#bf8643" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M36 16 L64 26 V88 L36 78Z" fill="#f3dfb4"/>
+  <path d="M14 64 Q24 54 34 62 V78 L14 84Z" fill="#a2de86" opacity=".7"/>
+  <path d="M66 56 Q78 52 86 60 V76 L66 84Z" fill="#8fd4ff" opacity=".75"/>
+  <path d="M20 72 Q36 60 50 64 T78 46" fill="none" stroke="#c48a47" stroke-width="2.6" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
+  <path d="M36 16 V78 M64 26 V88" stroke="#d4a76a" stroke-width="3"/>
+  <ellipse cx="50" cy="64" rx="8" ry="3" fill="rgba(58,42,53,.18)"/>
+  <path d="M50 24 C37 24 33 40 50 62 C67 40 63 24 50 24Z" fill="#ff5a7a" stroke="#c92c4e" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="44" cy="34" rx="2.6" ry="4.6" fill="#fff" opacity=".45" transform="rotate(18 44 34)"/>
+  <circle cx="50" cy="38" r="5" fill="#fff" stroke="#c92c4e" stroke-width="1.5"/>`);
 
 export const mapPath = () => svg(`
-  <path d="M-2 62 C14 40 30 76 50 58 S 82 34 102 52" fill="none" stroke="#f3dfb8" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-2 62 C14 40 30 76 50 58 S 82 34 102 52" fill="none" stroke="#e6cc9a" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.5 5" opacity=".7"/>
-  <path d="M50 58 C47 62 53 66 50 70" fill="none" stroke="#f3dfb8" stroke-width="6" stroke-linecap="round"/>`, { par: 'none' });
+  <path d="M-2 62 C14 40 30 76 50 58 S 82 34 102 52" fill="none" stroke="#dec08a" stroke-width="8.8" stroke-linecap="round"/>
+  <path d="M50 58 C47 62 53 66 50 70" fill="none" stroke="#dec08a" stroke-width="7.8" stroke-linecap="round"/>
+  <path d="M-2 62 C14 40 30 76 50 58 S 82 34 102 52" fill="none" stroke="#f7e6c4" stroke-width="6.4" stroke-linecap="round"/>
+  <path d="M50 58 C47 62 53 66 50 70" fill="none" stroke="#f7e6c4" stroke-width="5.6" stroke-linecap="round"/>
+  <path d="M-2 62 C14 40 30 76 50 58 S 82 34 102 52" fill="none" stroke="#e4c68e" stroke-width="5.8" stroke-linecap="round" stroke-dasharray="0.4 4.8" opacity=".8"/>`, { par: 'none' });
 
 // ---------- Garten-Deko ----------
 const DECO_ART = {
-  rainbow: () => ['#ff5a5a', '#ff9a2e', '#ffd23b', '#62cc5c', '#4fb3ff', '#9b7bff'].map((c, i) => `<path d="M${8 + i * 5} 80 A${42 - i * 5} ${42 - i * 5} 0 0 1 ${92 - i * 5} 80" fill="none" stroke="${c}" stroke-width="5.4"/>`).join('')
-    + `<g fill="#fff"><circle cx="10" cy="80" r="9"/><circle cx="22" cy="82" r="8"/><circle cx="90" cy="80" r="9"/><circle cx="78" cy="82" r="8"/></g>`,
+  rainbow: () => ['#ff5a5a', '#ff9a2e', '#ffd23b', '#62cc5c', '#4fb3ff', '#9b7bff'].map((c, i) => `<path d="M${9 + i * 5} 80 A${41 - i * 5} ${41 - i * 5} 0 0 1 ${91 - i * 5} 80" fill="none" stroke="${c}" stroke-width="5.5"/>`).join('')
+    + `<path d="M12 72 A38 38 0 0 1 88 72" fill="none" stroke="#fff" stroke-width="1.6" opacity=".4" stroke-linecap="round"/>
+    <path d="M22 24 L23.5 20 L25 24 L29 25.5 L25 27 L23.5 31 L22 27 L18 25.5Z M77 19 L78.2 16 L79.4 19 L82.4 20.2 L79.4 21.4 L78.2 24.4 L77 21.4 L74 20.2Z" fill="#ffd23b"/>
+    <g stroke="#b7cde6" stroke-width="2" stroke-linejoin="round">
+      <path d="M8 89 Q4 81 11 77 Q14 68 23 73 Q31 73 32 82 Q35 89 27 90 H11 Q8 90 8 89Z" fill="#fff"/>
+      <path d="M73 90 Q65 89 68 82 Q69 73 77 73 Q86 68 89 77 Q96 81 92 89 Q92 90 89 90Z" fill="#fff"/>
+    </g>
+    <path d="M11 87 H28 M72 87 H89" stroke="#dce8f7" stroke-width="3" stroke-linecap="round"/>`,
   pond: () => `
-    <ellipse cx="50" cy="72" rx="46" ry="18" fill="#7cc8ff" stroke="#3b8fd6" stroke-width="3"/>
-    <ellipse cx="36" cy="68" rx="14" ry="4" fill="#fff" opacity=".4"/>
-    <ellipse cx="72" cy="78" rx="10" ry="4.5" fill="#62cc5c" stroke="#2f8f3a" stroke-width="2"/><circle cx="74" cy="75" r="3.5" fill="#ff8cc6"/>
-    <ellipse cx="42" cy="66" rx="13" ry="10" fill="#ffd23b" stroke="#e6a100" stroke-width="2.5"/><circle cx="52" cy="56" r="8" fill="#ffd23b" stroke="#e6a100" stroke-width="2.5"/>
-    <path d="M59 56 L66 58 L59 60Z" fill="#ff8a2e"/><circle cx="54" cy="54" r="1.6" fill="${INK}"/>`,
+    <ellipse cx="50" cy="75" rx="46" ry="18" fill="#6bc5ff" stroke="#2f85d4" stroke-width="2.8"/>
+    <ellipse cx="50" cy="77" rx="34" ry="11" fill="#4faef2" opacity=".55"/>
+    <ellipse cx="34" cy="68" rx="14" ry="3.8" fill="#fff" opacity=".45"/>
+    <ellipse cx="44" cy="74" rx="17" ry="5.5" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+    <path d="M12 72 V50 M16 74 V56" stroke="#3fa34a" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="12" cy="48" rx="2.5" ry="5.5" fill="#8a5628" stroke="#5e391b" stroke-width="1.2"/>
+    <ellipse cx="86" cy="66" rx="6" ry="3.8" fill="#b7b1c2" stroke="#857e94" stroke-width="1.6"/>
+    <path d="M62 79 A11.5 5.2 0 1 1 84 78 L74 79Z" fill="#5ec958" stroke="#2b8535" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="72" cy="75" r="3.4" fill="#ff8cc6" stroke="#d6458c" stroke-width="1.2"/>
+    <circle cx="77" cy="75" r="3.4" fill="#ff8cc6" stroke="#d6458c" stroke-width="1.2"/>
+    <circle cx="74.5" cy="73" r="3.2" fill="#ffb8dc" stroke="#d6458c" stroke-width="1.2"/>
+    <circle cx="74.5" cy="74.5" r="1.6" fill="#ffd23b"/>
+    <ellipse cx="42" cy="67" rx="13.5" ry="9.5" fill="#ffd23b" stroke="#d99000" stroke-width="2.4"/>
+    <path d="M33 67 Q42 72 48 66 Q43 75 34 71Z" fill="#f0b01a"/>
+    <circle cx="52" cy="56" r="8.5" fill="#ffd23b" stroke="#d99000" stroke-width="2.4"/>
+    <ellipse cx="49" cy="52" rx="3" ry="1.8" fill="#fff" opacity=".55" transform="rotate(-25 49 52)"/>
+    <path d="M59.5 55 L67 57.5 L59.5 60Z" fill="#ff8a2e" stroke="#d65f0e" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="54.5" cy="54" r="1.8" fill="${INK}"/><circle cx="55.1" cy="53.3" r=".6" fill="#fff"/>
+    <ellipse cx="52.5" cy="58" rx="2.2" ry="1.2" fill="#ff7aa8" opacity=".6"/>`,
   bench: () => `
-    <path d="M22 92 L22 62 M78 92 L78 62" stroke="#8a5a2e" stroke-width="6" stroke-linecap="round"/>
-    <rect x="14" y="44" width="72" height="9" rx="4" fill="#d9a86a" stroke="#a8703e" stroke-width="2.5"/>
-    <rect x="14" y="56" width="72" height="9" rx="4" fill="#d9a86a" stroke="#a8703e" stroke-width="2.5"/>
-    <rect x="10" y="72" width="80" height="10" rx="4" fill="#e8b97a" stroke="#a8703e" stroke-width="2.5"/>
-    <path d="M50 50 C47 47 45 45 46.5 43 C48 42 49.5 42.5 50 44 C50.5 42.5 52 42 53.5 43 C55 45 53 47 50 50Z" fill="#ff5a7a"/>`,
+    <ellipse cx="50" cy="93" rx="40" ry="4.5" fill="rgba(40,65,30,.15)"/>
+    <path d="M21 92 V42 M79 92 V42" stroke="#7a4c26" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M16 64 Q14 70 16 74 M84 64 Q86 70 84 74" stroke="#7a4c26" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <rect x="14" y="42" width="72" height="10" rx="4" fill="#dfad6e" stroke="#996132" stroke-width="2.4"/>
+    <path d="M18 45 H82" stroke="#f5cfa0" stroke-width="2" stroke-linecap="round"/>
+    <rect x="14" y="55" width="72" height="10" rx="4" fill="#dfad6e" stroke="#996132" stroke-width="2.4"/>
+    <path d="M18 58 H82" stroke="#f5cfa0" stroke-width="2" stroke-linecap="round"/>
+    <rect x="10" y="71" width="80" height="11" rx="4.5" fill="#ecc084" stroke="#996132" stroke-width="2.5"/>
+    <path d="M15 74 H85" stroke="#fae0b8" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="10" y="79" width="80" height="3" rx="1.5" fill="rgba(120,70,30,.18)"/>
+    <path d="M50 52 C46.5 48.5 44 46 45.8 43.5 C47.5 41.8 49.3 42.5 50 44.3 C50.7 42.5 52.5 41.8 54.2 43.5 C56 46 53.5 48.5 50 52Z" fill="#ff5a7a" stroke="#c92c4e" stroke-width="1.3"/>
+    <path d="M12 94 Q15 86 18 94 M82 94 Q85 86 88 94" stroke="#56b84b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="15" cy="91" r="2.2" fill="#ff8cc6"/><circle cx="85" cy="91" r="2.2" fill="#ffd23b"/>`,
   birdhouse: () => `
-    <path d="M50 96 L50 52" stroke="#8a5a2e" stroke-width="6" stroke-linecap="round"/>
-    <rect x="32" y="26" width="36" height="30" rx="3" fill="#ffe3b8" stroke="#d9a86a" stroke-width="2.5"/>
-    <path d="M26 30 L50 8 L74 30Z" fill="#ff6b5e" stroke="#c9443a" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="50" cy="38" r="6.5" fill="#5a3d2b"/><path d="M44 50 L56 50" stroke="#8a5a2e" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="70" cy="18" r="6" fill="#4fb3ff" stroke="#2a86d6" stroke-width="2"/><path d="M75 18 L80 19.5 L75 21Z" fill="#ff8a2e"/><circle cx="71.5" cy="16.5" r="1.2" fill="${INK}"/>`,
+    <ellipse cx="50" cy="96" rx="16" ry="3.5" fill="rgba(40,65,30,.15)"/>
+    <rect x="46.5" y="54" width="7" height="42" rx="3" fill="#9c6538" stroke="#6b401e" stroke-width="2.2"/>
+    <path d="M49 58 V92" stroke="#c48a54" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M38 96 Q42 88 46 96 M54 96 Q58 88 62 96" stroke="#56b84b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <rect x="30" y="27" width="40" height="31" rx="3.5" fill="#fff0d1" stroke="#cfa163" stroke-width="2.4"/>
+    <rect x="61" y="27" width="9" height="31" rx="2" fill="rgba(180,120,50,.12)"/>
+    <path d="M32 36 H68 M32 46 H68" stroke="#ebd1a4" stroke-width="1.3"/>
+    <path d="M23 31 L50 8 L77 31Z" fill="#ff6659" stroke="#c4382c" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M32 25 L48 12" stroke="#ffa89e" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
+    <circle cx="50" cy="40" r="7" fill="#523624" stroke="#a66e38" stroke-width="2.2"/>
+    <path d="M43 52 H57" stroke="#8a5628" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M65 18 L57 12 L60 20Z" fill="#2e8fd6" stroke="#1e6ab0" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="71" cy="18" r="7" fill="#4fb3ff" stroke="#1e6ab0" stroke-width="2"/>
+    <path d="M67 19 Q71 23 75 19" stroke="#267ec9" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M77.5 16.8 L83 18.8 L77.5 20.8Z" fill="#ff8a2e" stroke="#d65f0e" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="73" cy="16" r="1.5" fill="${INK}"/><circle cx="73.5" cy="15.4" r=".5" fill="#fff"/>
+    <ellipse cx="70.8" cy="19.5" rx="1.8" ry="1" fill="#ff7aa8" opacity=".6"/>`,
   balloons: () => `
-    <path d="M36 44 Q44 70 50 94 M64 40 Q56 70 50 94 M50 34 L50 94" stroke="#9a8cb8" stroke-width="1.6" fill="none"/>
-    <ellipse cx="34" cy="28" rx="13" ry="16" fill="#ff7eb6" stroke="#e2559a" stroke-width="2.5"/>
-    <ellipse cx="66" cy="24" rx="13" ry="16" fill="#4fb3ff" stroke="#2a86d6" stroke-width="2.5"/>
-    <ellipse cx="50" cy="18" rx="13" ry="16" fill="#ffd23b" stroke="#e6a100" stroke-width="2.5"/>
-    <ellipse cx="45" cy="12" rx="3" ry="5" fill="#fff" opacity=".5" transform="rotate(20 45 12)"/>`,
+    <path d="M35 46.5 Q43 70 50 92 M65 42.5 Q57 70 50 92 M50 36.5 V92" stroke="#9687b5" stroke-width="1.8" fill="none"/>
+    <path d="M44 89 Q50 84 56 89 Q50 93 44 89Z" fill="#ff7eb6" stroke="#d6458c" stroke-width="1.4"/>
+    <circle cx="50" cy="89" r="2.2" fill="#ffd23b"/>
+    <path d="M33 45.5 L37 45.5 L35 48.5Z" fill="#d6458c"/>
+    <ellipse cx="33" cy="30.5" rx="13.5" ry="16.5" fill="#ff7eb6" stroke="#d6458c" stroke-width="2.4"/>
+    <path d="M39 18.5 A13 16 0 0 1 35 45.5" fill="none" stroke="#e8589c" stroke-width="3.5" opacity=".35"/>
+    <ellipse cx="27.5" cy="23.5" rx="3" ry="5.2" fill="#fff" opacity=".55" transform="rotate(20 27.5 23.5)"/>
+    <path d="M64 41.5 L68 41.5 L66 44.5Z" fill="#2275bd"/>
+    <ellipse cx="67" cy="26.5" rx="13.5" ry="16.5" fill="#4fb3ff" stroke="#2275bd" stroke-width="2.4"/>
+    <path d="M73 14.5 A13 16 0 0 1 69 41.5" fill="none" stroke="#2984cc" stroke-width="3.5" opacity=".35"/>
+    <ellipse cx="61.5" cy="19.5" rx="3" ry="5.2" fill="#fff" opacity=".55" transform="rotate(20 61.5 19.5)"/>
+    <path d="M48 36.5 L52 36.5 L50 39.5Z" fill="#d99000"/>
+    <ellipse cx="50" cy="20.5" rx="13.5" ry="16.5" fill="#ffd23b" stroke="#d99000" stroke-width="2.4"/>
+    <path d="M56 8.5 A13 16 0 0 1 52 35.5" fill="none" stroke="#e6a600" stroke-width="3.5" opacity=".35"/>
+    <ellipse cx="44.5" cy="14" rx="3.2" ry="5.5" fill="#fff" opacity=".6" transform="rotate(20 44.5 14)"/>
+    <path d="M16 15 L17.2 12 L18.4 15 L21.4 16.2 L18.4 17.4 L17.2 20.4 L16 17.4 L13 16.2Z" fill="#ffd23b"/>`,
 };
 export function deco(id) { return svg((DECO_ART[id] || DECO_ART.bench)(), { par: 'xMidYMax meet' }); }
 
 export const iconMusic = (on = true) => svg(`
-  <path d="M38 70 V24 L78 16 V62" fill="none" stroke="${on ? '#e2559a' : '#9a8cb8'}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <ellipse cx="28" cy="72" rx="12" ry="9" fill="${on ? '#ff8cc6' : '#cfc3e6'}" stroke="${on ? '#e2559a' : '#9a8cb8'}" stroke-width="4"/>
-  <ellipse cx="68" cy="64" rx="12" ry="9" fill="${on ? '#ff8cc6' : '#cfc3e6'}" stroke="${on ? '#e2559a' : '#9a8cb8'}" stroke-width="4"/>
-  ${on ? '' : '<path d="M14 14 L86 86" stroke="#e2559a" stroke-width="7" stroke-linecap="round"/>'}`);
+  <path d="M38 71 V23 L78 15 V63" fill="none" stroke="${on ? '#d6458c' : '#8f80ad'}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 35 L78 27" fill="none" stroke="${on ? '#ff7eb6' : '#b8acd1'}" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="27" cy="73" rx="13" ry="9.5" fill="${on ? '#ff88c4' : '#d2c7e6'}" stroke="${on ? '#d6458c' : '#8f80ad'}" stroke-width="3.8" transform="rotate(-12 27 73)"/>
+  <ellipse cx="23.5" cy="70" rx="4" ry="2.2" fill="#fff" opacity=".55" transform="rotate(-18 23.5 70)"/>
+  <ellipse cx="67" cy="65" rx="13" ry="9.5" fill="${on ? '#ff88c4' : '#d2c7e6'}" stroke="${on ? '#d6458c' : '#8f80ad'}" stroke-width="3.8" transform="rotate(-12 67 65)"/>
+  <ellipse cx="63.5" cy="62" rx="4" ry="2.2" fill="#fff" opacity=".55" transform="rotate(-18 63.5 62)"/>
+  ${on
+    ? '<path d="M20 26 L21.5 22 L23 26 L27 27.5 L23 29 L21.5 33 L20 29 L16 27.5Z" fill="#ffd23b"/>'
+    : '<path d="M14 14 L86 86" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M14 14 L86 86" stroke="#e24b8a" stroke-width="6.5" stroke-linecap="round"/>'}`);
 
 // Bild aus einem Emoji (für Vokabeln, Möbel, Fundstücke …)
 export const emoji = (e, size = 74, y = 54) => svg(`<text x="50" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-family="'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif">${e}</text>`);
@@ -777,79 +1007,188 @@ export const emoji = (e, size = 74, y = 54) => svg(`<text x="50" y="${y}" text-a
 // ---------- Häuschen (wächst mit dem Bau: Stufe 0 bis 5) ----------
 export function homeStage(stage) {
   const s = stage;
-  let b = '<ellipse cx="100" cy="150" rx="92" ry="14" fill="#8fd46b"/>';
+  let b = `<ellipse cx="100" cy="148" rx="84" ry="13.5" fill="#82d15e" stroke="#56a83c" stroke-width="2.2"/>
+    <ellipse cx="92" cy="145" rx="52" ry="6.5" fill="#a6e682" opacity=".6"/>
+    <path d="M26 149 Q29 141 32 149 M168 148 Q171 140 174 148" stroke="#4d9c38" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
   if (s === 0) {
-    b += `<path d="M38 150 V100 M86 150 V100" stroke="#a8703e" stroke-width="5" stroke-linecap="round"/>
-      <rect x="18" y="84" width="88" height="34" rx="6" fill="#fff6e8" stroke="#c99257" stroke-width="3"/>
-      <path d="M24 90 H100" stroke="#f3dfc4" stroke-width="2"/>
-      <text x="62" y="99" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#6b3f1a">Hier baue</text>
-      <text x="62" y="113" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#6b3f1a">ich! 🔨</text>`;
+    b += `<path d="M38 149 V100 M86 149 V100" stroke="#8a5628" stroke-width="6" stroke-linecap="round"/>
+      <path d="M37 148 V102 M85 148 V102" stroke="#b87e42" stroke-width="2" stroke-linecap="round"/>
+      <rect x="18" y="82" width="88" height="36" rx="6" fill="#fff6e6" stroke="#bf8643" stroke-width="3"/>
+      <path d="M24 88 H100" stroke="#f3dcba" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="25" cy="89" r="1.8" fill="#a66e38"/><circle cx="99" cy="89" r="1.8" fill="#a66e38"/>
+      <text x="62" y="98" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#6b3f1a">Hier baue</text>
+      <text x="62" y="112" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#6b3f1a">ich! 🔨</text>`;
   }
-  // Holzstapel liegt immer daneben, bis das Haus fertig ist
+  // Holzstapel liegt daneben, bis das Haus fertig ist
   if (s < 5) {
-    b += [[118, 140], [134, 140], [150, 140], [126, 128], [142, 128], [134, 116]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#d9a86a" stroke="#8a5a2e" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="3.5" fill="none" stroke="#b07a42" stroke-width="1.5"/>`).join('');
+    const ox = s === 0 ? 0 : 22;
+    b += [[120 + ox, 141], [134 + ox, 141], [148 + ox, 141], [127 + ox, 130], [141 + ox, 130], [134 + ox, 119]].map(([x, y]) => `
+      <circle cx="${x}" cy="${y}" r="7.5" fill="#e6b77a" stroke="#8a5628" stroke-width="2.2"/>
+      <circle cx="${x}" cy="${y}" r="3.4" fill="none" stroke="#b87e42" stroke-width="1.3"/>
+      <circle cx="${x}" cy="${y}" r=".9" fill="#8a5628"/>`).join('');
   }
-  if (s >= 1) b += `<rect x="36" y="134" width="128" height="14" rx="3" fill="#b8b2c4" stroke="#7d7590" stroke-width="2.5"/>${[48, 70, 92, 114, 136, 156].map((x) => `<path d="M${x} 134 V148" stroke="#7d7590" stroke-width="1.6"/>`).join('')}`;
-  if (s >= 2) b += `<rect x="46" y="72" width="108" height="62" fill="#e8b97a" stroke="#a8703e" stroke-width="3"/>${[84, 96, 108, 120].map((y) => `<path d="M46 ${y} H154" stroke="#c99257" stroke-width="2"/>`).join('')}`;
-  if (s >= 5) b += `<rect x="124" y="30" width="14" height="30" fill="#c9443a" stroke="#8a2a24" stroke-width="2.5"/><circle cx="134" cy="22" r="6" fill="#e6e6ee" opacity=".9"/><circle cx="142" cy="12" r="8" fill="#eeeef4" opacity=".8"/>`;
-  if (s >= 3) b += `<path d="M34 76 L100 26 L166 76Z" fill="#ff6b5e" stroke="#c9443a" stroke-width="3" stroke-linejoin="round"/><path d="M58 58 H142 M76 44 H124" stroke="#e2453c" stroke-width="2"/>`;
-  if (s >= 4) {
-    b += `<path d="M88 134 V104 Q100 92 112 104 V134Z" fill="#a8703e" stroke="#6b3f1a" stroke-width="2.5"/><circle cx="107" cy="120" r="2.2" fill="#ffd23b"/>`;
-    b += [56, 128].map((x) => `<rect x="${x}" y="88" width="20" height="20" rx="2" fill="#8fd0ff" stroke="#6b3f1a" stroke-width="2.5"/><path d="M${x + 10} 88 V108 M${x} 98 H${x + 20}" stroke="#6b3f1a" stroke-width="2"/>`).join('');
+  if (s >= 1) {
+    b += `<rect x="34" y="133" width="132" height="15" rx="3.5" fill="#c2bccf" stroke="#7c7391" stroke-width="2.6"/>
+      <path d="M36 136 H164" stroke="#e4dff0" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M35 141 H165" stroke="#8e85a3" stroke-width="1.5"/>
+      ${[50, 74, 98, 122, 146].map((x) => `<path d="M${x} 133 V141" stroke="#7c7391" stroke-width="1.6"/>`).join('')}
+      ${[62, 86, 110, 134].map((x) => `<path d="M${x} 141 V148" stroke="#7c7391" stroke-width="1.6"/>`).join('')}`;
+  }
+  if (s >= 2) {
+    b += `<rect x="44" y="72" width="112" height="62" rx="2" fill="#f0c386" stroke="#a66e38" stroke-width="3"/>
+      <rect x="138" y="72" width="18" height="62" fill="rgba(140,80,30,.12)"/>
+      ${[84, 96, 108, 120].map((y) => `<path d="M46 ${y} H154" stroke="#cfa065" stroke-width="2"/>`).join('')}
+      <rect x="44" y="72" width="7" height="62" fill="#d9a366" stroke="#a66e38" stroke-width="2"/>
+      <rect x="149" y="72" width="7" height="62" fill="#d9a366" stroke="#a66e38" stroke-width="2"/>`;
   }
   if (s >= 5) {
-    b += [56, 128].map((x) => `<rect x="${x - 2}" y="108" width="24" height="6" rx="2" fill="#a8703e"/><circle cx="${x + 4}" cy="106" r="3" fill="#ff7eb6"/><circle cx="${x + 11}" cy="105" r="3" fill="#ffd23b"/><circle cx="${x + 18}" cy="106" r="3" fill="#9b7bff"/>`).join('');
-    b += `<path d="M100 112 C97 109 95 107 96.5 105 C98 104 99.5 104.5 100 106 C100.5 104.5 102 104 103.5 105 C105 107 103 109 100 112Z" fill="#ff7eb6"/>`;
+    b += `<circle cx="136" cy="27" r="4" fill="#fff" opacity=".88"/><circle cx="144" cy="22.5" r="4.5" fill="#fff" opacity=".75"/>
+      <rect x="124" y="30" width="15" height="32" rx="1.5" fill="#d45246" stroke="#912920" stroke-width="2.4"/>
+      <path d="M125 39 H138 M125 47 H138" stroke="#912920" stroke-width="1.4" opacity=".55"/>
+      <rect x="121.5" y="28" width="20" height="5" rx="1.8" fill="#c7c0d2" stroke="#7c7391" stroke-width="1.8"/>`;
+  }
+  if (s >= 3) {
+    b += `<path d="M31 76 L100 24 L169 76Z" fill="#ff685c" stroke="#c4382c" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M100 24 L169 76 H112Z" fill="rgba(160,30,25,.12)"/>
+      <path d="M52 62 Q64 67 76 62 Q88 67 100 62 Q112 67 124 62 Q136 67 148 62" fill="none" stroke="#d94438" stroke-width="2"/>
+      <path d="M68 48 Q80 53 92 48 Q104 53 116 48 Q128 53 136 48" fill="none" stroke="#d94438" stroke-width="2"/>
+      <path d="M48 60 L92 29" stroke="#ffaaa0" stroke-width="3.2" stroke-linecap="round" opacity=".6"/>
+      <circle cx="100" cy="23.5" r="3.2" fill="#ffd23b" stroke="#c98400" stroke-width="1.6"/>`;
+  }
+  if (s >= 4) {
+    const winFill = s >= 5 ? '#fff0a8' : '#8fd4ff';
+    b += `<rect x="83" y="131" width="34" height="6" rx="2.5" fill="#dfd9e8" stroke="#7c7391" stroke-width="1.8"/>
+      <path d="M87 132 V102 Q100 89 113 102 V132Z" fill="#b07440" stroke="#6b3f1a" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M95 101 V131 M105 101 V131" stroke="#7a4c26" stroke-width="1.5" opacity=".5"/>
+      <circle cx="107.5" cy="117" r="2.5" fill="#ffd23b" stroke="#b87700" stroke-width="1"/>`;
+    b += [56, 124].map((x) => `
+      ${s >= 5 ? `<rect x="${x - 5}" y="87" width="5" height="20" rx="1.5" fill="#62cc5c" stroke="#2f8f3a" stroke-width="1.6"/><rect x="${x + 20}" y="87" width="5" height="20" rx="1.5" fill="#62cc5c" stroke="#2f8f3a" stroke-width="1.6"/>` : ''}
+      <rect x="${x}" y="87" width="20" height="20" rx="2.5" fill="${winFill}" stroke="#6b3f1a" stroke-width="2.4"/>
+      <path d="M${x + 3} 102 L${x + 12} 91" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
+      <path d="M${x + 10} 87 V107 M${x} 97 H${x + 20}" stroke="#6b3f1a" stroke-width="2"/>`).join('');
+  }
+  if (s >= 5) {
+    b += [56, 124].map((x) => `
+      <rect x="${x - 3}" y="107" width="26" height="6.5" rx="2" fill="#a66e38" stroke="#6b3f1a" stroke-width="1.8"/>
+      <path d="M${x + 2} 107 Q${x + 6} 101 ${x + 10} 107 Q${x + 14} 101 ${x + 18} 107" fill="#62cc5c"/>
+      <circle cx="${x + 3}" cy="105" r="3.2" fill="#ff7eb6" stroke="#d6458c" stroke-width="1"/>
+      <circle cx="${x + 10}" cy="103.5" r="3.4" fill="#ffd23b" stroke="#d99000" stroke-width="1"/>
+      <circle cx="${x + 17}" cy="105" r="3.2" fill="#9b7bff" stroke="#6c4cd6" stroke-width="1"/>`).join('');
+    b += `<path d="M100 88 C96.5 84.5 94 82 95.8 79.5 C97.5 77.8 99.3 78.5 100 80.3 C100.7 78.5 102.5 77.8 104.2 79.5 C106 82 103.5 84.5 100 88Z" fill="#ff6ca8" stroke="#c93674" stroke-width="1.3"/>
+      <ellipse cx="96" cy="143" rx="6" ry="2.6" fill="#dfd9e8" stroke="#8e85a3" stroke-width="1.3"/>
+      <ellipse cx="104" cy="149" rx="7" ry="2.8" fill="#dfd9e8" stroke="#8e85a3" stroke-width="1.3"/>
+      <circle cx="44" cy="146" r="3" fill="#ff8cc6"/><circle cx="44" cy="146" r="1.2" fill="#ffd23b"/>
+      <circle cx="156" cy="145" r="3" fill="#ffd23b"/><circle cx="156" cy="145" r="1.2" fill="#fff"/>`;
   }
   return svg(b, { vb: '0 0 200 165', par: 'xMidYMax meet' });
 }
 
 export const table = () => svg(`
-  <rect x="10" y="34" width="80" height="12" rx="4" fill="#d9a86a" stroke="#8a5a2e" stroke-width="3"/>
-  <path d="M20 46 V88 M80 46 V88" stroke="#8a5a2e" stroke-width="6" stroke-linecap="round"/>
-  <ellipse cx="38" cy="30" rx="10" ry="4" fill="#fff" stroke="#c9c2d6" stroke-width="2"/><circle cx="62" cy="26" r="6" fill="#ff5a4e"/>`);
-export const rug = () => svg(`<ellipse cx="50" cy="50" rx="48" ry="20" fill="#ff9ccb" stroke="#e2559a" stroke-width="3"/><ellipse cx="50" cy="50" rx="36" ry="13" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>`, { par: 'none' });
+  <ellipse cx="50" cy="89" rx="40" ry="4" fill="rgba(70,40,20,.14)"/>
+  <path d="M26 48 V84 M74 48 V84" stroke="#7a4c26" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="16" y="45" width="68" height="7" rx="2" fill="#bf864a" stroke="#7a4c26" stroke-width="2.2"/>
+  <path d="M18 47 V88 M82 47 V88" stroke="#996132" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M16.5 50 V85 M80.5 50 V85" stroke="#cfa065" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="8" y="34" width="84" height="13" rx="4.5" fill="#e6b676" stroke="#8a5628" stroke-width="2.8"/>
+  <path d="M14 38 H86" stroke="#fae0b8" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="36" cy="31" rx="12" ry="4.2" fill="#fff" stroke="#b9b0c9" stroke-width="2"/>
+  <ellipse cx="36" cy="31" rx="7" ry="2" fill="none" stroke="#ff9ccb" stroke-width="1.2"/>
+  <circle cx="62" cy="27" r="7" fill="#ff5a4e" stroke="#c4342a" stroke-width="2"/>
+  <ellipse cx="59.5" cy="24.5" rx="2.2" ry="1.4" fill="#fff" opacity=".55" transform="rotate(-25 59.5 24.5)"/>
+  <path d="M62 20 Q64 16 67 16" stroke="#6b401e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M63 19 Q69 16 71 20 Q67 22 63 19Z" fill="#62cc5c" stroke="#2f8f3a" stroke-width="1"/>
+  <rect x="74" y="25" width="9" height="9" rx="2.5" fill="#c7b2ff" stroke="#7356e0" stroke-width="1.8"/>
+  <path d="M83 27.5 Q87 27.5 87 30 Q87 32.5 83 32.5" fill="none" stroke="#7356e0" stroke-width="1.6"/>`);
+
+export const rug = () => svg(`
+  <ellipse cx="50" cy="54" rx="48" ry="21" fill="rgba(90,40,65,.12)"/>
+  <ellipse cx="50" cy="50" rx="47" ry="20.5" fill="#ff96c9" stroke="#d94b8f" stroke-width="2.8"/>
+  <ellipse cx="50" cy="50" rx="39" ry="15.5" fill="#ffc4e1"/>
+  <ellipse cx="50" cy="50" rx="33.5" ry="12.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 4"/>
+  <ellipse cx="50" cy="50" rx="22" ry="7.8" fill="#ffdced" stroke="#ff96c9" stroke-width="1.4"/>`, { par: 'none' });
 
 // Möbel mit eigener Zeichnung
 export const ceilingLamp = () => svg(`
-  <path d="M50 0 V58" stroke="#8a7a96" stroke-width="3"/>
-  <path d="M24 92 L34 58 H66 L76 92Z" fill="#ffd23b" stroke="#e6a100" stroke-width="3.5" stroke-linejoin="round"/>
-  <ellipse cx="50" cy="96" rx="12" ry="5" fill="#fff6c2"/>
-  <ellipse cx="50" cy="104" rx="30" ry="8" fill="#fff6a0" opacity=".45"/>`, { vb: '0 0 100 112', par: 'xMidYMin meet' });
+  <path d="M24 91 L12 106 Q50 110 88 106 L76 91Z" fill="#fff5a0" opacity=".32"/>
+  <ellipse cx="50" cy="99" rx="24" ry="6.5" fill="#fff6b3" opacity=".55"/>
+  <path d="M50 4 V54" stroke="#8a7a96" stroke-width="3"/>
+  <path d="M39 0 H61 Q61 7 50 7 Q39 7 39 0Z" fill="#d49c60" stroke="#8a5628" stroke-width="2"/>
+  <rect x="43" y="51" width="14" height="7" rx="2.5" fill="#d49c60" stroke="#8a5628" stroke-width="2"/>
+  <ellipse cx="50" cy="93" rx="9.5" ry="5" fill="#fffbe0" stroke="#e6b022" stroke-width="1.6"/>
+  <path d="M22 90 L33 56 H67 L78 90 Q69 95 60 90 Q50 95 40 90 Q31 95 22 90Z" fill="#ffd23b" stroke="#d99000" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M58 56 H67 L78 90 Q69 94 61 90Z" fill="rgba(200,120,0,.15)"/>
+  <path d="M36 62 L29 84" stroke="#fff8c4" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M44 56 L40 90 M56 56 L60 90" stroke="#e6a600" stroke-width="1.6" opacity=".6"/>`, { vb: '0 0 100 112', par: 'xMidYMin meet' });
+
 export const shelf = () => svg(`
-  <rect x="4" y="66" width="92" height="8" rx="2" fill="#a8703e" stroke="#6b3f1a" stroke-width="2.5"/>
-  <path d="M14 74 L18 86 M86 74 L82 86" stroke="#6b3f1a" stroke-width="4" stroke-linecap="round"/>
-  ${[['#ff7eb6', 12, 40], ['#4fb3ff', 23, 46], ['#ffd23b', 34, 38], ['#62cc5c', 45, 44], ['#9b7bff', 56, 40]].map(([c, x, h]) => `<rect x="${x}" y="${66 - h}" width="10" height="${h}" rx="2" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`).join('')}
-  <path d="M68 66 L78 28 L88 30 L80 66Z" fill="#ff9a2e" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`);
+  <path d="M14 73 Q16 86 24 88 L22 73Z M86 73 Q84 86 76 88 L78 73Z" fill="#8a5628" stroke="#5e391b" stroke-width="2" stroke-linejoin="round"/>
+  ${[
+    ['#ff7eb6', '#d6458c', 10, 40], ['#4fb3ff', '#2275bd', 21, 46],
+    ['#ffd23b', '#d99000', 32, 38], ['#62cc5c', '#2f8f3a', 43, 44],
+    ['#9b7bff', '#6c4cd6', 54, 41],
+  ].map(([c, o, x, h]) => `<rect x="${x}" y="${66 - h}" width="10.5" height="${h}" rx="2" fill="${c}" stroke="${o}" stroke-width="2"/>
+    <path d="M${x + 2.2} ${72 - h} H${x + 8.3} M${x + 2.2} ${61} H${x + 8.3}" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>`).join('')}
+  <path d="M66 66 L74 28 L84 30 L76 66Z" fill="#ff9a2e" stroke="#cf6912" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M74.5 34 L81 35.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+  <path d="M84 56 H94 L92 66 H86Z" fill="#e68a6a" stroke="#b05638" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="89" cy="52" rx="4.5" ry="5.5" fill="#62cc5c" stroke="#2f8f3a" stroke-width="1.6"/>
+  <circle cx="89" cy="46.5" r="2.2" fill="#ff7eb6"/>
+  <rect x="4" y="65" width="92" height="9" rx="2.8" fill="#b87c44" stroke="#6b3f1a" stroke-width="2.4"/>
+  <path d="M7 68 H93" stroke="#e6b676" stroke-width="2" stroke-linecap="round"/>`);
+
 export const tvStand = () => svg(`
-  <rect x="10" y="74" width="80" height="22" rx="4" fill="#d9a86a" stroke="#8a5a2e" stroke-width="3"/>
-  <circle cx="50" cy="85" r="3" fill="#8a5a2e"/>
-  <rect x="16" y="22" width="68" height="46" rx="6" fill="#3a2a35" stroke="#241a22" stroke-width="3"/>
-  <rect x="22" y="28" width="56" height="34" rx="3" fill="#8fd0ff"/>
-  <path d="M22 54 Q38 40 50 50 T78 46 V62 H22Z" fill="#62cc5c"/><circle cx="66" cy="38" r="5" fill="#ffd23b"/>
-  <path d="M44 68 H56 V74 H44Z" fill="#241a22"/>`);
+  <ellipse cx="50" cy="97" rx="42" ry="3.5" fill="rgba(70,40,20,.14)"/>
+  <path d="M18 93 V97 M82 93 V97" stroke="#7a4c26" stroke-width="5" stroke-linecap="round"/>
+  <rect x="10" y="73" width="80" height="22" rx="4" fill="#dfad6e" stroke="#8a5628" stroke-width="2.6"/>
+  <path d="M14 76 H86" stroke="#fae0b8" stroke-width="2" stroke-linecap="round"/>
+  <rect x="15" y="78" width="24" height="13" rx="2" fill="#cfa065" stroke="#8a5628" stroke-width="1.5"/>
+  <rect x="61" y="78" width="24" height="13" rx="2" fill="#cfa065" stroke="#8a5628" stroke-width="1.5"/>
+  <rect x="42" y="79" width="16" height="11" rx="2" fill="#7a4c26"/>
+  <circle cx="35" cy="84.5" r="1.8" fill="#ffd23b"/><circle cx="65" cy="84.5" r="1.8" fill="#ffd23b"/>
+  <rect x="43" y="67" width="14" height="7" rx="1.5" fill="#3a2a35"/>
+  <rect x="15" y="20" width="70" height="48" rx="6.5" fill="#473542" stroke="#261b24" stroke-width="2.8"/>
+  <rect x="21" y="26" width="58" height="36" rx="3.5" fill="#8fd4ff"/>
+  <circle cx="66" cy="36" r="5" fill="#ffd23b"/>
+  <path d="M30 35 Q33 31 37 33 Q40 31 42 35 Q43 38 39 38 H31 Q29 38 30 35Z" fill="#fff" opacity=".9"/>
+  <path d="M21 54 Q36 41 52 50 T79 47 V62 H21Z" fill="#62cc5c"/>
+  <path d="M21 58 Q42 49 62 56 T79 54 V62 H21Z" fill="#4bb546"/>
+  <path d="M25 46 L39 29" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".32"/>
+  <circle cx="76" cy="65" r="1.4" fill="#62cc5c"/>`);
 
 // ⛴️ Emmis Schiff – Rumpf- und Schornsteinfarbe frei wählbar
 export function shipInner({ hull = '#ff5a5a', hullO = '#c9443a', funnel = '#ffd23b', name = 'EMMI', flags = true } = {}) {
   const fun = funnel === 'rainbow'
-    ? ['#ff5a5a', '#ffb02e', '#ffd23b', '#62cc5c', '#4fb3ff', '#9b7bff'].map((c, i) => `<rect x="99" y="${14 + i * 4}" width="16" height="4" fill="${c}"/>`).join('')
+    ? ['#ff5a5a', '#ff9a2e', '#ffd23b', '#62cc5c', '#4fb3ff', '#9b7bff'].map((c, i) => `<rect x="99" y="${14 + i * 4}" width="16" height="4" fill="${c}"/>`).join('')
     : `<rect x="99" y="14" width="16" height="24" fill="${funnel}"/>`;
   return `
-    <ellipse cx="80" cy="93" rx="70" ry="5" fill="rgba(0,60,120,.18)"/>
-    <path d="M112 6 Q120 0 128 4 Q122 8 116 6" fill="#fff" opacity=".8"/>
-    ${fun}<rect x="99" y="14" width="16" height="24" fill="none" stroke="${INK}" stroke-opacity=".25" stroke-width="2"/>
-    <rect x="97" y="10" width="20" height="6" rx="2" fill="#3a2a35"/>
-    <rect x="52" y="24" width="56" height="18" rx="5" fill="#fff" stroke="#c9c2d6" stroke-width="2.2"/>
-    ${[60, 72, 84, 96].map((x) => `<rect x="${x - 4}" y="29" width="8" height="7" rx="2" fill="#7cc8ff" stroke="#3b8fd6" stroke-width="1.4"/>`).join('')}
-    <rect x="34" y="40" width="96" height="20" rx="5" fill="#fff" stroke="#c9c2d6" stroke-width="2.2"/>
-    ${[44, 56, 68, 80, 92, 104, 116].map((x) => `<circle cx="${x}" cy="50" r="3.6" fill="#7cc8ff" stroke="#3b8fd6" stroke-width="1.4"/>`).join('')}
-    <path d="M30 40 V22 M30 22 L44 26 L30 30" stroke="${INK}" stroke-width="1.8" fill="#ff7eb6" stroke-linejoin="round"/>
-    ${flags ? `<path d="M10 58 Q40 30 54 24 M108 24 Q132 36 150 58" stroke="#8a7a90" stroke-width="1" fill="none"/>
-      ${[[16, 50, '#ff5a5a'], [24, 43, '#ffd23b'], [33, 36, '#4fb3ff'], [42, 30, '#62cc5c'], [118, 30, '#ff7eb6'], [127, 36, '#9b7bff'], [136, 43, '#ffd23b'], [144, 51, '#4fb3ff']].map(([x, y, c]) => `<path d="M${x - 3} ${y} L${x + 3} ${y} L${x} ${y + 6}Z" fill="${c}"/>`).join('')}` : ''}
-    <path d="M6 58 L154 58 L140 86 Q80 94 20 86Z" fill="${hull}" stroke="${hullO}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M12 66 L148 66" stroke="#fff" stroke-width="3" opacity=".85"/>
-    <text x="80" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Nunito, sans-serif" letter-spacing="2">${name}</text>
-    <circle cx="26" cy="74" r="3" fill="#fff" opacity=".8"/><circle cx="134" cy="74" r="3" fill="#fff" opacity=".8"/>`;
+    <ellipse cx="80" cy="93" rx="70" ry="5" fill="rgba(0,60,120,.16)"/>
+    <circle cx="114" cy="7.5" r="3.6" fill="#fff" opacity=".88"/><circle cx="122" cy="5.5" r="4.8" fill="#fff" opacity=".76"/><circle cx="131" cy="7" r="3.2" fill="#fff" opacity=".62"/>
+    ${fun}
+    <rect x="109" y="14" width="6" height="24" fill="rgba(40,20,35,.16)"/>
+    <rect x="101" y="14" width="3" height="24" fill="#fff" opacity=".3"/>
+    <rect x="99" y="14" width="16" height="24" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="2"/>
+    <rect x="96.5" y="10" width="21" height="6" rx="2.2" fill="#3a2a35"/>
+    <path d="M99 12.2 H115" stroke="#6c5866" stroke-width="1.2" stroke-linecap="round"/>
+    <rect x="52" y="24" width="56" height="18" rx="5" fill="#fff" stroke="#b9b0c9" stroke-width="2.2"/>
+    <rect x="53" y="38" width="54" height="4" rx="2" fill="#e6e0f0"/>
+    ${[60, 72, 84, 96].map((x) => `<rect x="${x - 4}" y="28.5" width="8" height="7.5" rx="2" fill="#7cc8ff" stroke="#3688cf" stroke-width="1.4"/>
+      <path d="M${x - 2} 33.5 L${x + 1.5} 30" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>`).join('')}
+    <rect x="33" y="40" width="98" height="20" rx="5" fill="#fff" stroke="#b9b0c9" stroke-width="2.2"/>
+    <rect x="34" y="55" width="96" height="4.5" rx="2" fill="#e6e0f0"/>
+    ${[44, 56, 68, 80, 92, 104].map((x) => `<circle cx="${x}" cy="49.5" r="3.6" fill="#7cc8ff" stroke="#3688cf" stroke-width="1.4"/>
+      <circle cx="${x - 1}" cy="48.5" r="1.1" fill="#fff" opacity=".75"/>`).join('')}
+    <circle cx="119" cy="49.5" r="4.6" fill="#fff" stroke="#ff5a5a" stroke-width="2.2"/>
+    <path d="M29 40 V21" stroke="#6b5666" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="29" cy="20" r="1.8" fill="#ffd23b"/>
+    <path d="M29 21 L44 25.5 L29 30Z" fill="#ff7eb6" stroke="#d6458c" stroke-width="1.4" stroke-linejoin="round"/>
+    ${flags ? `<path d="M10 58 Q40 30 54 24 M108 24 Q132 36 150 58" stroke="#8a7a90" stroke-width="1.2" fill="none"/>
+      ${[[16, 50, '#ff5a5a'], [24, 43, '#ffd23b'], [33, 36, '#4fb3ff'], [42, 30, '#62cc5c'], [118, 30, '#ff7eb6'], [127, 36, '#9b7bff'], [136, 43, '#ffd23b'], [144, 51, '#4fb3ff']].map(([x, y, c]) => `<path d="M${x - 3.2} ${y} L${x + 3.2} ${y} L${x} ${y + 6.5}Z" fill="${c}" stroke="rgba(58,42,53,.2)" stroke-width=".7"/>`).join('')}` : ''}
+    <path d="M6 58 H154 L141 86 Q80 94.5 19 86Z" fill="${hull}" stroke="${hullO}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M15 78 Q80 86.5 145 78 L141 86 Q80 94.5 19 86Z" fill="rgba(40,20,35,.15)"/>
+    <path d="M11 65.5 H149" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+    <circle cx="25" cy="74" r="3.2" fill="#fff" stroke="${hullO}" stroke-width="1.3"/><circle cx="135" cy="74" r="3.2" fill="#fff" stroke="${hullO}" stroke-width="1.3"/>
+    <text x="80" y="81.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" stroke="rgba(58,42,53,.32)" stroke-width="2.2" paint-order="stroke" font-family="Nunito, sans-serif" letter-spacing="2">${name}</text>
+    <path d="M18 91 Q34 88 50 91 T82 91 T114 91 T142 91" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/>`;
 }
 export const ship = (o) => svg(shipInner(o), { vb: '0 0 160 100', par: 'xMidYMax meet' });
 
