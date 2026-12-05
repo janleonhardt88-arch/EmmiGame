@@ -70,13 +70,29 @@ function makeTask() {
 
 function braceletSvg(beads, { r = 36 } = {}) {
   const n = Math.max(beads.length, 1);
-  const parts = beads.map((b, i) => {
-    const a = (i / Math.max(n, 8)) * Math.PI * 2 - Math.PI / 2;
-    const x = 50 + Math.cos(a) * r, y = 50 + Math.sin(a) * r;
-    const s = 0.16;
-    return `<g transform="translate(${(x - 50 * s).toFixed(1)} ${(y - 50 * s).toFixed(1)}) scale(${s})">${art.beadBody({ ...b, label: null })}</g>`;
+  const slots = Math.max(n, 8);
+  const spacers = beads.map((_, i) => {
+    const a = ((i + 0.5) / slots) * Math.PI * 2 - Math.PI / 2;
+    const x = (50 + Math.cos(a) * r).toFixed(1), y = (50 + Math.sin(a) * r).toFixed(1);
+    return `<circle cx="${x}" cy="${y}" r="2.1" fill="#ffd23b" stroke="#c98500" stroke-width=".9"/><circle cx="${(Number(x) - .6).toFixed(1)}" cy="${(Number(y) - .6).toFixed(1)}" r=".6" fill="#fff" opacity=".85"/>`;
   }).join('');
-  return art.svg(`<circle cx="50" cy="50" r="${r}" fill="none" stroke="#e2c9a8" stroke-width="2.5"/>${parts}`);
+  const parts = beads.map((b, i) => {
+    const a = (i / slots) * Math.PI * 2 - Math.PI / 2;
+    const x = 50 + Math.cos(a) * r, y = 50 + Math.sin(a) * r;
+    const s = 0.165;
+    return `<ellipse cx="${(x + .8).toFixed(1)}" cy="${(y + 1.8).toFixed(1)}" rx="6.6" ry="5.6" fill="rgba(90,60,80,.13)"/>
+      <g transform="translate(${(x - 50 * s).toFixed(1)} ${(y - 50 * s).toFixed(1)}) scale(${s})">${art.beadBody({ ...b, label: null })}</g>`;
+  }).join('');
+  // Kleiner goldener Verschluss oben rechts zwischen Perle 0 und 1
+  const ca = (0.5 / slots) * Math.PI * 2 - Math.PI / 2;
+  const cx = (50 + Math.cos(ca) * r).toFixed(1), cy = (50 + Math.sin(ca) * r).toFixed(1);
+  const clasp = beads.length ? '' : `<g transform="translate(${cx} ${cy}) rotate(22)"><rect x="-4" y="-2.4" width="8" height="4.8" rx="2.4" fill="#ffd23b" stroke="#c98500" stroke-width="1.1"/><circle cx="-1.2" cy="-.6" r=".8" fill="#fff" opacity=".8"/></g>`;
+  return art.svg(`
+    <circle cx="50" cy="52" r="${r}" fill="none" stroke="rgba(120,85,100,.12)" stroke-width="5"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="#c99e6b" stroke-width="4.2"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="#f7e2be" stroke-width="2.4"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="#fff9eb" stroke-width="1.1" stroke-dasharray="3.2 2.8" stroke-linecap="round"/>
+    ${spacers}${clasp}${parts}`);
 }
 
 function render() {
