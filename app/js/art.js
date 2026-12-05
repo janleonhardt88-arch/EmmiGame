@@ -1362,10 +1362,10 @@ export function clock(h, m) {
     <circle cx="50" cy="50" r="42.5" fill="#fffdf8" stroke="#f0c8dd" stroke-width="1.8"/>
     <circle cx="50" cy="50" r="24" fill="#fff6fb" opacity=".7"/>
     ${ticks}${nums}
-    <g transform="rotate(${ha} 50 50)">
+    <g class="hand-h" transform="rotate(${ha} 50 50)">
       <path d="M47 52 L48.2 28 Q50 25 51.8 28 L53 52Z" fill="#ff4f94" stroke="#c72868" stroke-width="1.4" stroke-linejoin="round"/>
     </g>
-    <g transform="rotate(${ma} 50 50)">
+    <g class="hand-m" transform="rotate(${ma} 50 50)">
       <path d="M48 52 L48.8 15 Q50 12.5 51.2 15 L52 52Z" fill="#7356e0" stroke="#4e35b3" stroke-width="1.2" stroke-linejoin="round"/>
     </g>
     <circle cx="50" cy="50" r="4.6" fill="#ffd644" stroke="#4a3552" stroke-width="2"/>`);

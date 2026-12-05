@@ -143,10 +143,9 @@ async function typeNumber(n) {
   await page.click('[data-act="ballet-clock"]', f); await sleep(300);
   for (let i = 0; i < 8; i++) {
     const [h, m] = await page.evaluate(() => {
-      const ps = [...document.querySelectorAll('.big-clock path')];
-      const rot = (c) => Number(ps.find((x) => x.getAttribute('stroke') === c).getAttribute('transform').match(/rotate\(([\d.]+)/)[1]);
-      let hh = Math.floor((rot('#ff5a9a') + 0.01) / 30); if (hh === 0) hh = 12;
-      return [hh, Math.round(rot('#7356e0') / 6)];
+      const rot = (c) => Number(document.querySelector('.big-clock .' + c).getAttribute('transform').match(/rotate\(([\d.]+)/)[1]);
+      let hh = Math.floor((rot('hand-h') + 0.01) / 30); if (hh === 0) hh = 12;
+      return [hh, Math.round(rot('hand-m') / 6)];
     });
     await page.click(`.topt[data-h="${h}"][data-m="${m}"]`, f);
     await sleep(1600);
