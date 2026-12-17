@@ -678,16 +678,16 @@ forest_floor = url(480, 96, """
 garden_hills = url(480, 128, """
   <defs>
     <linearGradient id='gh1' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#d2f4b8'/>
-      <stop offset='100%' stop-color='#b5e898'/>
+      <stop offset='0%' stop-color='#d8ecc2'/>
+      <stop offset='100%' stop-color='#b9d99f'/>
     </linearGradient>
     <linearGradient id='gh2' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#b5e896'/>
-      <stop offset='100%' stop-color='#96da74'/>
+      <stop offset='0%' stop-color='#c3dfa8'/>
+      <stop offset='100%' stop-color='#9cc586'/>
     </linearGradient>
     <linearGradient id='gh3' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#98db74'/>
-      <stop offset='100%' stop-color='#82cc60'/>
+      <stop offset='0%' stop-color='#b4d898'/>
+      <stop offset='100%' stop-color='#a9cf89'/>
     </linearGradient>
   </defs>
   <path d='M0 82 Q64 34 138 68 Q218 22 308 66 Q394 28 480 68 V128 H0Z' fill='url(#gh1)'/>
@@ -1072,11 +1072,11 @@ css = f'''/* Gezeichnete Hintergrund-Dekorationen – erzeugt mit tools/make-sce
   linear-gradient(180deg, #8fd3ff, #d4f1ff 68%, #eefaff); }}
 .garden, .garden .beds {{ background:
   var(--sc-meadow) 0 0 / 220px 220px repeat,
-  linear-gradient(180deg, #95db72, #82cc60); }}
+  linear-gradient(180deg, var(--grass), #98c281); }}
 .house-scene {{ background:
   var(--sc-hills) 0 calc(45% + 1px) / 100% 22% no-repeat,
   var(--sc-meadow) 0 100% / 220px 220px repeat,
-  linear-gradient(#8fd3ff, #e4f6ff 55%, #8fd46b 55%); }}
+  linear-gradient(#8fd3ff, #e4f6ff 55%, var(--grass) 55%); }}
 .house-scene .map-sky {{ background:
   var(--sc-hills) 0 100% / 100% 38% no-repeat,
   var(--sc-clouds) 50% 8% / min(960px, 100%) auto no-repeat,

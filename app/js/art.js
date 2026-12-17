@@ -845,6 +845,13 @@ export function avatar(look, beltColor = '#ffffff', { outfit = 'gi', mic = false
     ${legs}
     <g class="arm-l">${drawArm(armL, sleeve, sleeveO, shortL, armCuff)}${handL}</g>
     ${torso}
+    ${outfit === 'casual' ? `<path d="M40 66 Q44 84 68 96" stroke="#93532f" stroke-width="4" fill="none"/>
+      <path d="M40 66 Q44 84 68 96" stroke="#ffd398" stroke-width="2" fill="none"/>
+      <g transform="translate(67 99) rotate(9)">
+        <rect x="-12" y="-10" width="24" height="21" rx="6" fill="#a55931" stroke="#693b2c" stroke-width="2"/>
+        <rect x="-10" y="-8" width="20" height="17" rx="5" fill="#fff1d2" stroke="#edb56e" stroke-dasharray="2 1.5"/>
+        <g transform="scale(.17)">${flowerHead()}</g>
+      </g>` : ''}
     <g class="arm-r">${drawArm(armR, sleeve, sleeveO, shortR, armCuff)}${micSvg}${handR}</g>
     <path d="M58 67 Q66.5 69 66.5 81 L66 101 L60 101 Q62.5 84 58 67Z" fill="rgba(42,26,53,.07)"/>
     <path d="M38 69 Q36.5 77 37.5 85" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".28"/>
@@ -856,6 +863,22 @@ export function avatar(look, beltColor = '#ffffff', { outfit = 'gi', mic = false
 }
 
 // ---------- Kleinteile & Icons ----------
+// Emmis Sonnenblume vom App-Symbol, auch im Kleinformat.
+function flowerHead() {
+  return `<g fill="#ffd23b" stroke="#dc9000" stroke-width="3">
+    ${Array.from({ length: 12 }, (_, i) => `<ellipse cy="-30" rx="11" ry="17" transform="rotate(${i * 30})"/>`).join('')}
+    <circle r="23" fill="#bb803e" stroke="#875124"/>
+  </g>${face(0, 0, 1.2)}`;
+}
+export const sunflowerMark = () => svg(flowerHead(), { vb: '-50 -50 100 100', cls: 'sunflower-mark' });
+
+export const hammer = () => svg(`
+  <g transform="rotate(38 50 50)" stroke-width="5" stroke-linejoin="round">
+    <rect x="41" y="24" width="18" height="70" rx="7" fill="#edb568" stroke="#89542f"/>
+    <path d="M17 11 H65 Q88 11 89 40 L66 30 L59 38 H17Z" fill="#a2afc6" stroke="#534965"/>
+    <path d="M26 19 H58" stroke="#fff" stroke-linecap="round"/>
+  </g>`);
+
 export const star = () => svg(`
   <path d="M50 8 C53 8 59 27 62 32 C67 34 89 35 90 38 C91 41 74 54 71 59 C71 65 78 85 75 87 C72 89 55 76 50 74 C45 76 28 89 25 87 C22 85 29 65 29 59 C26 54 9 41 10 38 C11 35 33 34 38 32 C41 27 47 8 50 8Z" fill="#ffd644" stroke="#d98e00" stroke-width="5.5" stroke-linejoin="round"/>
   <path d="M50 74 C55 76 72 89 75 87 C78 85 71 65 71 59 C74 54 91 41 90 38 L50 53Z" fill="#f5b300" opacity=".45"/>
@@ -997,9 +1020,9 @@ export const sun = () => svg(`
 
 export const hills = () => svg(`
   <defs>
-    <linearGradient id="art-h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9edae"/><stop offset="1" stop-color="#9fd97c"/></linearGradient>
-    <linearGradient id="art-h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aee48e"/><stop offset="1" stop-color="#89cf66"/></linearGradient>
-    <linearGradient id="art-h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97dc73"/><stop offset="1" stop-color="#7ec958"/></linearGradient>
+    <linearGradient id="art-h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ecc2"/><stop offset="1" stop-color="#b9d99f"/></linearGradient>
+    <linearGradient id="art-h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3dfa8"/><stop offset="1" stop-color="#9cc586"/></linearGradient>
+    <linearGradient id="art-h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4d898"/><stop offset="1" stop-color="#a9cf89"/></linearGradient>
   </defs>
   <path d="M0 64 Q12 38 25 49 Q38 26 53 45 Q67 21 82 41 Q92 29 100 39 L100 100 L0 100Z" fill="#cfe9f2" opacity=".75"/>
   <path d="M0 70 Q15 29 36 51 Q56 19 76 47 Q90 31 100 45 L100 100 L0 100Z" fill="url(#art-h1)"/>
