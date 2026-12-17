@@ -4,7 +4,7 @@ import { beltIndex, DOJO_ROWS, DOJO_DIV_FROM_BELT, DOJO_BOARDS, DOJO_FAST_MS } f
 import * as art from '../art.js';
 import { sfx } from '../audio.js';
 import { dojoTask } from '../math.js';
-import { $, esc, hairColor, belt, openModal, closeModal, confetti, addStars, addXP } from '../ui.js';
+import { $, esc, hairColor, belt, roundResult, closeModal, addXP } from '../ui.js';
 import { quest } from '../daily.js';
 
 let dojo = null;
@@ -146,20 +146,17 @@ function finishDojo() {
   state.stats.correct += first;
   save();
   renderDojo();
-  confetti(first >= 8 ? 90 : 40);
-  sfx.fanfare();
-  openModal(`
-    <div class="avatar-mid">${art.avatar(hairColor(), belt().color)}</div>
-    <h2>${first >= 8 ? 'Wahnsinn' : first >= 5 ? 'Super' : 'Gut gemacht'}, ${esc(state.name)}!</h2>
-    <p class="big">Alle ${DOJO_BOARDS} Bretter zerschlagen! 🥋</p>
+  roundResult({
+    stars,
+    title: `${first >= 8 ? 'Wahnsinn' : first >= 5 ? 'Super' : 'Gut gemacht'}, ${esc(state.name)}!`,
+    avatar: art.avatar(hairColor(), belt().color),
+    details: `<p class="big">Alle ${DOJO_BOARDS} Bretter zerschlagen! 🥋</p>
     <div class="result-row"><span>Beim ersten Versuch</span><b>${first} / ${DOJO_BOARDS}</b></div>
     <div class="result-row"><span>Blitzschnell ⚡</span><b>${fast}</b></div>
-    ${isBest ? '<p class="news">🏆 Neuer Rekord!</p>' : ''}
-    <div class="btn-row">
-      <button class="btn big" data-act="close">Fertig</button>
-      <button class="btn primary big" data-act="dojo-again">Nochmal!</button>
-    </div>`, { cls: 'celebrate' });
-  if (stars) setTimeout(() => addStars(stars), 300);
+    ${isBest ? '<p class="news">🏆 Neuer Rekord!</p>' : ''}`,
+    actions: `<button class="btn big" data-act="close">Fertig</button>
+      <button class="btn primary big" data-act="dojo-again">Nochmal!</button>`,
+  });
   addXP(first);
 }
 export { dojoConfig };

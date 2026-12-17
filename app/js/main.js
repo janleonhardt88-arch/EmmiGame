@@ -198,7 +198,7 @@ for (const p of PLACES) Object.assign(actions, p.mod.actions);
 
 // Schnittstelle für die Spiel-Module
 Object.assign(api, {
-  openModal: ui.openModal, closeModal: ui.closeModal, toast: ui.toast, confetti: ui.confetti,
+  roundResult: ui.roundResult, openModal: ui.openModal, closeModal: ui.closeModal, toast: ui.toast, confetti: ui.confetti,
   addStars: ui.addStars, addXP: ui.addXP, renderTop: ui.renderTop, wordRows: ui.wordRows,
   hairColor: ui.hairColor, belt: ui.belt,
   go, render, quest, screen: () => screen,

@@ -284,7 +284,7 @@ function arrive(to, { first, total }) {
   const s = sh();
   const homecoming = to === 0;
   s.port = to;
-  if (homecoming) s.trips++;
+  if (homecoming) { s.trips++; s.shells += 10; }
   const p = PORTS[to];
   let stamp = '';
   if (COUNTRIES.some((c) => c.id === p.country) && !state.stamps[p.country]) { state.stamps[p.country] = true; stamp = p.flag; }
@@ -294,12 +294,12 @@ function arrive(to, { first, total }) {
   const g = GREETINGS[p.country];
   const greet = (key) => `<button class="word greet" data-act="say" data-lang="${g.tts}" data-text="${esc(g[key].say)}"><span class="gw">${GREETING_WORDS[key]}</span><span class="w">${esc(g[key].say)}${g[key].say !== g[key].show ? `<small>${esc(g[key].show)}</small>` : ''}</span><span class="how">${esc(g[key].how)}</span><span class="spk">${art.iconSpeaker()}</span></button>`;
   const animals = leg?.animals.map((k) => SEA_ANIMALS[k].ico).join(' ');
-  api.confetti(homecoming ? 120 : first >= 5 ? 70 : 30);
-  sfx.fanfare();
-  api.openModal(`
-    <div class="postcard">
+  api.roundResult({
+    stars: first + 1 + (homecoming ? 10 : 0),
+    title: homecoming ? `Rundreise geschafft! 🏆<br>Zurück in ${p.de}` : `Willkommen in ${p.de}!`,
+    fanfare: false,
+    details: `<div class="postcard">
       <div class="pc-pic"><span class="pc-sight">${p.sight}</span><span class="pc-flag">${p.flag}</span></div>
-      <h2>${homecoming ? `Rundreise geschafft! 🏆<br>Zurück in ${p.de}` : `Willkommen in ${p.de}!`}</h2>
       <p class="pc-fact">${esc(p.fact)} <button class="say-btn" data-act="say" data-lang="de-DE" data-text="${esc(p.fact)}" aria-label="Vorlesen">🔊</button></p>
       ${g && p.country !== 'de' ? `<div class="words">${greet('hi')}${greet('thanks')}${greet('bye')}</div>` : ''}
     </div>
@@ -307,15 +307,12 @@ function arrive(to, { first, total }) {
     <div class="result-row"><span>Gesammelte Muscheln</span><b>+${leg?.shells || 0} 🐚</b></div>
     ${animals ? `<div class="result-row"><span>Gesehen</span><b>${animals}</b></div>` : ''}
     ${stamp ? `<div class="result-row"><span>Neuer Stempel im Reisepass</span><b>${stamp}</b></div>` : ''}
-    ${homecoming ? '<div class="result-row"><span>Bonus für die ganze Reise</span><b>+10 ⭐ +10 🐚</b></div>' : ''}
-    <div class="btn-row">
-      <button class="btn big" data-act="close">An Land gehen</button>
-      <button class="btn primary big" data-act="harbor-again">Weiterfahren ⛴️</button>
-    </div>`, { cls: 'celebrate' });
+    ${homecoming ? '<div class="result-row"><span>Bonus für die ganze Reise</span><b>+10 ⭐ +10 🐚</b></div>' : ''}`,
+    actions: `<button class="btn big" data-act="close">An Land gehen</button>
+      <button class="btn primary big" data-act="harbor-again">Weiterfahren ⛴️</button>`,
+  });
   speak(homecoming ? 'Rundreise geschafft!' : `Willkommen in ${p.de}!`, 'de-DE');
   if (g && p.country !== 'de') speak(g.hi.say, g.tts, { queue: true });
-  if (homecoming) s.shells += 10;
-  setTimeout(() => api.addStars(first + 1 + (homecoming ? 10 : 0)), 400);
   api.addXP(first);
   leg = null;
 }
@@ -416,17 +413,17 @@ function knotStep(el) {
   s.shells += 3;
   save();
   renderKnot();
-  api.confetti(50);
-  sfx.fanfare();
-  api.openModal(`
-    <div class="big-ico">${art.emoji(knot.k.ico)}</div>
-    <h2>${firstTime ? 'Neuer Knoten gelernt!' : 'Super geknotet!'}</h2>
-    <p class="big">${esc(knot.k.de)} – 🇵🇹 ${esc(knot.k.pt)}</p>
+  api.roundResult({
+    stars: firstTime ? 3 : 1,
+    title: firstTime ? 'Neuer Knoten gelernt!' : 'Super geknotet!',
+    picture: `<div class="big-ico">${art.emoji(knot.k.ico)}</div>`,
+    fanfare: false,
+    details: `<p class="big">${esc(knot.k.de)} – 🇵🇹 ${esc(knot.k.pt)}</p>
     <div class="result-row"><span>Belohnung</span><b>+3 🐚 ${firstTime ? '+3 ⭐' : '+1 ⭐'}</b></div>
-    <p class="note">Probier den Knoten doch mal mit einer echten Schnur aus! 🧶</p>
-    <div class="btn-row"><button class="btn big" data-act="harbor-knots">Noch ein Knoten</button><button class="btn primary big" data-act="harbor-home">Zum Hafen</button></div>`, { cls: 'celebrate' });
+    <p class="note">Probier den Knoten doch mal mit einer echten Schnur aus! 🧶</p>`,
+    actions: `<button class="btn big" data-act="harbor-knots">Noch ein Knoten</button><button class="btn primary big" data-act="harbor-home">Zum Hafen</button>`,
+  });
   speak(knot.k.pt, 'pt-PT');
-  setTimeout(() => api.addStars(firstTime ? 3 : 1), 400);
   api.addXP(2);
 }
 

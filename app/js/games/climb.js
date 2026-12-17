@@ -175,16 +175,15 @@ function top() {
   setTimeout(() => {
     round = null;
     render();
-    api.confetti(70);
-    api.openModal(`
-      <div class="big-ico">${art.bell()}</div>
-      <h2>Ganz oben, ${esc(state.name)}! 🧗‍♀️</h2>
-      <p class="big"><b>${first}</b> von ${HOLDS} Griffen beim ersten Versuch.</p>
-      <div class="btn-row">
-        <button class="btn big" data-act="close">Fertig</button>
-        <button class="btn primary big" data-act="climb-again">Nochmal klettern!</button>
-      </div>`, { cls: 'celebrate' });
-    setTimeout(() => api.addStars(first + 2), 400);
+    api.roundResult({
+      stars: first + 2,
+      title: `Ganz oben, ${esc(state.name)}! 🧗‍♀️`,
+      picture: `<div class="big-ico">${art.bell()}</div>`,
+      fanfare: false,
+      details: `<p class="big"><b>${first}</b> von ${HOLDS} Griffen beim ersten Versuch.</p>`,
+      actions: `<button class="btn big" data-act="close">Fertig</button>
+        <button class="btn primary big" data-act="climb-again">Nochmal klettern!</button>`,
+    });
     api.addXP(first);
   }, 1400);
 }

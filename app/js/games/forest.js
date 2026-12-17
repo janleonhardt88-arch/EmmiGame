@@ -128,20 +128,17 @@ function finish({ first, total }) {
   api.quest('forest');
   save();
   render();
-  api.confetti(first >= 6 ? 70 : 30);
-  sfx.fanfare();
   const finds = gotFinds.map((k) => FINDS[k].ico).join(' ');
-  api.openModal(`
-    <div class="big-ico">${art.emoji('🌲')}</div>
-    <h2>Toller Waldspaziergang, ${esc(state.name)}!</h2>
-    <p class="big"><b>${first}</b> von ${total} beim ersten Versuch.</p>
+  api.roundResult({
+    stars: first + 1,
+    title: `Toller Waldspaziergang, ${esc(state.name)}!`,
+    picture: `<div class="big-ico">${art.emoji('🌲')}</div>`,
+    details: `<p class="big"><b>${first}</b> von ${total} beim ersten Versuch.</p>
     <div class="result-row"><span>Gesammeltes Holz</span><b>+${gotWood} 🪵</b></div>
-    ${finds ? `<div class="result-row"><span>Gefunden</span><b>${finds}</b></div>` : ''}
-    <div class="btn-row">
-      <button class="btn big" data-act="goto" data-to="house">Zum Häuschen 🏡</button>
-      <button class="btn primary big" data-act="forest-again">Nochmal!</button>
-    </div>`, { cls: 'celebrate' });
-  setTimeout(() => api.addStars(first + 1), 400);
+    ${finds ? `<div class="result-row"><span>Gefunden</span><b>${finds}</b></div>` : ''}`,
+    actions: `<button class="btn big" data-act="goto" data-to="house">Zum Häuschen 🏡</button>
+      <button class="btn primary big" data-act="forest-again">Nochmal!</button>`,
+  });
   api.addXP(first);
 }
 

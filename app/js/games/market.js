@@ -149,13 +149,15 @@ function finishSale() {
   sale = null;
   speak('Obrigado!', 'pt-PT');
   api.quest('market');
-  api.openModal(`
-    <div class="big-ico">${s.customer.art()}</div>
-    <h2>Danke schön! 💛</h2>
-    <p class="big">Verkauft für <b>${fmt(s.total)}</b>.</p>
-    <p>${s.firstOk === 2 ? 'Alles beim ersten Versuch richtig! 🌟' : 'Gut gerechnet!'}</p>
-    <div class="btn-row"><button class="btn big" data-act="close">Fertig</button>${basketItems().length ? '<button class="btn primary big" data-act="market-next">Nächster Kunde</button>' : ''}</div>`, { cls: 'celebrate' });
-  setTimeout(() => api.addStars(stars), 300);
+  api.roundResult({
+    stars,
+    title: `Danke schön! 💛`,
+    picture: `<div class="big-ico">${s.customer.art()}</div>`,
+    fanfare: false,
+    details: `<p class="big">Verkauft für <b>${fmt(s.total)}</b>.</p>
+    <p>${s.firstOk === 2 ? 'Alles beim ersten Versuch richtig! 🌟' : 'Gut gerechnet!'}</p>`,
+    actions: `<button class="btn big" data-act="close">Fertig</button>${basketItems().length ? '<button class="btn primary big" data-act="market-next">Nächster Kunde</button>' : ''}`,
+  });
   api.addXP(s.firstOk);
   renderSell();
 }

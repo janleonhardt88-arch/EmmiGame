@@ -335,16 +335,14 @@ function finish(id, { first, total }) {
   api.quest('globe');
   save();
   render();
-  api.confetti(isNew ? 80 : 40);
-  sfx.fanfare();
-  api.openModal(`
-    ${cardHtml(id)}
+  api.roundResult({
+    stars: first + 1 + (isNew ? 3 : 0),
+    title: `Gut gelandet, ${esc(state.name)}!`,
+    details: `${cardHtml(id)}
     <div class="result-row"><span>Beim ersten Versuch</span><b>${first} von ${total}</b></div>
-    ${isNew ? `<div class="result-row"><span>Neuer Stempel im Reisepass</span><b>${byId(id).flag} +3 ⭐</b></div>` : ''}
-    <div class="btn-row">
-      <button class="btn primary big" data-act="close">Weiterreisen ✈️</button>
-    </div>`, { cls: 'celebrate' });
-  setTimeout(() => api.addStars(first + 1 + (isNew ? 3 : 0)), 400);
+    ${isNew ? `<div class="result-row"><span>Neuer Stempel im Reisepass</span><b>${byId(id).flag} +3 ⭐</b></div>` : ''}`,
+    actions: `<button class="btn primary big" data-act="close">Weiterreisen ✈️</button>`,
+  });
   api.addXP(first);
 }
 

@@ -158,15 +158,14 @@ function finishDance() {
   api.quest('ballet');
   render();
   const stars = Math.max(0, best - 2);
-  api.confetti(best >= 6 ? 80 : 30);
-  sfx.fanfare();
-  api.openModal(`
-    <div class="avatar-mid">${dancerSvg()}</div>
-    <h2>Toll getanzt, ${esc(state.name)}! 🩰</h2>
-    <p class="big">Du hast dir <b>${best}</b> Schritte gemerkt.</p>
-    ${isBest ? '<p class="news">🏆 Neuer Rekord!</p>' : ''}
-    <div class="btn-row"><button class="btn big" data-act="close">Fertig</button><button class="btn primary big" data-act="ballet-dance-again">Nochmal!</button></div>`, { cls: 'celebrate' });
-  if (stars) setTimeout(() => api.addStars(stars), 400);
+  api.roundResult({
+    stars,
+    title: `Toll getanzt, ${esc(state.name)}! 🩰`,
+    avatar: dancerSvg(),
+    details: `<p class="big">Du hast dir <b>${best}</b> Schritte gemerkt.</p>
+    ${isBest ? '<p class="news">🏆 Neuer Rekord!</p>' : ''}`,
+    actions: `<button class="btn big" data-act="close">Fertig</button><button class="btn primary big" data-act="ballet-dance-again">Nochmal!</button>`,
+  });
   api.addXP(Math.max(0, best - 2));
 }
 
@@ -280,14 +279,13 @@ function finishClock() {
   save();
   api.quest('ballet');
   render();
-  api.confetti(60);
-  sfx.fanfare();
-  api.openModal(`
-    <div class="big-ico">${art.clock(10, 10)}</div>
-    <h2>Du kannst die Uhr lesen! 🕐</h2>
-    <p class="big"><b>${first}</b> von ${CLOCK_TASKS} beim ersten Versuch.</p>
-    <div class="btn-row"><button class="btn big" data-act="close">Fertig</button><button class="btn primary big" data-act="ballet-clock-again">Nochmal!</button></div>`, { cls: 'celebrate' });
-  setTimeout(() => api.addStars(first + 1), 400);
+  api.roundResult({
+    stars: first + 1,
+    title: `Du kannst die Uhr lesen! 🕐`,
+    picture: `<div class="big-ico">${art.clock(10, 10)}</div>`,
+    details: `<p class="big"><b>${first}</b> von ${CLOCK_TASKS} beim ersten Versuch.</p>`,
+    actions: `<button class="btn big" data-act="close">Fertig</button><button class="btn primary big" data-act="ballet-clock-again">Nochmal!</button>`,
+  });
   api.addXP(first);
 }
 

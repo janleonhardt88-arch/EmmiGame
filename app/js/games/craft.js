@@ -205,18 +205,15 @@ function finish() {
   api.quest('craft');
   save();
   render();
-  api.confetti(70);
-  sfx.fanfare();
-  api.openModal(`
-    <div class="bracelet-big">${braceletSvg(made)}</div>
-    <h2>Dein Armband ist fertig! 📿</h2>
-    <p class="big"><b>${first}</b> von ${STEPS} Perlen beim ersten Versuch.</p>
-    <p>Es liegt jetzt in deinem Schmuckkästchen.</p>
-    <div class="btn-row">
-      <button class="btn big" data-act="close">Fertig</button>
-      <button class="btn primary big" data-act="craft-again">Noch eins!</button>
-    </div>`, { cls: 'celebrate' });
-  setTimeout(() => api.addStars(first + 2), 400);
+  api.roundResult({
+    stars: first + 2,
+    title: `Dein Armband ist fertig! 📿`,
+    picture: `<div class="bracelet-big">${braceletSvg(made)}</div>`,
+    details: `<p class="big"><b>${first}</b> von ${STEPS} Perlen beim ersten Versuch.</p>
+    <p>Es liegt jetzt in deinem Schmuckkästchen.</p>`,
+    actions: `<button class="btn big" data-act="close">Fertig</button>
+      <button class="btn primary big" data-act="craft-again">Noch eins!</button>`,
+  });
   api.addXP(first);
 }
 

@@ -40,16 +40,55 @@ export function renderTop() {
 
 // ============ Modals, Effekte ============
 export function openModal(html, { cls = '', closable = true } = {}) {
-  // Am Ende einer Runde gibt es einen Witz oder einen „Wusstest du?"-Fakt
-  if (cls.includes('celebrate') && !html.includes('belt-up') && !html.includes('data-act="collect"')) {
-    html = html.includes('<div class="btn-row">') ? html.replace('<div class="btn-row">', funBox() + '<div class="btn-row">') : html + funBox();
-  }
   const layer = $('#modal-layer');
   music.setTaskModal(cls === 'task-modal');
   layer.hidden = false;
   layer.innerHTML = `<div class="modal-backdrop"></div><div class="modal ${cls}" role="dialog">${closable ? '<button class="modal-x" data-act="close" aria-label="Schließen">✕</button>' : ''}${html}</div>`;
   return $('.modal', layer);
 }
+// Die Belohnung gehört Emmi sofort. Nur die Anzeige zählt nach und nach hoch.
+export function roundResult({ title, stars, avatar, picture = '', details, actions, fanfare = true }) {
+  if (stars > 0) {
+    creditStars(stars);
+    renderTop();
+  }
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const countMs = reduced ? 0 : Math.min(780, stars * 90);
+  const m = openModal(`
+    <div class="result-hero">
+      <div class="avatar-mid">${avatar || art.avatar(hairColor(), belt().color, { outfit: 'casual' })}</div>
+      ${picture}
+      <span class="result-stamp">${art.sunflowerMark()}</span>
+    </div>
+    <h2>${title}</h2>
+    ${stars ? `<div class="result-stars" aria-label="Plus ${stars} Sterne">${art.star()}<b>+${reduced ? stars : 0}</b></div>` : ''}
+    <div class="result-details" style="--wait:${700 + countMs}ms">
+      <button class="btn gift">🎁 Geschenk öffnen</button>
+      ${details}
+    </div>
+    <div class="btn-row">${actions}</div>`, { cls: 'celebrate result' });
+  $('.gift', m).addEventListener('click', (e) => {
+    e.currentTarget.outerHTML = funBox();
+    sfx.pop();
+    $('.fun-box', m).scrollIntoView({ block: 'nearest' });
+  });
+  setTimeout(() => {
+    if (!m.isConnected) return;
+    if (fanfare) sfx.fanfare();
+    if (reduced) return;
+    confetti(22);
+    const counter = $('.result-stars b', m);
+    if (!counter) return;
+    let shown = 0;
+    const timer = setInterval(() => {
+      if (!m.isConnected) { clearInterval(timer); return; }
+      shown++;
+      counter.textContent = '+' + shown;
+      if (shown >= stars) clearInterval(timer);
+    }, countMs / stars);
+  }, 600);
+}
+
 export function closeModal() {
   const layer = $('#modal-layer');
   music.setTaskModal(false);
@@ -99,10 +138,14 @@ export function bumpStars() {
   if (s) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
 }
 
-export function addStars(n, at) {
-  if (n <= 0) return;
+function creditStars(n) {
   state.stars += n;
   save();
+}
+
+export function addStars(n, at) {
+  if (n <= 0) return;
+  creditStars(n);
   sfx.coin();
   const s = $('#stars')?.getBoundingClientRect();
   floatText(`+${n} <span class="fi">${art.star()}</span>`, at?.x ?? (s ? s.left + s.width / 2 : innerWidth / 2), at?.y ?? (s ? s.bottom + 30 : 100));
@@ -132,7 +175,7 @@ export function beltUp(idx) {
   sfx.fanfare();
   openModal(`
     <div class="belt-up">
-      <div class="avatar-big">${art.avatar(hairColor(), b.color)}</div>
+      <div class="result-hero"><div class="avatar-big">${art.avatar(hairColor(), b.color)}</div><span class="result-stamp">${art.sunflowerMark()}</span></div>
       <h2>Hurra, ${esc(state.name)}!</h2>
       <p class="big">Du hast jetzt <b>${b.dn.replace('der ', 'den ').replace('e Gürtel', 'en Gürtel')}</b>!</p>
       ${wordRows({ pt: b.pt, en: b.en, de: b.dn })}

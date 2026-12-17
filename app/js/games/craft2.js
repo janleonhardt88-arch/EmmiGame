@@ -138,15 +138,14 @@ export const beadActions = {
     save();
     const id = beads.id;
     beads = null;
-    api.confetti(70);
-    sfx.fanfare();
-    api.openModal(`
-      <div class="bead-big">${boardSvg(target(id), { small: true })}</div>
-      <h2>Bügelperlen-Bild „${esc(PICTURES[id].de)}“ ist fertig! 🎨</h2>
-      <p class="big">${first ? 'Perfekt gespiegelt – beim ersten Versuch!' : 'Super gespiegelt!'}</p>
-      <p class="note">Beide Seiten sind gleich, nur gespiegelt. Das nennt man <b>symmetrisch</b>. 🦋</p>
-      <div class="btn-row"><button class="btn big" data-act="craft-home">Fertig</button><button class="btn primary big" data-act="craft-beads">Noch ein Bild!</button></div>`, { cls: 'celebrate' });
-    setTimeout(() => api.addStars(first ? 6 : 4), 400);
+    api.roundResult({
+      stars: first ? 6 : 4,
+      title: `Bügelperlen-Bild „${esc(PICTURES[id].de)}“ ist fertig! 🎨`,
+      picture: `<div class="bead-big">${boardSvg(target(id), { small: true })}</div>`,
+      details: `<p class="big">${first ? 'Perfekt gespiegelt – beim ersten Versuch!' : 'Super gespiegelt!'}</p>
+      <p class="note">Beide Seiten sind gleich, nur gespiegelt. Das nennt man <b>symmetrisch</b>. 🦋</p>`,
+      actions: `<button class="btn big" data-act="craft-home">Fertig</button><button class="btn primary big" data-act="craft-beads">Noch ein Bild!</button>`,
+    });
     api.addXP(first ? 5 : 3);
   },
 };
@@ -219,16 +218,15 @@ export const origamiActions = {
     api.quest('craft');
     save();
     renderOrigami();
-    api.confetti(50);
-    sfx.fanfare();
     const good = ori.tries <= 1;
-    api.openModal(`
-      <div class="big-ico">${art.emoji(ori.o.ico)}</div>
-      <h2>${esc(ori.o.de)} gefaltet!</h2>
-      <p class="big">${good ? 'Alle Schritte richtig geordnet! 🌟' : 'Geschafft! 💪'}</p>
-      <p class="note">Hol dir ein Blatt Papier und falte es in echt nach! 📄✂️</p>
-      <div class="btn-row"><button class="btn big" data-act="craft-home">Fertig</button><button class="btn primary big" data-act="craft-origami">Noch eine Figur</button></div>`, { cls: 'celebrate' });
-    setTimeout(() => api.addStars((firstTime ? 3 : 1) + (good ? 2 : 0)), 400);
+    api.roundResult({
+      stars: (firstTime ? 3 : 1) + (good ? 2 : 0),
+      title: `${esc(ori.o.de)} gefaltet!`,
+      picture: `<div class="big-ico">${art.emoji(ori.o.ico)}</div>`,
+      details: `<p class="big">${good ? 'Alle Schritte richtig geordnet! 🌟' : 'Geschafft! 💪'}</p>
+      <p class="note">Hol dir ein Blatt Papier und falte es in echt nach! 📄✂️</p>`,
+      actions: `<button class="btn big" data-act="craft-home">Fertig</button><button class="btn primary big" data-act="craft-origami">Noch eine Figur</button>`,
+    });
     api.addXP(3);
   },
 };

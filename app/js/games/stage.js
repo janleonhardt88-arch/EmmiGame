@@ -163,19 +163,18 @@ function finish() {
   api.quest('stage');
   save();
   render();
-  api.confetti(first >= 6 ? 80 : 30);
   setTimeout(() => sfx.melody(song.length ? song : [523, 659, 784]), 300);
-  api.openModal(`
-    <div class="avatar-mid">${art.avatar(api.hairColor(), '#fff', { outfit: 'tutu', mic: true })}</div>
-    <h2>Bravo, ${esc(state.name)}! 👏</h2>
-    <p class="big">Dein Lied hat <b>${first}</b> von ${ROUND} Tönen.</p>
-    <p>${LANGS[lang].flag} ${CATEGORIES[cat].de}</p>
-    <div class="btn-row">
-      <button class="btn big" data-act="close">Fertig</button>
-      <button class="btn primary big" data-act="stage-again" data-cat="${cat}">Nochmal!</button>
-    </div>`, { cls: 'celebrate' });
+  api.roundResult({
+    stars: first,
+    title: `Bravo, ${esc(state.name)}! 👏`,
+    avatar: art.avatar(api.hairColor(), '#fff', { outfit: 'tutu', mic: true }),
+    fanfare: false,
+    details: `<p class="big">Dein Lied hat <b>${first}</b> von ${ROUND} Tönen.</p>
+    <p>${LANGS[lang].flag} ${CATEGORIES[cat].de}</p>`,
+    actions: `<button class="btn big" data-act="close">Fertig</button>
+      <button class="btn primary big" data-act="stage-again" data-cat="${cat}">Nochmal!</button>`,
+  });
   speak(lang === 'pt' ? 'Muito bem!' : 'Well done!', LANGS[lang].tts);
-  if (first) setTimeout(() => api.addStars(first), 400);
   api.addXP(first);
 }
 
