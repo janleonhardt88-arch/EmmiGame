@@ -119,6 +119,7 @@ function waterTask(i) {
         el.appendChild(rain);
       }
       sfx.water();
+      sfx.rustle();
       if (correct) {
         const r = el?.getBoundingClientRect();
         const at = r ? { x: r.left + r.width / 2, y: r.top + 20 } : undefined;

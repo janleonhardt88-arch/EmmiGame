@@ -8,19 +8,20 @@ const TRACKS = ['music/garten-1.mp3', 'music/garten-2.mp3'];
 const VOL_NORMAL = 0.22;
 const VOL_FOCUS = 0.12;
 const VOL_DUCKED = 0.05;
-const FOCUS_PLACES = new Set(['dojo', 'ballet', 'stage', 'craft', 'climb']);
+const FOCUS_PLACES = new Set(['dojo', 'ballet', 'stage', 'craft', 'climb', 'forest', 'globe', 'harbor', 'market']);
 
 let enabled = true;
 let unlocked = false;
 let playing = false;
 let focus = false;
+let taskModal = false;
 let ducked = false;
 let el = null;
 let index = Math.floor(Math.random() * TRACKS.length);
 let fadeTimer = null;
 const blobs = new Map();
 
-const targetVolume = () => (ducked ? VOL_DUCKED : focus ? VOL_FOCUS : VOL_NORMAL);
+const targetVolume = () => (ducked ? VOL_DUCKED : (focus || taskModal) ? VOL_FOCUS : VOL_NORMAL);
 
 async function urlFor(src) {
   if (blobs.has(src)) return blobs.get(src);
@@ -74,6 +75,12 @@ export const music = {
   setPlace(place) {
     focus = FOCUS_PLACES.has(place);
     if (el && playing) fadeTo(el, targetVolume(), 500);
+  },
+  // Zahlenaufgaben wie das Gießen öffnen sich über dem aktuellen Ort.
+  setTaskModal(on) {
+    if (taskModal === on) return;
+    taskModal = on;
+    if (el && playing) fadeTo(el, targetVolume(), 350);
   },
   // Beim Vorlesen wird die Musik kurz leiser
   duck(on) {

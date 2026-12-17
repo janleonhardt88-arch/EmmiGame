@@ -89,18 +89,29 @@ function dojoPick(btn) {
       if (ms < DOJO_FAST_MS) dojo.fast++;
     }
     btn.classList.add('right');
+    const round = dojo;
     $('#fighter').classList.add('chop');
+    $('.speed-track i').style.animationPlayState = 'paused';
+    $('#dhint').textContent = '';
+    board.classList.remove('wobble');
+    // Kontakt bei 42 % der 600-ms-Bewegung, Holz folgt nach 120 ms.
     setTimeout(() => {
+      if (dojo !== round) return;
+      sfx.woodClack();
       board.classList.add('broken');
-      sfx.chop();
-      const hai = document.createElement('div');
-      hai.className = 'hai';
-      hai.textContent = ms < DOJO_FAST_MS && !dojo.missed ? 'HAI! ⚡' : 'HAI!';
-      board.appendChild(hai);
-    }, 160);
+      $('.board-text', board).textContent = `${round.task.text} = ${v}`;
+      const burst = document.createElement('div');
+      burst.className = 'splinters';
+      burst.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const side = i % 2 ? 1 : -1;
+        return `<i style="--dx:${side * (11 + i * 1.6)}vmin;--dy:${(i * 7) % 17 - 13}vmin;--turn:${side * (80 + i * 22)}deg;animation-delay:${120 + i * 13}ms"></i>`;
+      }).join('');
+      board.appendChild(burst);
+      $('#dhint').textContent = ms < DOJO_FAST_MS && !round.missed ? 'HAI! ⚡' : 'HAI!';
+    }, 250);
     dojo.i++;
     state.stats.boards++;
-    setTimeout(nextBoard, 1000);
+    setTimeout(() => { if (dojo === round) nextBoard(); }, 1850);
   } else {
     dojo.missed = true;
     state.stats.wrong++;

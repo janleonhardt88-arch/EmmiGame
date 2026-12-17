@@ -54,6 +54,16 @@ export const sfx = {
   correct: S(() => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.2, { type: 'triangle', vol: 0.14 }))),
   wrong: S(() => { tone(320, 0, 0.18, { slide: 220, vol: 0.12 }); tone(250, 0.16, 0.24, { slide: 170, vol: 0.12 }); }),
   chop: S(() => { noise(0, 0.18, { freq: 1600, vol: 0.6 }); tone(170, 0, 0.22, { slide: 55, vol: 0.35 }); }),
+  woodClack: S(() => {
+    noise(0, .04, { freq: 2850, vol: .34 });
+    tone(720, 0, .065, { type: 'triangle', slide: 530, vol: .19 });
+    tone(265, .006, .105, { slide: 205, vol: .23 });
+    noise(.125, .07, { freq: 1800, vol: .16 });
+  }),
+  rustle: S(() => {
+    [2600, 4100, 3200, 4800].forEach((freq, i) =>
+      noise(.28 + i * .058, .14, { freq, vol: [.055, .09, .07, .04][i] }));
+  }),
   water: S(() => { for (let i = 0; i < 6; i++) tone(700 + Math.random() * 700, i * 0.07, 0.09, { slide: 1500 + Math.random() * 500, vol: 0.06 }); }),
   coin: S(() => { tone(988, 0, 0.09, { type: 'square', vol: 0.05 }); tone(1319, 0.09, 0.28, { type: 'square', vol: 0.05 }); }),
   harvest: S(() => [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.07, 0.22, { type: 'triangle', vol: 0.12 }))),

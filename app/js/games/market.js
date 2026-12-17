@@ -1,6 +1,7 @@
 // 💶 Marktstand im Hofladen – Ernte verkaufen, Preise addieren, Wechselgeld geben
 import { state, save } from '../state.js';
 import { PLANTS, ANIMALS } from '../data.js';
+import { music } from '../music.js';
 import * as art from '../art.js';
 import { sfx, speak } from '../audio.js';
 import { api, $, pick, rnd, shuffle } from '../core.js';
@@ -27,6 +28,7 @@ function basketItems() {
 export function renderSell() {
   const el = $('#market');
   if (!el) return;
+  music.setPlace(sale ? 'market' : 'shop');
   if (sale) return renderSale(el);
   const items = basketItems();
   el.innerHTML = `
@@ -167,4 +169,4 @@ export const marketActions = {
   'market-change': () => onChange(),
 };
 
-export function leaveMarket() { sale = null; }
+export function leaveMarket() { sale = null; music.setPlace('shop'); }

@@ -4,6 +4,7 @@ import { PLANTS, ANIMALS, BELTS, beltIndex, HAIR, PRAISE } from './data.js';
 import * as art from './art.js';
 import { sfx, speak } from './audio.js';
 import { api, $, esc, pick } from './core.js';
+import { music } from './music.js';
 import { funBox } from './fun.js';
 
 export { $, esc, pick };
@@ -44,12 +45,14 @@ export function openModal(html, { cls = '', closable = true } = {}) {
     html = html.includes('<div class="btn-row">') ? html.replace('<div class="btn-row">', funBox() + '<div class="btn-row">') : html + funBox();
   }
   const layer = $('#modal-layer');
+  music.setTaskModal(cls === 'task-modal');
   layer.hidden = false;
   layer.innerHTML = `<div class="modal-backdrop"></div><div class="modal ${cls}" role="dialog">${closable ? '<button class="modal-x" data-act="close" aria-label="Schließen">✕</button>' : ''}${html}</div>`;
   return $('.modal', layer);
 }
 export function closeModal() {
   const layer = $('#modal-layer');
+  music.setTaskModal(false);
   layer.hidden = true;
   layer.innerHTML = '';
   if (pending.length) setTimeout(() => pending.shift()(), 250);

@@ -132,8 +132,10 @@ async function typeNumber(n) {
     const [a, b] = t.split(/[·:]/).map(Number);
     const v = t.includes(':') ? a / b : a * b;
     await page.click(`.choice[data-v="${v}"]`, f);
+    await page.waitForSelector('#board.broken');
+    if (await page.textContent('.board-text') !== `${t} = ${v}`) errors.push('Vollständige Dojo-Lösung fehlt');
     if (i === 0) { await sleep(350); await shot('09-dojo'); }
-    await sleep(1150);
+    await page.waitForSelector('#board.broken', { state: 'detached' });
   }
   await sleep(500);
 

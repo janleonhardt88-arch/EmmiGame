@@ -264,8 +264,8 @@ h1, h2, h3 { font-weight: 800; }
 .arena { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: 2vmin; padding-bottom: 1vmin; }
 .fighter { width: min(26vmin, 230px); height: 100%; max-height: 330px; }
 .fighter .arm-r { transform-origin: 65px 70px; }
-.fighter.chop { animation: lunge .45s ease-out; }
-.fighter.chop .arm-r { animation: armchop .45s ease-out; }
+.fighter.chop { animation: lunge .6s ease-out; }
+.fighter.chop .arm-r { animation: armchop .6s ease-out; }
 .board-wrap { position: relative; width: min(46vmin, 380px); aspect-ratio: 3 / 2; margin-bottom: 7%; }
 .half { position: absolute; top: 0; bottom: 0; width: 50%; }
 .half.l { left: 0; }
@@ -274,11 +274,27 @@ h1, h2, h3 { font-weight: 800; }
 .stand { position: absolute; bottom: -24%; width: 18%; height: 26%; background: #8a6a52; border-radius: 6px 6px 0 0; }
 .stand.sl { left: 6%; }
 .stand.sr { right: 6%; }
-.board-wrap.broken .half.l { animation: flyL .7s ease-in forwards; }
-.board-wrap.broken .half.r { animation: flyR .7s ease-in forwards; }
-.board-wrap.broken .board-text { animation: fadeout .25s forwards; }
+.board-wrap.broken .half.l { animation: flyL .7s ease-in .12s forwards; }
+.board-wrap.broken .half.r { animation: flyR .7s ease-in .12s forwards; }
+.board-wrap.broken .board-text {
+  inset: 30% -7%; z-index: 1; background: var(--ink); color: #ffdd65; white-space: nowrap;
+  font-size: min(6.7vmin, 54px); border-radius: 22px; box-shadow: 0 0 0 4px #ffcf52, var(--shadow);
+  text-shadow: 0 2px 0 #74481b; animation: answer-light .5s .12s ease-out;
+}
 .board-wrap.wobble { animation: shake .4s; }
-.hai { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%); font-size: min(10vmin, 72px); font-weight: 800; color: #ff4f4f; text-shadow: 0 4px 0 #fff, 0 0 18px #fff; animation: haipop .9s ease-out forwards; white-space: nowrap; }
+.splinters i { position: absolute; top: 50%; left: 50%; width: 3.2vmin; height: .9vmin; background: #e19a48; border: 1px solid #995025; clip-path: polygon(0 0, 100% 30%, 78% 92%, 30% 100%); animation: splinter .58s ease-out both; }
+.splinters i:nth-child(3n) { width: 2vmin; background: #ffcd72; }
+@keyframes splinter {
+  from { opacity: 0; }
+  12%, 62% { opacity: 1; }
+  65% { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); }
+  to { opacity: 0; transform: translate(calc(var(--dx) * 1.2), calc(var(--dy) + 10vmin)) rotate(calc(var(--turn) * 1.4)); }
+}
+@keyframes answer-light { 30% { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) {
+  .fighter.chop, .fighter.chop .arm-r, .board-wrap.broken .board-text { animation: none; }
+  .splinters, .board-wrap.broken .half { display: none; }
+}
 .speed { display: flex; align-items: center; gap: 8px; margin: 6px auto 14px; width: min(70%, 600px); }
 .speed .bolt { width: 28px; height: 28px; flex: none; }
 .speed-track { flex: 1; height: 14px; background: rgba(0, 0, 0, .12); border-radius: 9px; overflow: hidden; }
@@ -474,12 +490,10 @@ h1, h2, h3 { font-weight: 800; }
 @keyframes floatup { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.6); } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, -180%) scale(1); } }
 @keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); } }
 @keyframes shrink { from { width: 100%; } to { width: 0%; } }
-@keyframes lunge { 40% { transform: translateX(18%) rotate(4deg); } }
-@keyframes armchop { 0% { transform: rotate(0); } 35% { transform: rotate(-40deg); } 60% { transform: rotate(35deg); } 100% { transform: rotate(0); } }
+@keyframes lunge { 42%, 62% { transform: translateX(18%) rotate(4deg); } }
+@keyframes armchop { 0% { transform: rotate(0); } 22% { transform: rotate(-40deg); } 42%, 62% { transform: rotate(35deg); } 100% { transform: rotate(0); } }
 @keyframes flyL { to { transform: translate(-40%, 90%) rotate(-40deg); opacity: 0; } }
 @keyframes flyR { to { transform: translate(40%, 90%) rotate(40deg); opacity: 0; } }
-@keyframes fadeout { to { opacity: 0; } }
-@keyframes haipop { 0% { transform: translate(-50%, -50%) scale(.4); opacity: 0; } 25% { transform: translate(-50%, -60%) scale(1.2); opacity: 1; } 100% { transform: translate(-50%, -110%) scale(1); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .cloud, .sun .rays, .animal, .animal-inner, .animal svg g, .bed.watered .plant { animation: none; }
