@@ -11,9 +11,13 @@ import { quest } from '../daily.js';
 function renderGarden() {
   const n = state.beds.length;
   const beds = state.beds.map(bedHTML).join('');
-  const animals = state.animals.map((a, i) =>
-    `<button class="animal" data-act="animal" data-i="${i}" style="left:${a.x}%;--d:${5 + (i % 4) * 1.7}s;animation-delay:-${(i * 1.3) % 5}s">
-      <div class="animal-inner">${art.animal(a.type)}</div><div class="bubble"></div></button>`).join('');
+  // Feste Laufplätze statt zufälliger x-Werte (auch für alte Spielstände).
+  const lanes = [[], []];
+  state.animals.forEach((a, i) => {
+    lanes[i % 2].push(`<button class="animal" data-act="animal" data-i="${i}" aria-label="${ANIMALS[a.type].name}"
+      style="--d:${5 + i % 4}s;--delay:-${i * 1.37}s"><span class="animal-inner">${art.animal(a.type)}</span></button>`);
+  });
+  const animals = lanes.map((lane) => `<div class="lane">${lane.join('')}</div>`).join('');
   $('#screen').innerHTML = `
     <div class="garden">
       <div class="garden-top">
@@ -23,7 +27,8 @@ function renderGarden() {
         ${state.deco.rainbow ? decoBtn('rainbow') : ''}
         <div class="fence">${art.fence()}</div>
         ${['birdhouse', 'bench', 'balloons', 'pond'].filter((d) => state.deco[d]).map(decoBtn).join('')}
-        <div class="animals">${animals || '<div class="hint-bubble">Im Laden warten Tiere auf dich! 🐣</div>'}</div>
+        <div class="animal-talk" hidden></div>
+        <div class="animals">${state.animals.length ? animals : '<div class="hint-bubble">Im Laden warten Tiere auf dich! 🐣</div>'}</div>
       </div>
       <div class="beds" data-n="${n}">${beds}</div>
     </div>`;
@@ -158,21 +163,32 @@ function harvest(i) {
   setTimeout(() => { speak(p.pt, 'pt-PT'); speak(p.en, 'en-GB', { queue: true }); }, 500);
 }
 
-function onAnimal(el) {
-  const a = state.animals[+el.dataset.i];
-  if (!a) return;
-  const info = ANIMALS[a.type];
-  const langs = [['🇵🇹', info.pt, 'pt-PT'], ['🇬🇧', info.en, 'en-GB'], ['🇩🇪', info.de, 'de-DE']];
-  a._l = ((a._l ?? -1) + 1) % langs.length;
-  const [flag, word, lang] = langs[a._l];
-  const bub = $('.bubble', el);
-  bub.textContent = `${flag} ${word}`;
-  bub.classList.add('show');
-  clearTimeout(bub._t);
-  bub._t = setTimeout(() => bub.classList.remove('show'), 2200);
-  el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
-  sfx.hop();
-  speak(word, lang);
+const animalLangs = { pt: 'pt-PT', en: 'en-GB', de: 'de-DE' };
+let animalLang = 'pt';
+let talkTimer;
+
+function onAnimal(el, lang = animalLang) {
+  const info = ANIMALS[state.animals[Number(el.dataset.i)]?.type];
+  if (!info || !animalLangs[lang]) return;
+  const panel = $('.animal-talk');
+  if (!el.classList.contains('speaking')) {
+    $('.animal.speaking')?.classList.remove('speaking');
+    el.classList.add('speaking');
+    sfx.hop();
+  }
+  animalLang = lang;
+  panel.hidden = false;
+  panel.innerHTML = `
+    <button class="repeat-word" data-act="animal-repeat" aria-label="Noch einmal hören: ${info[lang]}">
+      ${art.iconSpeaker()}<span lang="${animalLangs[lang]}">${info[lang]}</span>
+    </button>
+    ${Object.keys(animalLangs).map((key) => `<button data-act="animal-lang" data-key="${key}" aria-pressed="${lang === key}">${key.toUpperCase()}</button>`).join('')}`;
+  speak(info[lang], animalLangs[lang]);
+  clearTimeout(talkTimer);
+  talkTimer = setTimeout(() => {
+    panel.hidden = true;
+    el.classList.remove('speaking');
+  }, 8500);
 }
 export { currentMathLevel };
 
@@ -180,9 +196,12 @@ export default {
   id: 'garden',
   label: 'Garten',
   render: renderGarden,
+  leave() { clearTimeout(talkTimer); },
   actions: {
     bed: (el) => onBed(Number(el.dataset.i)),
     animal: (el) => onAnimal(el),
+    'animal-repeat': () => onAnimal($('.animal.speaking')),
+    'animal-lang': (el) => onAnimal($('.animal.speaking'), el.dataset.key),
     collect: (el) => { const n = Number(el.dataset.n); closeModal(); addStars(n); },
   },
 };

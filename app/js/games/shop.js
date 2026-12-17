@@ -81,7 +81,7 @@ function buy(kind, id) {
   state.stars -= price;
   if (kind === 'seed') state.seeds[id] = (state.seeds[id] || 0) + 1;
   else if (kind === 'animal') {
-    state.animals.push({ type: id, x: 6 + Math.random() * 80 });
+    state.animals.push({ type: id });
     speak(ANIMALS[id].pt, 'pt-PT');
   } else if (kind === 'deco') {
     state.deco[id] = true;

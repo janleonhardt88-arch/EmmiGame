@@ -183,6 +183,7 @@ function spikes(cx, cy, rx, ry, n) {
 const ANIMAL_ART = {
   chicken: () => `
     <path d="M42 82 L41 93 M36 93 L41 91 L46 93 M41 91 L41 94.5 M58 82 L59 93 M54 93 L59 91 L64 93 M59 91 L59 94.5" stroke="#f08c1e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="peck">
     <path d="M25 56 C12 56 11 70 19 74 C22 75 26 73 29 68Z" fill="#f7efe6" stroke="#c7b6a6" stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M17 65 Q20 68 24 67" stroke="#dfd2c3" stroke-width="1.6" fill="none" stroke-linecap="round"/>
     <path d="M75 56 C88 56 89 70 81 74 C78 75 74 73 71 68Z" fill="#efe4d7" stroke="#c7b6a6" stroke-width="2.4" stroke-linejoin="round"/>
@@ -196,11 +197,13 @@ const ANIMAL_ART = {
     ${face(50, 53, 0.85, { mouth: false })}
     <path d="M47 66 C46 71 49 73 50 71 C51 73 54 71 53 66Z" fill="#ff4f5a" stroke="#cc2a38" stroke-width="1.4" stroke-linejoin="round"/>
     <path d="M44 60 Q50 57 56 60 L50 67Z" fill="#ffb82e" stroke="#d97c00" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M46 61 Q50 62.5 54 61" stroke="#e08800" stroke-width="1.2" fill="none" stroke-linecap="round"/>`,
+    <path d="M46 61 Q50 62.5 54 61" stroke="#e08800" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>`,
   bunny: () => `
-    <g transform="rotate(-10 39 36)"><ellipse cx="39" cy="21" rx="7.5" ry="17.5" fill="#fffdff" stroke="#c2b5d1" stroke-width="2.4"/><ellipse cx="39" cy="22" rx="3.8" ry="12" fill="#ffc2d8"/><ellipse cx="39.6" cy="24" rx="2.1" ry="8" fill="#ffa3c4" opacity=".6"/></g>
+    <g class="ear-up">
+    <g transform="rotate(-10 39 36)"><ellipse cx="39" cy="21" rx="7.5" ry="17.5" fill="#fffdff" stroke="#c2b5d1" stroke-width="2.4"/><ellipse cx="39" cy="22" rx="3.8" ry="12" fill="#ffc2d8"/><ellipse cx="39.6" cy="24" rx="2.1" ry="8" fill="#ffa3c4" opacity=".6"/></g></g>
+    <g class="ear-flop">
     <path d="M57 35 C57 21 60 11 67 11 C74 11 80 21 76 30 C74 34 70 33 68 29 C67 34 62 37 57 35Z" fill="#fffdff" stroke="#c2b5d1" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M60 32 C60 22 62 15 66 15 C70 15 73 21 71 26 C68 25 65 29 60 32Z" fill="#ffc2d8"/>
+    <path d="M60 32 C60 22 62 15 66 15 C70 15 73 21 71 26 C68 25 65 29 60 32Z" fill="#ffc2d8"/></g>
     <circle cx="72" cy="79" r="5.5" fill="#fffdff" stroke="#c2b5d1" stroke-width="2.2"/><circle cx="76" cy="82" r="4.5" fill="#fffdff" stroke="#c2b5d1" stroke-width="2.2"/><circle cx="73" cy="81" r="4.8" fill="#fffdff"/>
     <ellipse cx="50" cy="78" rx="22" ry="15" fill="#fffdff" stroke="#c2b5d1" stroke-width="2.5"/>
     <path d="M68 70 C72 78 66 89 52 91.5 C44 92 38 90 36 88 C50 89 63 84 67 74Z" fill="#ece4f4" opacity=".8"/>
@@ -217,9 +220,11 @@ const ANIMAL_ART = {
     <circle cx="49" cy="57.4" r=".7" fill="#fff" opacity=".8"/>
     <path d="M50 60.2 Q47.5 63.8 45 61.6 M50 60.2 Q52.5 63.8 55 61.6" stroke="${INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
   hedgehog: () => `
+    <g class="curl">
     <polygon points="${spikes(50, 53, 37, 30, 18)}" fill="#8a5636" stroke="#59331c" stroke-width="2.4" stroke-linejoin="round"/>
     <polygon points="${spikes(50, 54, 31, 25, 15)}" fill="#a36b45" opacity=".82"/>
     <path d="M25 43 L30 46 M32 31 L36 36 M44 25 L46 31 M58 26 L57 32 M69 34 L65 38" stroke="#c9936a" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+    <g class="tuck">
     <circle cx="31" cy="53" r="5.8" fill="#f5d4aa" stroke="#c49566" stroke-width="2.2"/><circle cx="31" cy="53.5" r="2.8" fill="#ffb8c8"/>
     <circle cx="69" cy="53" r="5.8" fill="#f5d4aa" stroke="#c49566" stroke-width="2.2"/><circle cx="69" cy="53.5" r="2.8" fill="#ffb8c8"/>
     <ellipse cx="37" cy="90.5" rx="7.5" ry="4.5" fill="#e6be92" stroke="#b58658" stroke-width="2.2"/>
@@ -232,7 +237,7 @@ const ANIMAL_ART = {
     ${face(50, 62, 0.8, { mouth: false })}
     <ellipse cx="50" cy="69.5" rx="3.8" ry="2.9" fill="${INK}"/>
     <circle cx="48.8" cy="68.5" r="1.1" fill="#fff"/>
-    <path d="M47 73.5 Q50 76 53 73.5" stroke="${INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+    <path d="M47 73.5 Q50 76 53 73.5" stroke="${INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g>`,
   sheep: () => {
     const cl = [[28, 60, 12.5], [38, 49, 13.5], [50, 46, 14], [62, 49, 13.5], [72, 60, 12.5], [65, 72, 13.5], [50, 74, 14], [35, 72, 13.5], [50, 62, 17]];
     return `
@@ -249,7 +254,11 @@ const ANIMAL_ART = {
     <ellipse cx="50" cy="44" rx="11" ry="3.5" fill="#ebbfa4" opacity=".45"/>
     <circle cx="42" cy="41.5" r="6.6" fill="#cfc6db"/><circle cx="50" cy="39" r="7.4" fill="#cfc6db"/><circle cx="58" cy="41.5" r="6.6" fill="#cfc6db"/>
     <circle cx="42" cy="41.5" r="4.8" fill="#fffdf9"/><circle cx="50" cy="39" r="5.6" fill="#fffdf9"/><circle cx="58" cy="41.5" r="4.8" fill="#fffdf9"/>
-    ${face(50, 56, 0.72)}`;
+    ${face(50, 56, 0.72, { mouth: false })}
+    <g class="chew">
+      <path d="M52 60 Q65 58 68 64 Q63 67 52 60Z" fill="#91d455" stroke="#438938" stroke-width="1.5"/>
+      <path d="M47 59 Q50 63 53 59" stroke="${INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>`;
   },
 };
 

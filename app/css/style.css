@@ -87,12 +87,38 @@ h1, h2, h3 { font-weight: 800; }
 .cloud.c3 { top: 32%; left: 70%; transform: scale(.6); animation-duration: 95s; animation-delay: -60s; }
 .hills { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; }
 .fence { position: absolute; left: 0; right: 0; bottom: 8%; height: 22%; opacity: .95; }
-.animals { position: absolute; left: 4%; right: 4%; bottom: 2%; height: 60%; }
+.animals { position: absolute; inset: 62px 1% 1%; display: flex; flex-direction: column-reverse; }
+.lane { display: flex; justify-content: space-evenly; align-items: end; flex: 1; min-height: 0; padding-left: 4%; }
+.lane + .lane { padding: 0 4% 0 0; }
+.lane:empty { display: none; }
 .hint-bubble { position: absolute; left: 50%; bottom: 20%; transform: translateX(-50%); background: #fff; padding: 8px 18px; border-radius: 18px; font-weight: 800; font-size: 18px; box-shadow: var(--shadow); white-space: nowrap; }
 
-.animal { position: absolute; bottom: 0; width: min(14vmin, 120px); height: min(14vmin, 120px); margin-left: calc(min(14vmin, 120px) / -2); animation: wander var(--d, 6s) ease-in-out infinite alternate; }
-.animal-inner { width: 100%; height: 100%; animation: bob .9s ease-in-out infinite alternate; transform-origin: 50% 100%; }
-.animal.hop .animal-inner { animation: hop .55s ease-out; }
+.animal { width: min(13%, 120px); height: min(100%, 120px); animation: wander var(--d) ease-in-out var(--delay) infinite alternate; }
+.animal-inner { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; transition: transform .22s; }
+.animal .peck { transform-origin: 50px 85px; animation: peck 5s infinite; }
+.animal .ear-up { transform-origin: 39px 36px; animation: twitch 4.2s infinite; }
+.animal .ear-flop { transform-origin: 59px 34px; animation: twitch 4.8s infinite reverse; }
+.animal .curl { transform-origin: 50px 85px; animation: curl 7s infinite; }
+.animal .tuck { transform-origin: 50px 58px; animation: tuck 7s infinite; }
+.animal .chew { transform-origin: 50px 60px; animation: chew 1.3s ease-in-out infinite; }
+.animal svg g { animation-delay: var(--delay); }
+.animal.speaking { z-index: 2; animation-play-state: paused; }
+.animal.speaking .animal-inner { transform: scale(1.09); filter: drop-shadow(0 0 5px #fff3af); }
+.animal.speaking svg g { animation: none; }
+.animal.speaking .eyes { transform: translateY(-1px) scale(1.2); }
+@keyframes peck {
+  0%, 62%, 78%, 94%, 100% { transform: none; }
+  70%, 86% { transform: translateY(10px) scaleY(.66) rotate(9deg); }
+}
+@keyframes twitch { 68%, 86% { transform: none; } 73% { transform: rotate(-24deg); } 79% { transform: rotate(9deg); } }
+@keyframes curl { 60%, 92% { transform: none; } 68%, 84% { transform: translateY(9px) scaleX(.85) rotate(-12deg); } }
+@keyframes tuck { 60%, 92% { transform: none; } 68%, 84% { transform: scale(.2); opacity: 0; } }
+@keyframes chew { 25%, 75% { transform: translate(1px, 1px) rotate(16deg); } 50% { transform: translateX(-1px) rotate(-7deg); } }
+.animal-talk:not([hidden]) { position: absolute; z-index: 3; top: 4px; left: 50%; transform: translateX(-50%); display: flex; gap: 3px; padding: 4px; border-radius: 22px; background: var(--cream); box-shadow: var(--shadow); }
+.animal-talk button { min-width: 46px; height: 46px; font-size: 16px; font-weight: 800; border-radius: 18px; }
+.animal-talk [aria-pressed="true"] { background: var(--yellow); }
+.animal-talk .repeat-word { display: flex; gap: 6px; align-items: center; padding: 0 10px; white-space: nowrap; font-size: clamp(16px, 3vw, 22px); background: #ffe2ed; }
+.repeat-word svg { width: 26px; height: 26px; }
 .bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) scale(0); transform-origin: 50% 100%; background: #fff; border-radius: 16px; padding: 6px 14px; font-weight: 800; font-size: 20px; white-space: nowrap; box-shadow: var(--shadow); transition: transform .2s cubic-bezier(.2, 1.5, .4, 1); pointer-events: none; }
 .bubble.show { transform: translateX(-50%) scale(1); }
 
@@ -435,7 +461,7 @@ h1, h2, h3 { font-weight: 800; }
 @keyframes bump { 50% { transform: scale(1.25); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes drift { from { translate: -40vw 0; } to { translate: 120vw 0; } }
-@keyframes wander { from { transform: translateX(-36px); } to { transform: translateX(36px); } }
+@keyframes wander { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
 @keyframes bob { to { transform: translateY(-4px) scaleY(.97); } }
 @keyframes hop { 0% { transform: translateY(0); } 40% { transform: translateY(-38%) scale(1.05); } 70% { transform: translateY(0) scale(1.08, .92); } 100% { transform: none; } }
 @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
@@ -456,7 +482,7 @@ h1, h2, h3 { font-weight: 800; }
 @keyframes haipop { 0% { transform: translate(-50%, -50%) scale(.4); opacity: 0; } 25% { transform: translate(-50%, -60%) scale(1.2); opacity: 1; } 100% { transform: translate(-50%, -110%) scale(1); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud, .sun .rays, .animal, .animal-inner { animation: none; }
+  .cloud, .sun .rays, .animal, .animal-inner, .animal svg g, .bed.watered .plant { animation: none; }
 }
 .stage .quit, .craft .quit, .climb .quit { z-index: 6; }
 
@@ -885,7 +911,6 @@ h1, h2, h3 { font-weight: 800; }
   .beds { grid-template-columns: repeat(3, 1fr) !important; gap: 14px 8px; padding: 10px 8px 18px; }
   .beds[data-n="4"] { grid-template-columns: repeat(2, 1fr) !important; }
   .bed-label { font-size: 13px; padding: 2px 10px; }
-  .animal { width: 15vw; height: 15vw; margin-left: -7.5vw; }
 
   .choices, .opts, .moves, .time-opts { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
   .choice { height: 64px; font-size: 32px; }
