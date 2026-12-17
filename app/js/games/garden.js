@@ -9,6 +9,7 @@ import { quest } from '../daily.js';
 
 // ============ Garten ============
 function renderGarden() {
+  clearTimeout(talkTimer);
   const n = state.beds.length;
   const beds = state.beds.map(bedHTML).join('');
   // Feste Laufplätze statt zufälliger x-Werte (auch für alte Spielstände).
@@ -17,15 +18,16 @@ function renderGarden() {
     lanes[i % 2].push(`<button class="animal" data-act="animal" data-i="${i}" aria-label="${ANIMALS[a.type].name}"
       style="--d:${5 + i % 4}s;--delay:-${i * 1.37}s"><span class="animal-inner">${art.animal(a.type)}</span></button>`);
   });
+  const twoLanes = lanes[1].length > 0;
   const animals = lanes.map((lane) => `<div class="lane">${lane.join('')}</div>`).join('');
   $('#screen').innerHTML = `
     <div class="garden">
-      <div class="garden-top">
+      <div class="garden-top${twoLanes ? ' two-lanes' : ''}">
         <div class="sun">${art.sun()}</div>
         <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
         <div class="hills">${art.hills()}</div>
         ${state.deco.rainbow ? decoBtn('rainbow') : ''}
-        <div class="fence">${art.fence()}</div>
+        <div class="fence">${art.fence(twoLanes)}</div>
         ${['birdhouse', 'bench', 'balloons', 'pond'].filter((d) => state.deco[d]).map(decoBtn).join('')}
         <div class="animal-talk" hidden></div>
         <div class="animals">${state.animals.length ? animals : '<div class="hint-bubble">Im Laden warten Tiere auf dich! 🐣</div>'}</div>
@@ -169,6 +171,7 @@ let animalLang = 'pt';
 let talkTimer;
 
 function onAnimal(el, lang = animalLang) {
+  if (!el) return;
   const info = ANIMALS[state.animals[Number(el.dataset.i)]?.type];
   if (!info || !animalLangs[lang]) return;
   const panel = $('.animal-talk');

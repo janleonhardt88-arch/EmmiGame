@@ -1064,19 +1064,20 @@ export const hills = () => svg(`
   <circle cx="18" cy="78" r="1.2" fill="#fff7b8" opacity=".9"/><circle cx="24" cy="82" r="1.1" fill="#ffb8dc" opacity=".9"/>
   <circle cx="72" cy="76" r="1.2" fill="#fff7b8" opacity=".9"/><circle cx="80" cy="80" r="1.1" fill="#ffd23b" opacity=".85"/>`, { par: 'none' });
 
-export const fence = () => {
+export const fence = (wide = false) => {
+  const width = wide ? 660 : 400;
   let p = '';
-  for (let x = 2; x < 400; x += 22) {
+  for (let x = 2; x < width; x += 22) {
     p += `<path d="M${x} 46 L${x} 14 Q${x} 12 ${x + 7} 6 Q${x + 14} 12 ${x + 14} 14 L${x + 14} 46Z" fill="#fff7eb" stroke="#cfa97c" stroke-width="2.4" stroke-linejoin="round"/>
       <path d="M${x + 9.5} 10 L${x + 13} 14 L${x + 13} 45 L${x + 9.5} 45Z" fill="#ebd6b7" opacity=".65"/>
       <circle cx="${x + 7}" cy="21.5" r="1.3" fill="#c79e6e"/><circle cx="${x + 7}" cy="37.5" r="1.3" fill="#c79e6e"/>`;
   }
   return svg(`
-    <rect x="0" y="18" width="400" height="7" rx="3" fill="#f3dfc4" stroke="#cfa97c" stroke-width="2"/>
-    <rect x="0" y="22.5" width="400" height="2.2" fill="#dec29b" opacity=".7"/>
-    <rect x="0" y="34" width="400" height="7" rx="3" fill="#f3dfc4" stroke="#cfa97c" stroke-width="2"/>
-    <rect x="0" y="38.5" width="400" height="2.2" fill="#dec29b" opacity=".7"/>
-    ${p}`, { vb: '0 0 400 50', par: 'xMinYMax slice' });
+    <rect x="0" y="18" width="${width}" height="7" rx="3" fill="#f3dfc4" stroke="#cfa97c" stroke-width="2"/>
+    <rect x="0" y="22.5" width="${width}" height="2.2" fill="#dec29b" opacity=".7"/>
+    <rect x="0" y="34" width="${width}" height="7" rx="3" fill="#f3dfc4" stroke="#cfa97c" stroke-width="2"/>
+    <rect x="0" y="38.5" width="${width}" height="2.2" fill="#dec29b" opacity=".7"/>
+    ${p}`, { vb: `0 0 ${width} 50`, par: wide ? 'none' : 'xMinYMax slice' });
 };
 
 export const boardHalf = (side) => {
