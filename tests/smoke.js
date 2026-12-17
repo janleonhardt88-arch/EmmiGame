@@ -75,6 +75,7 @@ async function typeNumber(n) {
   await page.click('[data-hair="blond"]', f);
   await page.click('#w-go', f); await sleep(600);
   await shot('02-map');
+  if (await page.locator('.place').count() !== 11 || !await page.$('.place-badge svg')) errors.push('Kartenorte oder SVG-Abzeichen fehlen');
 
   step('Figur gestalten');
   await page.click('[data-act="wardrobe"]', f); await sleep(300);
@@ -123,6 +124,31 @@ async function typeNumber(n) {
   await page.click('[data-act="market-change"]', f); await sleep(700);
   await goto('garden'); await sleep(300);
   await shot('08-garden-deco');
+  await page.click('.animal', f);
+  for (const [key, word] of [['pt', 'a galinha'], ['en', 'chicken'], ['de', 'das Huhn']]) {
+    await page.click(`.animal-talk [data-key="${key}"]`, f);
+    await page.click('.repeat-word', f);
+    if (await page.textContent('.repeat-word span') !== word || !await page.$('.animal.speaking')) errors.push('Tierwort fehlt: ' + word);
+  }
+
+  step('Zwölf Tiere mit identischer alter Position');
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('emmigame-v1'));
+    s.animals = ['chicken', 'bunny', 'hedgehog', 'sheep'].flatMap((type) => Array.from({ length: 3 }, () => ({ type, x: 50 })));
+    localStorage.setItem('emmigame-v1', JSON.stringify(s));
+  });
+  await page.reload();
+  await goto('garden');
+  for (const [width, height] of [[800, 1280], [1280, 800]]) {
+    await page.setViewportSize({ width, height });
+    const clear = await page.$$eval('.animal', (animals) => {
+      const boxes = animals.map((a) => a.getBoundingClientRect());
+      return boxes.length === 12 && boxes.every((a, i) => a.width >= 44 && a.height >= 44 &&
+        boxes.slice(i + 1).every((b) => a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom));
+    });
+    if (!clear) errors.push(`Tiere überlappen oder sind zu klein bei ${width} × ${height}`);
+    await shot('08-garden-' + width);
+  }
 
   step('Dojo');
   await goto('dojo');
@@ -137,7 +163,10 @@ async function typeNumber(n) {
     if (i === 0) { await sleep(350); await shot('09-dojo'); }
     await page.waitForSelector('#board.broken', { state: 'detached' });
   }
-  await sleep(500);
+  await page.waitForSelector('.result .gift:visible');
+  if (await page.$('.fun-box')) errors.push('Geschenk vor dem Antippen geöffnet');
+  await page.click('.result .gift');
+  await page.waitForSelector('.fun-box');
 
   step('Ballett: Uhr');
   await goto('ballet');
