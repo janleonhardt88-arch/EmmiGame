@@ -1,6 +1,6 @@
 # Emmis lebendiges Bilderbuch
 
-Die elf Originale stammen aus der integrierten Bildgenerierung. Die Spielgrafiken liegen als zugeschnittene WebP-Dateien in `app/book/`. Die ursprünglichen Vektorgrafiken bleiben im Projekt. Die PNG-Originale liegen lokal im Codex-Ordner für generierte Bilder, außerhalb des Spiels.
+Die zwölf Originale stammen aus der integrierten Bildgenerierung. Die Spielgrafiken liegen als zugeschnittene WebP-Dateien in `app/book/`. Das neue App-Symbol in vier Größen nutzt die Sonnenblume aus Bogen 9 auf einem mintfarbenen Hintergrund. Die ursprünglichen Vektorgrafiken bleiben im Projekt. Die PNG-Originale liegen lokal im Codex-Ordner für generierte Bilder, außerhalb des Spiels.
 
 Die Richtungen aus FrameTone beziehen sich auf Bildaufbau, Material und Form. FT20 steht für die Perspektive der kleinen Gebäude, FT40 für warme handgemachte Formen, FT04 für die Lichtführung, FT76 für die Tiergesichter und FT69 für Stoffe und Ziernähte. Es wurden ausschließlich Textbeschreibungen übergeben.
 
@@ -198,3 +198,25 @@ ROW 2: open round gold compass, collection of 3 different pretty seashells toget
 ROW 3: glass aquarium with orange fish swimming and seaweed, garden wooden bench with vines and pink roses, cute red roof birdhouse on pole, little oval garden pond with lily pad flowers and stones.
 ROW 4: a bunch of 3 pastel balloons tied together, pink ballet pointe slippers with bow, open wooden paint palette with brushes, a little white folded origami paper swan.
 Very precise placement of subjects. No decorations between objects.
+
+## 12. Vom Keimling bis zur Ernte
+
+FrameTone FT40, FT04
+
+Original `exec-6e975fed-fa25-4f39-8914-30cc624ee6e5.png`
+
+WebP-Motive in Bildreihenfolge
+
+`radish-0`, `radish-1`, `carrot-0`, `carrot-1`, `tomato-0`, `tomato-1`, `tomato-2`, `strawberry-0`, `strawberry-1`, `strawberry-2`, `sunflower-0`, `sunflower-1`, `sunflower-2`, `sunflower-3`, `pumpkin-0`, `pumpkin-1`, `pumpkin-2`, `pumpkin-3`, `pumpkin-4`
+
+Das zusätzliche Samenkorn im letzten Feld bleibt im Original. Die 19 Spielgrafiken entsprechen genau den bisherigen Gießschritten.
+
+### Prompt
+
+Original game art. Transparent PNG asset sheet, PORTRAIT 4:5 canvas, exactly FOUR columns and FIVE rows of isolated stickers on a regular perfectly aligned grid. Each of the 20 equal square slots contains one COMPLETE separate colorful young plant asset, centered with generous air all around, equal margins between every plant, no visible grid or backgrounds. Lovely European garden picture book in hand-painted gouache, subtle colored pencil texture, cute rounded edges, cocoa contour, golden sunlight from upper left, fresh sage and leaf greens. Bold simple silhouettes readable when small. No people, no faces, no labels, no numbers, no text, no pots or beds. Each little plant grows from its own tiny flat oval patch of dark brown soil. Keep each whole plant WITHIN the bounds of its slot, nothing touching. Exact reading order, four per row:
+ROW ONE: tiny radish seedling with two rounded leaves and pink stems; larger radish leaves and just the pink crown of a radish peeking up; little carrot sprout with two narrow fern fronds; carrot plant with three bushy feathery green tops and tiny orange shoulder just visible at soil level.
+ROW TWO: tiny tomato seedling with pointed leaves; leafy tomato plant with two yellow star blossoms; tomato plant with one green unripe tomato; compact strawberry seedling with three scalloped leaflets.
+ROW THREE: strawberry plant with white yellow-centered blossoms; strawberry plant with a pale green immature strawberry and white blossom; small sunflower sprout with two oval leaves; growing sunflower stem with four heart shaped leaves.
+ROW FOUR: tall sunflower stem with a closed green bud; sunflower bud cracking open with gold petals just peeking out; tiny pumpkin sprout with two thick oval leaves; curling pumpkin vine with two large lobed leaves.
+ROW FIVE: pumpkin vine with yellow trumpet blossom; vine with small green unripe pumpkin; vine with nearly ripe yellow pumpkin; one golden sunflower seed on a tiny patch of soil.
+Very important: exactly 4 across and 5 down. Background alpha transparent.

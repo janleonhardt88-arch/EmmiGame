@@ -11,18 +11,21 @@ const MEDIA = 'emmigame-media-4';
 const BOOK = [
   'anchor', 'ballet', 'balloons', 'basket', 'bedsoil', 'bell', 'bench',
   'birdhouse', 'book', 'build-0', 'build-1', 'build-2', 'build-3', 'build-4',
-  'build-5', 'bunny', 'bunny-hello', 'bunny-move', 'can', 'carrot', 'chest',
-  'chicken', 'chicken-hello', 'chicken-move', 'climb', 'compass', 'craft', 'dojo',
-  'drop', 'earth', 'flower', 'forest', 'garden', 'gift', 'globe',
-  'guitar', 'hammer', 'harbor', 'hedgehog', 'hedgehog-hello', 'hedgehog-move', 'house',
-  'lamp', 'lock', 'map', 'map-icon', 'music', 'origami', 'paint',
-  'place-ballet', 'place-climb', 'place-cottage', 'place-craft', 'place-dojo', 'place-forest', 'place-garden',
-  'place-globe', 'place-harbor', 'place-mill', 'place-shop', 'place-stage', 'pond', 'pumpkin',
-  'radish', 'ring', 'room-balloons', 'room-bed', 'room-cat', 'room-chair', 'room-clock',
-  'room-flowers', 'room-kite', 'room-mirror', 'room-piano', 'room-picture', 'room-plant', 'room-rainbow',
-  'room-sofa', 'room-teddy', 'room-trophy', 'room-yarn', 'scope', 'sheep', 'sheep-hello',
-  'sheep-move', 'shells', 'shop', 'slippers', 'sound', 'stage', 'star',
-  'strawberry', 'sunflower', 'tank', 'tomato', 'welcome',
+  'build-5', 'bunny', 'bunny-hello', 'bunny-move', 'can', 'carrot', 'carrot-0',
+  'carrot-1', 'chest', 'chicken', 'chicken-hello', 'chicken-move', 'climb', 'compass',
+  'craft', 'dojo', 'drop', 'earth', 'flower', 'forest', 'garden',
+  'gift', 'globe', 'guitar', 'hammer', 'harbor', 'hedgehog', 'hedgehog-hello',
+  'hedgehog-move', 'house', 'lamp', 'lock', 'map', 'map-icon', 'music',
+  'origami', 'paint', 'place-ballet', 'place-climb', 'place-cottage', 'place-craft', 'place-dojo',
+  'place-forest', 'place-garden', 'place-globe', 'place-harbor', 'place-mill', 'place-shop', 'place-stage',
+  'pond', 'pumpkin', 'pumpkin-0', 'pumpkin-1', 'pumpkin-2', 'pumpkin-3', 'pumpkin-4',
+  'radish', 'radish-0', 'radish-1', 'ring', 'room-balloons', 'room-bed', 'room-cat',
+  'room-chair', 'room-clock', 'room-flowers', 'room-kite', 'room-mirror', 'room-piano', 'room-picture',
+  'room-plant', 'room-rainbow', 'room-sofa', 'room-teddy', 'room-trophy', 'room-yarn', 'scope',
+  'sheep', 'sheep-hello', 'sheep-move', 'shells', 'shop', 'slippers', 'sound',
+  'stage', 'star', 'strawberry', 'strawberry-0', 'strawberry-1', 'strawberry-2', 'sunflower',
+  'sunflower-0', 'sunflower-1', 'sunflower-2', 'sunflower-3', 'tank', 'tomato', 'tomato-0',
+  'tomato-1', 'tomato-2', 'welcome',
 ].map((id) => `book/${id}.webp`);
 
 const FILES = [
@@ -37,7 +40,7 @@ const FILES = [
   'js/sachkunde.js', 'js/seefahrt.js', 'js/bastel.js', 'js/games/craft2.js', 'js/worldmap.js', 'js/mapart.js', 'js/piano.js', 'js/games/harbor.js', 'js/erdkunde.js', 'js/house-data.js', 'js/fun.js',
   'voice/index.json',
   'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-800-normal.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/icon-180.png',
+  'icons/book-192.png', 'icons/book-512.png', 'icons/book-maskable-512.png', 'icons/book-180.png',
 ];
 const isMedia = (url) => /\/(voice|music)\/.+\.mp3$/.test(url);
 

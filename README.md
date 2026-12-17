@@ -37,6 +37,7 @@ wo etwas wartet (💧 gießen, 🧺 ernten, 🛎️ Kunden, ⭐ Tagesaufgabe).
 - PWA: offline spielbar, auf dem Android-Startbildschirm installierbar
 - Spielstand bleibt lokal auf dem Gerät – keine Werbung, kein Tracking
 - Code liegt in [`app/`](app/): `js/main.js` (Karte & Navigation), `js/games/*.js` (ein Modul pro Ort), `js/ui.js`, `js/parents.js`, `js/music.js` …
+- [Bilderbuch](docs/BILDERBUCH.md) mit der Herkunft der Illustrationen und allen Prompts. `node tests/book.mjs` prüft Offline-Dateien, Bilder und Wachstumsstufen ohne Zusatzpakete.
 - Rauchtest: `node tests/smoke.js` spielt alle Orte im Browser durch (braucht Playwright und einen lokalen Server, siehe Datei-Kopf)
 
 ## Lokal ausprobieren
@@ -49,7 +50,7 @@ cd app && python3 -m http.server 8000
 ## Aufs Tablet bringen (GitHub Pages)
 
 1. Im Repo: **Settings → Pages → Source: „GitHub Actions"**
-2. Workflow **„Spiel auf GitHub Pages veröffentlichen"** läuft bei jedem Push auf `main`
+2. Workflow **„Spiel auf GitHub Pages veröffentlichen"** läuft bei jedem Push auf `main` oder einen Zweig mit dem Präfix `ccr-`
    (oder manuell unter *Actions*)
 3. Auf dem Tablet die Pages-Adresse in **Chrome** öffnen → Menü ⋮ → **„Zum Startbildschirm hinzufügen"**
 
