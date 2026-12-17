@@ -1,0 +1,213 @@
+/* Emmis lebendiges Bilderbuch – Leinen, Honigholz und bemalte Schilder */
+:root {
+  --ink: #452c43;
+  --ink-soft: #72576a;
+  --cream: #fff6db;
+  --card: #fff9eb;
+  --line: #dfb475;
+  --wood: #ffd28b;
+  --wood-d: #b7733a;
+  --pink: #ff9aab;
+  --pink-d: #ad435d;
+  --purple: #845297;
+  --purple-d: #664078;
+  --green-d: #277745;
+  --shadow: 0 3px 0 #7a482438, 0 5px 9px #66372019;
+  --paper: linear-gradient(115deg, #fffdfa, #fff6e2 76%, #fbeacc);
+  --honey: linear-gradient(#ffe8a4, #ffca63);
+  --edge: inset 0 0 0 2px #fff9e2, 0 2px 0 #aa663b, 0 6px 12px #50301735;
+}
+.book-art { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+button:focus-visible, input:focus-visible { outline: 4px solid #49346b; outline-offset: 3px; }
+#topbar {
+  position: relative; background: repeating-linear-gradient(89deg, #b27b3907 0 1px, transparent 1px 4px), var(--paper);
+  border-bottom: 4px solid #bb7941; box-shadow: inset 0 -3px #f4cf90, 0 3px 9px #52372138;
+}
+#topbar::after { content: ''; position: absolute; inset: auto 0 5px; border-bottom: 1px dashed #b9783580; pointer-events: none; }
+.mini-avatar { background: #d3ebe3; border-color: #fff7db; box-shadow: 0 0 0 2px #bb7645, var(--shadow); flex: none; }
+.edit-badge { background: var(--honey); }
+.name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.xpbar { background: #ebd8b8; box-shadow: inset 0 1px 2px #9b653b52; }
+.xpbar i { background: linear-gradient(90deg, #359278, #82bc55); }
+.stars-pill, .icon-btn, .map-btn, #topbar .daily-pill {
+  box-shadow: var(--edge); border: 2px solid #d09350; background: var(--paper);
+}
+.stars-pill, #topbar .daily-pill.ready { background: var(--honey); }
+.icon-btn { position: relative; padding: 8px; }
+.icon-btn.small { padding: 7px; opacity: 1; }
+.icon-btn.off .book-art { filter: grayscale(1); opacity: .55; }
+.icon-btn.off::after { content: ''; position: absolute; inset: 46% 8%; background: #af3346; border-radius: 6px; transform: rotate(-48deg); box-shadow: 0 0 0 1px white; }
+.chapter, #topbar .daily-pill { position: static; transform: none; display: flex; align-items: center; justify-content: center; gap: 9px; font-weight: 800; }
+.chapter { color: #784025; font-size: clamp(20px, 2.4vw, 29px); }
+.chapter .book-art { width: 54px; height: 50px; }
+#topbar .daily-pill { padding: 5px 16px; }
+.daily-pill span, .daily-pill > img, .dq-ico { width: 36px; height: 36px; display: grid; place-items: center; }
+.daily-pill .ok { border-radius: 50%; background: #dceebd; color: #296543; }
+@media (max-width: 930px) {
+  .chapter { display: none; }
+  .xpbar { width: 92px; }
+  #topbar .daily-pill { font-size: 15px; padding: 6px 10px; gap: 3px; }
+  .daily-pill span, .daily-pill > img { width: 29px; height: 29px; }
+  .top-right { gap: 6px; }
+}
+@media (max-width: 730px) {
+  #topbar { gap: 6px; padding-inline: 8px; }
+  .who, .who-btn { gap: 6px; }
+  .xpbar { width: 64px; }
+  .belt-chip { font-size: 0; }
+  #topbar .daily-pill { padding: 3px; border-radius: 14px; font-size: 0; flex: none; }
+  .daily-pill b { display: none; }
+  .daily-pill span { width: 24px; height: 27px; font-size: 18px; }
+  .icon-btn, .icon-btn.small { width: 38px; height: 38px; padding: 6px; }
+}
+@media (max-width: 480px) {
+  #topbar { flex-wrap: wrap; }
+  #topbar .daily-pill { order: 3; margin: auto; font-size: 14px; gap: 7px; padding: 2px 14px; }
+  .daily-pill b { display: inline; }
+  .mini-avatar { width: 36px; height: 36px; }
+  .top-right { gap: 4px; }
+  .who { flex: 1; }
+  .who-btn { padding-right: 0; }
+  .xpbar { max-width: 100%; }
+}
+
+/* Eine Bühne pro Ort. Die Hausansicht und alle Trefferflächen bleiben dynamisch. */
+.map { container-type: size; background: #b6d685 url('../book/map.webp') center / 100% 100% no-repeat; }
+.map .place { width: min(21cqw, 26cqh); height: 28cqh; justify-content: flex-end; }
+.map .place-art { width: 100%; flex: 1; min-height: 0; aspect-ratio: auto; filter: drop-shadow(0 5px 3px #55320e38); }
+.map .place-art img { object-position: center bottom; }
+.map .place-badge + .place-art { background: radial-gradient(ellipse, #fffcc8 38%, transparent 72%); filter: drop-shadow(0 0 5px #fff4ad) drop-shadow(0 4px 3px #55320e40); }
+.map .place-sign {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: .28em;
+  background: linear-gradient(#fff9df, #ffe2aa); color: #522d21; box-shadow: inset 0 0 0 1.5px #fffae8, 0 3px 0 #924b20, 0 5px 8px #50281547;
+  border: 2px solid #b67333; border-radius: 10px 14px 9px 13px;
+  padding: .18em .72em .18em .48em; margin-top: -.48em; font-size: clamp(13px, 2.45cqh, 22px); line-height: 1.18;
+}
+.map .place-sign img { width: 1.14em; height: 1.14em; }
+.map .place-badge { top: 2%; right: 0; width: clamp(32px, 6cqh, 55px); height: auto; aspect-ratio: 1; background: #fffcef; border: 2px solid #cd812a; box-shadow: 0 0 0 3px #ffec93, 0 4px 10px #69340b62; }
+.village-mill { position: absolute; left: 50%; top: 4%; width: min(8vw, 10vh); transform: translateX(-50%); }
+.map .map-emmi { width: min(11cqw, 15cqh); height: 21cqh; top: 47%; left: 50%; margin: 0; transform: translate(-50%, -50%); }
+.map-emmi .bubble { z-index: 4; }
+@media (orientation: portrait) {
+  .map { background-size: 162% 100%; }
+  .map .place { width: min(29cqw, 21cqh); height: 21cqh; }
+  .map .place-sign { font-size: clamp(11px, 2.55cqw, 21px); padding-inline: .4em; }
+  .map .place-badge { width: clamp(28px, 6.4cqw, 48px); }
+  .map .map-emmi { width: 18cqw; height: 16cqh; top: 81%; left: 82%; }
+  .village-mill { display: none; }
+}
+@media (max-width: 440px) {
+  .map .place-sign img { display: none; }
+  .map .place-sign { padding-inline: .34em; font-size: clamp(10px, 2.88cqw, 12px); }
+}
+@media (hover: hover) {
+  .map .place:hover .place-art { transform: translateY(-3px) scale(1.035); }
+  .btn:hover { filter: brightness(1.04); }
+}
+
+/* Die Malerei reicht bis an den Rand. Spielobjekte bleiben eigene Ebenen. */
+.dojo { --scene: url('../book/dojo.webp'); }
+.studio { --scene: url('../book/ballet.webp'); }
+.stage { --scene: url('../book/stage.webp'); }
+.craft { --scene: url('../book/craft.webp'); }
+.climb { --scene: url('../book/climb.webp'); }
+.forest { --scene: url('../book/forest.webp'); }
+.house-scene { --scene: url('../book/house.webp'); }
+.globe { --scene: url('../book/globe.webp'); }
+.harbor { --scene: url('../book/harbor.webp'); }
+.garden { --scene: url('../book/garden.webp'); }
+.shop { --scene: url('../book/shop.webp'); }
+#screen > :is(.dojo, .studio, .stage, .craft, .climb, .forest, .house-scene, .globe, .harbor, .garden, .shop) {
+  background: #d3e6ba var(--scene) center / 100% 100% no-repeat;
+}
+.dojo-wall, .dojo-floor, .studio-wall, .studio-floor, .stage > .curtain, .stage > .valance, .stage-floor,
+.craft-wall, .craft-table, .craft > .yarn, .climb > .climb-wall, .climb-floor, .forest-bg, .house-scene > .map-sky,
+.globe-bg, .awning, .sea-sun, .sea-cloud, .sea-water { display: none; }
+.harbor .sea-bg, .garden .beds, .garden-top { background: transparent; }
+@media (orientation: portrait) {
+  #screen > :is(.dojo, .studio, .stage, .craft, .climb, .forest, .house-scene, .globe, .harbor, .garden, .shop) {
+    background-size: 154% 100%;
+  }
+}
+@media (orientation: landscape) {
+  #screen > .garden { background-size: 100% 116%; background-position: center bottom; }
+}
+
+/* Ein aufgeschlagenes Buch mit warmen Seiten und genähtem Rand */
+.modal-backdrop { background: #37253585; }
+.modal, .game-card, .dojo-card, .q-card, .quiz-card, .shop-grid .card {
+  background: var(--paper); border: 3px solid #bb7841; outline: 1.5px dashed #d9ab72; outline-offset: -9px;
+  box-shadow: inset 0 0 0 3px #fff, 0 4px 0 #8e512f, 0 10px 24px #411e234d;
+}
+.modal h2, .game-card h1, .dojo-card h1 { color: #693926; line-height: 1.16; }
+.dojo-card { max-height: 100%; overflow-y: auto; }
+.modal-x, .quit { background: #fff3d3; color: #663b2a; box-shadow: var(--edge); }
+.btn:not(.danger,.poor), .tab, .seed-card, .furn-card, .cshop, .ctile {
+  background: var(--paper); color: var(--ink); box-shadow: var(--edge); border: 2px solid #dbab70;
+}
+.btn.primary:not(.poor), .shop-sign, .result .btn.gift {
+  background: var(--honey); color: var(--ink); box-shadow: var(--edge); border: 2px solid #c4772f;
+}
+.tab.active, .chip.on { color: white; background: #267466; border-color: #256556; box-shadow: 0 3px 0 #174b47, inset 0 0 0 2px #60a995; }
+.btn:not(.danger,.poor):active, .tab:active { box-shadow: inset 0 2px 3px #80491c4d; }
+.ctile > span { width: 46px; height: 46px; flex: none; }
+.welcome-cover, .w-preview, .result-hero {
+  background: #def1d1 url('../book/welcome.webp') center / cover no-repeat;
+  border-radius: 22px; box-shadow: inset 0 0 0 2px #bb78417a;
+}
+.welcome-cover { padding: 8px; margin-bottom: 16px; }
+.welcome-cover .avatar-mid { height: clamp(95px, 23vh, 194px); }
+.result-hero { width: 100%; max-width: 100%; padding: 10px; margin-bottom: 16px; }
+.result-stamp { left: 3%; bottom: -7px; }
+.result-stars img { width: 42px; height: 42px; }
+.gift img { width: 36px; height: 36px; }
+.result-row { box-shadow: var(--shadow); }
+.dance-msg:not(:empty), .progress-text, .dojo-hint:not(:empty) {
+  border-radius: 18px; padding: 5px 16px; background: #fff9e9f5; color: var(--ink); text-shadow: none;
+}
+.house-big.grow img { animation: popin .6s cubic-bezier(.2, 1.4, .4, 1); }
+.furn.z-floor img { object-position: center bottom; }
+.furn img, .citem img { transform: scaleX(var(--flip, 1)); }
+.furn.hop img { animation: hop .5s ease-out; }
+.room-scene { background: radial-gradient(ellipse, #ffe8ac, #edbf8b); }
+.room-window { background: url('../book/house.webp') center / cover; }
+.cshop span { width: 34px; height: 34px; }
+.citem.ci-tank { background: none; border: 0; box-shadow: none; }
+.ph-sea { background: url('../book/harbor.webp') center / cover; }
+.shop-sign { margin-top: 4vh; }
+.shop-grid .card { padding-block: 18px 22px; }
+.shop .tab { font-size: clamp(16px, 2.4vmin, 21px); padding: 9px clamp(12px, 2.2vw, 28px); }
+
+/* Der Garten – jede Figur hat Ruhepose, eigene Geste und Blick zur Spielerin. */
+.garden-top { flex-basis: 45%; }
+@media (orientation: portrait) {
+  #screen > .garden { background-size: 154% 116%; background-position: center bottom; }
+}
+.garden .animals { top: max(62px, 30%); }
+.garden .animal { height: min(100%, 126px); }
+.animal-inner { --cycle: 4.3s; }
+.animal-inner[data-kind="chicken"] { --cycle: 2.7s; }
+.animal-inner[data-kind="hedgehog"] { --cycle: 6.4s; }
+.animal-inner[data-kind="sheep"] { --cycle: 2s; }
+.animal-inner > img { position: absolute; inset: 0; object-position: center bottom; }
+.animal-inner .rest, .animal-inner .gesture { animation: pose var(--cycle) steps(1,end) var(--delay) infinite; }
+.animal-inner .rest { --rest: 1; --move: 0; }
+.animal-inner .gesture { --rest: 0; --move: 1; }
+@keyframes pose { 0%, 90% { opacity: var(--rest); } 66% { opacity: var(--move); } }
+.animal-inner .hello, .animal.speaking :is(.rest,.gesture) { display: none; }
+.animal.speaking .hello { display: block; }
+.animal-talk .repeat-word { background: #d2f0e2; }
+.repeat-word img { width: 26px; height: 26px; }
+.animal-talk:not([hidden]) { box-shadow: var(--edge); }
+.garden .bed { background: transparent; box-shadow: none; }
+.bed .soil { inset: auto 1% 3%; height: 62%; background: url('../book/bedsoil.webp') center bottom / 100% 100% no-repeat; box-shadow: none; }
+.bed .plant { top: 0; bottom: 28%; }
+.bed .plant img { object-position: center bottom; }
+.bed .plus { top: 31%; bottom: 14%; text-shadow: 0 3px 2px #682d13; }
+.bed .bed-label { bottom: -5px; box-shadow: var(--edge); border: 2px solid #b67333; }
+.bed.thirsty .bed-label { color: #185289; border-color: #349ac0; }
+.bed .drops { top: 0; background: #fffdf2e8; }
+@media (prefers-reduced-motion: reduce) {
+  .animal-inner .gesture { display: none; }
+  .animal-inner .rest { animation: none; }
+}

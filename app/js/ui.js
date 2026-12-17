@@ -20,7 +20,7 @@ export function renderTop() {
   const onMap = !api.screen || api.screen() === 'map';
   $('#topbar').innerHTML = `
     <div class="who">
-      ${onMap ? '' : `<button class="map-btn" data-act="goto" data-to="map" aria-label="Zur Karte"><span class="map-ico">${art.mapIcon()}</span>Karte</button>`}
+      ${onMap ? '' : `<button class="map-btn" data-act="goto" data-to="map" aria-label="Zur Karte"><span class="map-ico">${art.book('map-icon')}</span>Karte</button>`}
       <button class="who-btn" data-act="wardrobe" aria-label="Figur gestalten">
         <div class="mini-avatar">${art.avatarHead(hairColor())}<span class="edit-badge">✏️</span></div>
         <div class="who-text">
@@ -30,11 +30,12 @@ export function renderTop() {
         </div>
       </button>
     </div>
+    ${api.chapter?.() || ''}
     <div class="top-right">
-      <div class="stars-pill" id="stars"><span class="star-ico">${art.star()}</span><b>${state.stars}</b></div>
-      <button class="icon-btn ${state.music ? '' : 'off'}" data-act="music" aria-label="Musik">${art.iconMusic(state.music)}</button>
-      <button class="icon-btn" data-act="sound" aria-label="Ton">${state.sound ? art.iconSound() : art.iconMute()}</button>
-      <button class="icon-btn small" data-act="parents" aria-label="Eltern">${art.iconLock()}</button>
+      <div class="stars-pill" id="stars"><span class="star-ico">${art.book('star')}</span><b>${state.stars}</b></div>
+      <button class="icon-btn ${state.music ? '' : 'off'}" data-act="music" aria-pressed="${state.music}" aria-label="Musik">${art.book('music')}</button>
+      <button class="icon-btn ${state.sound ? '' : 'off'}" data-act="sound" aria-pressed="${state.sound}" aria-label="Ton">${art.book('sound')}</button>
+      <button class="icon-btn small" data-act="parents" aria-label="Eltern">${art.book('lock')}</button>
     </div>`;
 }
 
@@ -58,12 +59,12 @@ export function roundResult({ title, stars, avatar, picture = '', details, actio
     <div class="result-hero">
       <div class="avatar-mid">${avatar || art.avatar(hairColor(), belt().color, { outfit: 'casual' })}</div>
       ${picture}
-      <span class="result-stamp">${art.sunflowerMark()}</span>
+      <span class="result-stamp">${art.book('flower')}</span>
     </div>
     <h2>${title}</h2>
-    ${stars ? `<div class="result-stars" aria-label="Plus ${stars} Sterne">${art.star()}<b>+${reduced ? stars : 0}</b></div>` : ''}
+    ${stars ? `<div class="result-stars" aria-label="Plus ${stars} Sterne">${art.book('star')}<b>+${reduced ? stars : 0}</b></div>` : ''}
     <div class="result-details" style="--wait:${700 + countMs}ms">
-      <button class="btn gift">🎁 Geschenk öffnen</button>
+      <button class="btn gift">${art.book('gift')} Geschenk öffnen</button>
       ${details}
     </div>
     <div class="btn-row">${actions}</div>`, { cls: 'celebrate result' });
@@ -148,7 +149,7 @@ export function addStars(n, at) {
   creditStars(n);
   sfx.coin();
   const s = $('#stars')?.getBoundingClientRect();
-  floatText(`+${n} <span class="fi">${art.star()}</span>`, at?.x ?? (s ? s.left + s.width / 2 : innerWidth / 2), at?.y ?? (s ? s.bottom + 30 : 100));
+  floatText(`+${n} <span class="fi">${art.book('star')}</span>`, at?.x ?? (s ? s.left + s.width / 2 : innerWidth / 2), at?.y ?? (s ? s.bottom + 30 : 100));
   bumpStars();
 }
 
@@ -175,7 +176,7 @@ export function beltUp(idx) {
   sfx.fanfare();
   openModal(`
     <div class="belt-up">
-      <div class="result-hero"><div class="avatar-big">${art.avatar(hairColor(), b.color)}</div><span class="result-stamp">${art.sunflowerMark()}</span></div>
+      <div class="result-hero"><div class="avatar-big">${art.avatar(hairColor(), b.color)}</div><span class="result-stamp">${art.book('flower')}</span></div>
       <h2>Hurra, ${esc(state.name)}!</h2>
       <p class="big">Du hast jetzt <b>${b.dn.replace('der ', 'den ').replace('e Gürtel', 'en Gürtel')}</b>!</p>
       ${wordRows({ pt: b.pt, en: b.en, de: b.dn })}

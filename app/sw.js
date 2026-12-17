@@ -9,23 +9,25 @@ const CACHE = 'emmigame-app-' + BUILD;
 const MEDIA = 'emmigame-media-4';
 
 const BOOK = [
-  'ballet', 'basket', 'bedsoil', 'bell', 'book', 'build-0', 'build-1',
-  'build-2', 'build-3', 'build-4', 'build-5', 'bunny', 'bunny-hello', 'bunny-move',
-  'can', 'carrot', 'chest', 'chicken', 'chicken-hello', 'chicken-move', 'climb',
-  'craft', 'dojo', 'drop', 'flower', 'forest', 'garden', 'gift',
-  'globe', 'hammer', 'harbor', 'hedgehog', 'hedgehog-hello', 'hedgehog-move', 'house',
-  'lock', 'map', 'map-icon', 'music', 'place-ballet', 'place-climb', 'place-cottage',
-  'place-craft', 'place-dojo', 'place-forest', 'place-garden', 'place-globe', 'place-harbor', 'place-mill',
-  'place-shop', 'place-stage', 'pumpkin', 'radish', 'room-balloons', 'room-bed', 'room-cat',
-  'room-chair', 'room-clock', 'room-flowers', 'room-kite', 'room-mirror', 'room-piano', 'room-picture',
-  'room-plant', 'room-rainbow', 'room-sofa', 'room-teddy', 'room-trophy', 'room-yarn', 'sheep',
-  'sheep-hello', 'sheep-move', 'shop', 'sound', 'stage', 'star', 'strawberry',
-  'sunflower', 'tomato', 'welcome',
+  'anchor', 'ballet', 'balloons', 'basket', 'bedsoil', 'bell', 'bench',
+  'birdhouse', 'book', 'build-0', 'build-1', 'build-2', 'build-3', 'build-4',
+  'build-5', 'bunny', 'bunny-hello', 'bunny-move', 'can', 'carrot', 'chest',
+  'chicken', 'chicken-hello', 'chicken-move', 'climb', 'compass', 'craft', 'dojo',
+  'drop', 'earth', 'flower', 'forest', 'garden', 'gift', 'globe',
+  'guitar', 'hammer', 'harbor', 'hedgehog', 'hedgehog-hello', 'hedgehog-move', 'house',
+  'lamp', 'lock', 'map', 'map-icon', 'music', 'origami', 'paint',
+  'place-ballet', 'place-climb', 'place-cottage', 'place-craft', 'place-dojo', 'place-forest', 'place-garden',
+  'place-globe', 'place-harbor', 'place-mill', 'place-shop', 'place-stage', 'pond', 'pumpkin',
+  'radish', 'ring', 'room-balloons', 'room-bed', 'room-cat', 'room-chair', 'room-clock',
+  'room-flowers', 'room-kite', 'room-mirror', 'room-piano', 'room-picture', 'room-plant', 'room-rainbow',
+  'room-sofa', 'room-teddy', 'room-trophy', 'room-yarn', 'scope', 'sheep', 'sheep-hello',
+  'sheep-move', 'shells', 'shop', 'slippers', 'sound', 'stage', 'star',
+  'strawberry', 'sunflower', 'tank', 'tomato', 'welcome',
 ].map((id) => `book/${id}.webp`);
 
 const FILES = [
   ...BOOK,
-  './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/scenes.css',
+  './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/scenes.css', 'css/book.css',
   'js/main.js', 'js/version.js', 'js/art.js', 'js/audio.js', 'js/data.js', 'js/math.js', 'js/state.js',
   'js/core.js', 'js/vocab.js', 'js/words.js', 'js/ui.js', 'js/daily.js', 'js/parents.js', 'js/playtime.js',
   'js/recorder.js', 'js/music.js', 'js/wardrobe.js', 'js/update.js',

@@ -75,7 +75,7 @@ async function typeNumber(n) {
   await page.click('[data-hair="blond"]', f);
   await page.click('#w-go', f); await sleep(600);
   await shot('02-map');
-  if (await page.locator('.place').count() !== 11 || !await page.$('.place-badge svg')) errors.push('Kartenorte oder SVG-Abzeichen fehlen');
+  if (await page.locator('.place').count() !== 11 || !await page.$('.place-badge img')) errors.push('Kartenorte oder Aufgabenbilder fehlen');
 
   step('Figur gestalten');
   await page.click('[data-act="wardrobe"]', f); await sleep(300);

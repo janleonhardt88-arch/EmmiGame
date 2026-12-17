@@ -48,13 +48,19 @@ export function questPlaces() {
   return new Set(d.claimed ? [] : d.quests.filter((q) => !isDone(q)).map((q) => QUESTS[q.id].place));
 }
 
+function questPicture(q) {
+  if (isDone(q)) return '✓';
+  const icon = { water: 'drop', harvest: 'basket', market: 'bell' }[q.id];
+  return art.book(icon || 'place-' + QUESTS[q.id].place);
+}
+
 // Kompakte Anzeige auf der Karte
 export function dailyPill() {
   const d = daily();
-  if (d.claimed) return `<button class="daily-pill done" data-act="daily-open">🌟 Heute alles geschafft!</button>`;
+  if (d.claimed) return `<button class="daily-pill done" data-act="daily-open">${art.book('star')} Heute alles geschafft!</button>`;
   const all = d.quests.every(isDone);
-  if (all) return `<button class="daily-pill ready" data-act="daily-open">🎁 Belohnung abholen!</button>`;
-  return `<button class="daily-pill" data-act="daily-open"><b>Heute:</b>${d.quests.map((q) => `<span class="${isDone(q) ? 'ok' : ''}">${isDone(q) ? '✅' : QUESTS[q.id].ico}</span>`).join('')}</button>`;
+  if (all) return `<button class="daily-pill ready" data-act="daily-open">${art.book('gift')} Belohnung abholen!</button>`;
+  return `<button class="daily-pill" data-act="daily-open"><b>Heute</b>${d.quests.map((q) => `<span class="${isDone(q) ? 'ok' : ''}">${questPicture(q)}</span>`).join('')}</button>`;
 }
 
 function openDaily() {
@@ -63,10 +69,10 @@ function openDaily() {
   openModal(`
     <h2>${d.claimed ? 'Heute alles geschafft! 🌟' : 'Deine Aufgaben für heute'}</h2>
     <div class="daily-list">
-      ${d.quests.map((q) => { const Q = QUESTS[q.id], ok = isDone(q); return `<button class="dq ${ok ? 'ok' : ''}" data-act="goto" data-to="${Q.place}"><span class="dq-ico">${ok ? '✅' : Q.ico}</span><span class="dq-text">${Q.text(Q.goal)}</span>${Q.goal > 1 ? `<small>${Math.min(q.n, Q.goal)}/${Q.goal}</small>` : ''}</button>`; }).join('')}
+      ${d.quests.map((q) => { const Q = QUESTS[q.id], ok = isDone(q); return `<button class="dq ${ok ? 'ok' : ''}" data-act="goto" data-to="${Q.place}"><span class="dq-ico">${questPicture(q)}</span><span class="dq-text">${Q.text(Q.goal)}</span>${Q.goal > 1 ? `<small>${Math.min(q.n, Q.goal)}/${Q.goal}</small>` : ''}</button>`; }).join('')}
     </div>
     ${d.claimed ? '<p>Morgen gibt es neue Aufgaben.</p>'
-      : all ? `<button class="btn primary big" data-act="daily-claim">+${DAILY_REWARD} <span class="bi">${art.star()}</span> abholen</button>`
+      : all ? `<button class="btn primary big" data-act="daily-claim">+${DAILY_REWARD} <span class="bi">${art.book('star')}</span> abholen</button>`
         : `<p class="note">Schaffst du alle drei? Dann gibt es ${DAILY_REWARD} Sterne extra!</p>`}`);
 }
 

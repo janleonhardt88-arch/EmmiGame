@@ -1,8 +1,13 @@
-// Alle Grafiken als handgezeichnete SVGs (niedlich & bunt).
+// Bilderbuchmotive und dynamische SVGs für Spielfiguren und Aufgaben.
 const INK = '#3a2a35';
 
 export const svg = (body, { vb = '0 0 100 100', par = 'xMidYMid meet', cls = '' } = {}) =>
   `<svg viewBox="${vb}" preserveAspectRatio="${par}" class="${cls}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
+
+// Kleine Einzelbilder im HTML. Eingebettete SVG-Motive behalten ihre Vektorzeichnung.
+export function book(id, cls = '') {
+  return `<img class="book-art ${cls}" src="book/${encodeURIComponent(id)}.webp" alt="" draggable="false">`;
+}
 
 // Niedliches Gesicht
 export function face(x, y, s = 1, { mouth = true, eye = INK } = {}) {
