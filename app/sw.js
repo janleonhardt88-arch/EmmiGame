@@ -8,7 +8,23 @@ const CACHE = 'emmigame-app-' + BUILD;
 // Die Zahl erhöhen, wenn vorhandene Audiodateien durch neue ersetzt werden.
 const MEDIA = 'emmigame-media-4';
 
+const BOOK = [
+  'ballet', 'basket', 'bedsoil', 'bell', 'book', 'build-0', 'build-1',
+  'build-2', 'build-3', 'build-4', 'build-5', 'bunny', 'bunny-hello', 'bunny-move',
+  'can', 'carrot', 'chest', 'chicken', 'chicken-hello', 'chicken-move', 'climb',
+  'craft', 'dojo', 'drop', 'flower', 'forest', 'garden', 'gift',
+  'globe', 'hammer', 'harbor', 'hedgehog', 'hedgehog-hello', 'hedgehog-move', 'house',
+  'lock', 'map', 'map-icon', 'music', 'place-ballet', 'place-climb', 'place-cottage',
+  'place-craft', 'place-dojo', 'place-forest', 'place-garden', 'place-globe', 'place-harbor', 'place-mill',
+  'place-shop', 'place-stage', 'pumpkin', 'radish', 'room-balloons', 'room-bed', 'room-cat',
+  'room-chair', 'room-clock', 'room-flowers', 'room-kite', 'room-mirror', 'room-piano', 'room-picture',
+  'room-plant', 'room-rainbow', 'room-sofa', 'room-teddy', 'room-trophy', 'room-yarn', 'sheep',
+  'sheep-hello', 'sheep-move', 'shop', 'sound', 'stage', 'star', 'strawberry',
+  'sunflower', 'tomato', 'welcome',
+].map((id) => `book/${id}.webp`);
+
 const FILES = [
+  ...BOOK,
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/scenes.css',
   'js/main.js', 'js/version.js', 'js/art.js', 'js/audio.js', 'js/data.js', 'js/math.js', 'js/state.js',
   'js/core.js', 'js/vocab.js', 'js/words.js', 'js/ui.js', 'js/daily.js', 'js/parents.js', 'js/playtime.js',
