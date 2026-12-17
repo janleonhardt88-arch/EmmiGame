@@ -42,7 +42,7 @@ function bedHTML(bed, i) {
   const drops = ready ? '' : `<div class="drops">${Array.from({ length: p.water }, (_, k) => `<span class="${k < bed.water ? 'full' : ''}">${art.drop()}</span>`).join('')}</div>`;
   return `<button class="bed ${ready ? 'ready' : 'thirsty'}" data-act="bed" data-i="${i}">
     <div class="soil"></div>
-    <div class="plant">${ready ? art.plant(bed.plant) : art.sprout(bed.water / p.water)}</div>
+    <div class="plant">${ready ? art.plant(bed.plant) : art.sprout(bed.plant, bed.water / p.water)}</div>
     ${drops}
     ${ready ? '<span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>' : ''}
     <span class="bed-label">${ready ? 'Ernten!' : 'Gießen'}</span>

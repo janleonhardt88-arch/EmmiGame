@@ -108,43 +108,65 @@ export function plant(type) {
   return svg((PLANT_ART[type] || PLANT_ART.carrot)(), { par: 'xMidYMax meet' });
 }
 
-// Keimling – wächst mit dem Fortschritt (0..1)
-export function sprout(progress) {
-  const mound = `<ellipse cx="50" cy="93" rx="18" ry="4.5" fill="#8c5a37" stroke="#633c22" stroke-width="2"/><circle cx="40" cy="92.5" r="1.4" fill="#b07a52"/><circle cx="59" cy="93.5" r="1.1" fill="#b07a52"/>`;
-  if (progress < 0.35) {
-    return svg(`
-      ${mound}
-      <path d="M50 92 Q49 82 50 74" stroke="#2d8736" stroke-width="5.8" stroke-linecap="round" fill="none"/>
-      <path d="M50 92 Q49 82 50 74" stroke="#62cc5c" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-      <path d="M50 76 C41 64 31 67 31 74 C33 81 43 81 50 76Z" ${LEAF}/>
-      <path d="M50 75 C59 63 69 66 69 73 C67 80 57 80 50 75Z" ${LEAF}/>
-      <path d="M46 75 Q39 71 35 72 M54 74 Q61 70 65 71" stroke="#a6f098" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      <circle cx="37" cy="68.5" r="1.9" fill="#bfe8ff" stroke="#5aa9e6" stroke-width="1"/>`, { par: 'xMidYMax meet' });
-  }
-  if (progress < 0.65) {
-    return svg(`
-      ${mound}
-      <path d="M50 92 Q47 76 50 58" stroke="#2d8736" stroke-width="6.2" stroke-linecap="round" fill="none"/>
-      <path d="M50 92 Q47 76 50 58" stroke="#52bd50" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M49 84 C36 72 25 75 26 82 C31 89 42 88 49 84Z" ${LEAF_D}/>
-      <path d="M49 78 C62 66 73 69 72 76 C67 83 56 82 49 78Z" ${LEAF_D}/>
-      <path d="M49 67 C39 54 30 57 31 64 C35 70 44 70 49 67Z" ${LEAF}/>
-      <path d="M50 64 C60 51 69 54 68 61 C64 67 55 67 50 64Z" ${LEAF}/>
-      <path d="M46 66 Q40 61 36 62 M53 63 Q59 58 63 59" stroke="#a6f098" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <path d="M50 58 Q54 50 49 48 Q45 50 48 55" stroke="#2d8736" stroke-width="2.2" fill="#8ce07c" stroke-linecap="round" stroke-linejoin="round"/>`, { par: 'xMidYMax meet' });
-  }
+// Jeder Gießschritt verändert die Pflanze. Die Wurzeln bleiben am selben Ort.
+function blossom(x, y, color, size = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${size})">
+    ${Array.from({ length: 5 }, (_, i) => `<ellipse cy="-8" rx="6" ry="8" fill="${color}" stroke="#c38b54" stroke-width="1.5" transform="rotate(${i * 72})"/>`).join('')}
+    <circle r="5" fill="#ffd23b" stroke="#df8b12" stroke-width="1.5"/>
+  </g>`;
+}
+
+const YOUNG = {
+  carrot: (p) => `
+    ${[-41, 0, 41].map((angle) => `<g transform="rotate(${angle} 50 91)">
+      <path d="M50 92 V39 M50 74 L36 61 M50 63 L39 51 M50 51 L43 42 M50 74 L64 61 M50 63 L61 51 M50 51 L57 42"
+        fill="none" stroke="#2d8736" stroke-width="7" stroke-linecap="round"/>
+      <path d="M50 86 V39 M50 74 L36 61 M50 63 L39 51 M50 51 L43 42 M50 74 L64 61 M50 63 L61 51 M50 51 L57 42"
+        fill="none" stroke="#87dd63" stroke-width="3" stroke-linecap="round"/>
+    </g>`).join('')}
+    ${p ? '<path d="M33 92 Q34 69 50 74 Q66 69 67 92Z" fill="#ff9935" stroke="#bc5f20" stroke-width="3"/><path d="M38 85 H48" stroke="#ffd28c" stroke-width="3"/>' : ''}`,
+  radish: (p) => `
+    ${[-50, 0, 50].map((angle) => `<g transform="rotate(${angle} 50 88)">
+      <path d="M50 92 C52 80 28 62 39 52 C32 31 68 31 61 52 C72 62 48 80 50 92Z" ${LEAF}/>
+      <path d="M50 85 V47 M50 66 L42 58 M50 60 L57 53" fill="none" stroke="#288642" stroke-width="3"/>
+    </g>`).join('')}
+    ${p ? '<path d="M29 91 C29 67 71 67 71 91Z" fill="#fb537a" stroke="#ba3358" stroke-width="3"/><ellipse cx="42" cy="80" rx="5" ry="3" fill="#ffb5ce"/>' : ''}`,
+  strawberry: (p) => `
+    <path d="M50 91 Q37 59 32 44 M50 91 Q52 50 70 33" stroke="#31873e" stroke-width="5" fill="none"/>
+    ${[-60, -8, 55].map((angle) => `<g transform="rotate(${angle} 50 90)">
+      <path d="M50 90 Q33 81 35 67 L39 68 Q35 53 46 56 L50 49 L55 56 Q66 53 61 68 L65 67 Q67 81 50 90Z" ${LEAF_D}/>
+      <path d="M50 86 V59 M50 78 L41 69 M50 74 L58 65" fill="none" stroke="#a8e686" stroke-width="2"/>
+    </g>`).join('')}
+    ${p ? blossom(32, 44, '#fffdf8') : '<ellipse cx="32" cy="44" rx="7" ry="10" ' + LEAF + '/>'}
+    ${p > .5 ? blossom(70, 33, '#fffdf8', 1.2) : '<ellipse cx="70" cy="33" rx="8" ry="11" ' + LEAF + '/>'}`,
+  sunflower: (p) => `
+    <path d="M50 92 Q46 75 50 40" stroke="#348942" stroke-width="7" fill="none"/>
+    <path d="M49 78 Q10 83 11 54 Q38 47 49 78Z M50 63 Q84 66 87 39 Q60 34 50 63Z" ${LEAF}/>
+    <path d="M46 76 L20 60 M54 60 L79 45" stroke="#358b45" stroke-width="2.5"/>
+    <g transform="translate(50 34) scale(${.44 + p})">
+      <path d="M0 -21 Q22 -7 10 10 H-10 Q-22 -7 0 -21Z" fill="${p > .5 ? '#ffcc31' : '#cce875'}" stroke="#8b922a" stroke-width="2.5"/>
+      <path d="M0 13 Q-16 13 -17 -7 L-5 2 L0 -9 L5 2 L17 -7 Q16 13 0 13Z" ${LEAF_D}/>
+    </g>`,
+  tomato: (p) => `
+    <path d="M50 92 Q57 69 39 39 M48 59 Q72 32 77 57" fill="none" stroke="#378739" stroke-width="5"/>
+    <path d="M49 73 L23 74 L26 68 L9 55 L30 55 L31 49Z M44 45 L50 20 L55 25 L71 14 L64 35 L58 34Z" ${LEAF_D}/>
+    ${p ? blossom(37, 38, '#ffe464', .8) : '<ellipse cx="37" cy="38" rx="7" ry="9" ' + LEAF + '/>'}
+    ${p > .5 ? '<circle cx="77" cy="66" r="15" fill="#c4db57" stroke="#629c31" stroke-width="3"/><path d="M64 54 L77 49 L90 54 L80 55 L77 61 L73 55Z" ' + LEAF_D + '/>' : blossom(77, 57, '#ffdc50', .6)}`,
+  pumpkin: (p) => `
+    <path d="M50 92 C40 60 17 89 9 63 C4 45 29 44 24 57 Q21 65 15 57 M50 90 Q34 51 60 34" stroke="#368743" stroke-width="5" fill="none"/>
+    <path d="M44 69 Q18 64 16 34 L30 36 L36 20 L45 35 L57 34Z M48 74 Q65 40 95 56 L89 66 L95 73 Q78 86 48 74Z" ${LEAF}/>
+    ${p > .2 ? blossom(65, 33, '#ffbf40', .95) : ''}
+    ${p > .4 ? `<g transform="translate(45 78) scale(${p})" stroke="#8d7133" stroke-width="3" fill="${p > .7 ? '#ffac3a' : '#afd261'}">
+      <ellipse cx="-14" rx="19" ry="17"/><ellipse cx="14" rx="19" ry="17"/><ellipse rx="15" ry="20"/>
+    </g>` : ''}`,
+};
+
+export function sprout(type, progress) {
+  const size = .53 + progress * .65;
   return svg(`
-    ${mound}
-    <path d="M50 92 Q47 72 50 50" stroke="#2d8736" stroke-width="6.8" stroke-linecap="round" fill="none"/>
-    <path d="M50 92 Q47 72 50 50" stroke="#52bd50" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-    <path d="M49 83 C35 71 24 74 25 81 C30 89 42 88 49 83Z" ${LEAF_D}/>
-    <path d="M49 76 C63 64 74 67 73 74 C68 82 56 81 49 76Z" ${LEAF_D}/>
-    <path d="M49 65 C37 52 27 55 29 63 C34 70 43 69 49 65Z" ${LEAF}/>
-    <path d="M50 61 C62 48 72 51 70 59 C65 66 56 65 50 61Z" ${LEAF}/>
-    <path d="M46 64 Q39 59 34 60 M53 60 Q60 55 65 56 M46 82 Q38 78 31 79 M53 75 Q61 71 67 72" stroke="#a6f098" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-    <path d="M50 38 C56 39 59 46 56 52 C54 55 46 55 44 52 C41 46 44 39 50 38Z" fill="#ffe27a" stroke="#d99a1e" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M47 43 Q48 40 50 40" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
-    <path d="M43 52 Q46 47 50 52 Q54 47 57 52 Q53 56 50 55 Q47 56 43 52Z" ${LEAF}/>`, { par: 'xMidYMax meet' });
+    <ellipse cx="50" cy="93" rx="19" ry="4.5" fill="#8c5a37" stroke="#633c22" stroke-width="2"/>
+    <g transform="translate(50 92) scale(${size}) translate(-50 -92)">${YOUNG[type](progress)}</g>
+    <path d="M34 94 Q50 88 66 94" stroke="#b37c54" stroke-width="3" fill="none" stroke-linecap="round"/>`, { par: 'xMidYMax meet' });
 }
 
 // ---------- Tiere ----------
