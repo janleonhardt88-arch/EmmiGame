@@ -10,7 +10,7 @@ import { api, $, pick, rnd, shuffle } from '../core.js';
 export const PRICES = { radish: 50, carrot: 80, tomato: 120, strawberry: 150, sunflower: 200, pumpkin: 350 };
 const COINS = [10, 20, 50, 100, 200, 500, 1000];
 const CUSTOMERS = [
-  ...Object.keys(ANIMALS).map((id) => ({ art: () => art.animal(id), name: ANIMALS[id].name })),
+  ...Object.keys(ANIMALS).map((id) => ({ art: () => art.book(id), name: ANIMALS[id].name })),
   { art: () => art.thing('cat'), name: 'Katze' },
   { art: () => art.thing('dog'), name: 'Hund' },
   { art: () => art.thing('bird'), name: 'Vogel' },
@@ -35,7 +35,7 @@ export function renderSell() {
     <div class="market-idle">
       <h3>🧺 Dein Erntekorb</h3>
       ${items.length ? `<div class="basket">${items.map(([k, n]) => `
-        <div class="bitem"><span class="count">${n}×</span><div class="art">${art.plant(k)}</div><b>${PLANTS[k].name}</b><span class="tag">${fmt(PRICES[k])}</span></div>`).join('')}</div>
+        <div class="bitem"><span class="count">${n}×</span><div class="art">${art.book(k)}</div><b>${PLANTS[k].name}</b><span class="tag">${fmt(PRICES[k])}</span></div>`).join('')}</div>
         <button class="btn primary big" data-act="market-open">Kunden bedienen 🛎️</button>`
       : '<p class="note">Der Korb ist leer. Ernte im Garten – dann kannst du hier verkaufen!</p>'}
       <p class="note">Beim Verkaufen übst du Rechnen mit Euro und Cent.</p>

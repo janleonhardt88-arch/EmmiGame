@@ -160,9 +160,9 @@ function render() {
           <div class="harbor-tiles">
             <button class="htile" data-act="harbor-album"><span>🐬</span>Meeres-Album<small>${found} / ${Object.keys(SEA_ANIMALS).length}</small></button>
             <button class="htile" data-act="harbor-knots"><span>🪢</span>Knoten-Schule<small>${Object.keys(s.knots).length} / ${KNOTS.length}</small></button>
-            <button class="htile" data-act="harbor-cabin"><span>🛏️</span>Meine Kabine<small>${Object.keys(s.cabin).length} / ${Object.keys(CABIN).length}</small></button>
-            <button class="htile" data-act="harbor-paint"><span>🎨</span>Schiff bemalen</button>
-            <button class="htile" data-act="harbor-words"><span>💬</span>Wörter an Bord</button>
+            <button class="htile" data-act="harbor-cabin"><span>${art.book('room-bed')}</span>Meine Kabine<small>${Object.keys(s.cabin).length} / ${Object.keys(CABIN).length}</small></button>
+            <button class="htile" data-act="harbor-paint"><span>${art.book('paint')}</span>Schiff bemalen</button>
+            <button class="htile" data-act="harbor-words"><span>${art.book('book')}</span>Wörter an Bord</button>
           </div>
         </div>
       </div>
@@ -436,6 +436,11 @@ const cabinData = () => { const s = sh(); s.cabinPos ||= {}; s.cabinHidden ||= {
 const cPlace = (k) => { const c = CABIN[k]; const p = cabinData().cabinPos[k] || {}; return { x: p.x ?? c.x, y: p.y ?? c.y, s: c.s * (p.k || 1), flip: !!p.flip }; };
 const citemStyle = (k) => { const q = cPlace(k); return `left:${q.x}%;top:${q.y}%;width:${q.s}%;z-index:${Math.round(q.y)}${q.flip ? ';--flip:-1' : ''}`; };
 
+function cabinArt(k) {
+  const shared = { bed: 'room-bed', teddy: 'room-teddy', plant: 'room-plant', globe: 'earth', map: 'map-icon' };
+  return art.book(shared[k] || k);
+}
+
 function renderCabin() {
   const s = cabinData();
   const items = Object.entries(CABIN);
@@ -450,14 +455,14 @@ function renderCabin() {
     bar = `<button class="btn" data-act="harbor-home">← Zurück</button>
       <button class="btn primary" data-act="cabin-edit">✏️ Einrichten</button>
       ${items.map(([k, c]) => s.cabin[k]
-    ? `<button class="cshop own" data-act="harbor-citem" data-k="${k}"><span>${c.ico}</span><small>✓</small></button>`
-    : `<button class="cshop ${s.shells >= c.price ? '' : 'poor'}" data-act="harbor-buy" data-k="${k}"><span>${c.ico}</span><small>${c.price} 🐚</small></button>`).join('')}`;
+    ? `<button class="cshop own" data-act="harbor-citem" aria-label="${esc(c.de)}" data-k="${k}"><span>${cabinArt(k)}</span><small>✓</small></button>`
+    : `<button class="cshop ${s.shells >= c.price ? '' : 'poor'}" data-act="harbor-buy" aria-label="${esc(c.de)} · ${c.price} Muscheln" data-k="${k}"><span>${cabinArt(k)}</span><small>${c.price} 🐚</small></button>`).join('')}`;
   } else {
     const tab = (id, label) => `<button class="tab ${cPanel === id ? 'active' : ''}" data-act="cabin-panel" data-p="${id}">${label}</button>`;
     let list;
     if (cPanel === 'wall') list = Object.entries(CABIN_WALLS).map(([id, w]) => `<button class="swatch-card ${(s.cabinWall || 'blue') === id ? 'sel' : ''}" data-act="cabin-wall" data-id="${id}"><span style="background:${w.css}"></span><b>${esc(w.de)}</b></button>`).join('');
     else if (cPanel === 'floor') list = Object.entries(CABIN_FLOORS).map(([id, w]) => `<button class="swatch-card ${(s.cabinFloor || 'wood') === id ? 'sel' : ''}" data-act="cabin-floor" data-id="${id}"><span style="background:${w.css}"></span><b>${esc(w.de)}</b></button>`).join('');
-    else list = stored.length ? stored.map((k) => `<button class="cshop" data-act="cabin-unstore" data-k="${k}"><span>${CABIN[k].ico}</span><small>aufstellen</small></button>`).join('') : '<p class="note">Die Seekiste ist leer. Wenn du etwas wegräumst, landet es hier.</p>';
+    else list = stored.length ? stored.map((k) => `<button class="cshop" data-act="cabin-unstore" aria-label="${esc(CABIN[k].de)} aufstellen" data-k="${k}"><span>${cabinArt(k)}</span><small>aufstellen</small></button>`).join('') : '<p class="note">Die Seekiste ist leer. Wenn du etwas wegräumst, landet es hier.</p>';
     bar = `<button class="btn primary" data-act="cabin-edit-done">✓ Fertig</button>
       <div class="edit-panel"><div class="edit-tabs">${tab('wall', '🎨 Wand')}${tab('floor', '🟫 Boden')}${tab('store', `🧳 Seekiste (${stored.length})`)}</div><div class="furn-list">${list}</div></div>`;
   }
@@ -473,7 +478,7 @@ function renderCabin() {
         <div class="porthole"><div class="ph-sea"><span class="ph-fish">🐟</span></div></div>
         <div class="cabin-shelf"></div>
         <div class="cabin-floor" style="background:${floor.css}"></div>
-        ${shown.map((k) => `<button class="citem ci-${k} ${cSel === k ? 'sel' : ''}" ${cEdit ? '' : 'data-act="harbor-citem"'} data-k="${k}" style="${citemStyle(k)}">${art.emoji(CABIN[k].ico, 86, 50)}</button>`).join('')}
+        ${shown.map((k) => `<button aria-label="${esc(CABIN[k].de)}" class="citem ci-${k} ${cSel === k ? 'sel' : ''}" ${cEdit ? '' : 'data-act="harbor-citem"'} data-k="${k}" style="${citemStyle(k)}">${cabinArt(k)}</button>`).join('')}
         ${tools}
         <div class="cabin-bubble" id="cabin-bubble"></div>
       </div>

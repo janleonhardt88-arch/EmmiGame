@@ -92,7 +92,7 @@ function tile(t, id, item) {
   return `<button class="w-tile ${selected ? 'sel' : ''} ${t.preview === 'head' ? 'head' : t.preview === 'pet' ? 'pet' : 'body'}" data-w="${id}">
     <span class="w-pic">${pic}</span>
     <span class="w-name">${item.de}</span>
-    ${owned ? (selected ? '<span class="w-tag ok">✓</span>' : '') : `<span class="w-tag price">${item.price} <i>${art.star()}</i></span>`}
+    ${owned ? (selected ? '<span class="w-tag ok">✓</span>' : '') : `<span class="w-tag price">${item.price} <i>${art.book('star')}</i></span>`}
   </button>`;
 }
 
@@ -106,14 +106,14 @@ function render(m) {
     const missing = item.price - state.stars;
     bar = missing > 0
       ? `<div class="w-buy poor"><b>${item.de}</b> kostet ${item.price} Sterne – dir fehlen noch ${missing}. ⭐</div>`
-      : `<div class="w-buy"><b>${item.de}</b><button class="btn primary" data-w-buy="1">Für ${item.price} <span class="bi">${art.star()}</span> kaufen</button></div>`;
+      : `<div class="w-buy"><b>${item.de}</b><button class="btn primary" data-w-buy="1">Für ${item.price} <span class="bi">${art.book('star')}</span> kaufen</button></div>`;
   }
   $('.w-body', m).innerHTML = `
     <div class="w-left">
       <div class="w-preview">${art.avatar(look, belt().color, { outfit })}${look.pet && look.pet !== 'none' ? `<span class="w-pet">${art.pet(look.pet)}</span>` : ''}</div>
       <input id="w-name" class="big-input" value="${esc(state.name)}" maxlength="14" autocomplete="off" aria-label="Name">
       <button class="btn w-dice" data-w-dice="1">🎲 Überrasch mich!</button>
-      <div class="w-stars"><span class="star-ico">${art.star()}</span><b>${state.stars}</b></div>
+      <div class="w-stars"><span class="star-ico">${art.book('star')}</span><b>${state.stars}</b></div>
     </div>
     <div class="w-right">
       <div class="w-tabs">${TABS.map((x) => `<button class="tab ${x.id === tab ? 'active' : ''}" data-w-tab="${x.id}">${x.de}</button>`).join('')}</div>

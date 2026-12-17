@@ -14,20 +14,20 @@ function renderShop() {
   let cards = '';
   if (shopTab === 'seeds') {
     cards = Object.entries(PLANTS).map(([k, p]) => shopCard({
-      kind: 'seed', id: k, artHTML: art.plant(k), title: p.name, pt: p.pt, price: p.price, belt: p.belt,
+      kind: 'seed', id: k, artHTML: art.book(k), title: p.name, pt: p.pt, price: p.price, belt: p.belt,
       owned: state.seeds[k] || 0, info: `${p.water}× gießen · bringt ${p.reward}⭐`,
     }, bi)).join('');
   } else if (shopTab === 'animals') {
     cards = Object.entries(ANIMALS).map(([k, a]) => {
       const owned = state.animals.filter((x) => x.type === k).length;
       return shopCard({
-        kind: 'animal', id: k, artHTML: art.animal(k), title: a.name, pt: a.pt, price: a.price, belt: a.belt,
+        kind: 'animal', id: k, artHTML: art.book(k), title: a.name, pt: a.pt, price: a.price, belt: a.belt,
         owned, max: owned >= MAX_PER_ANIMAL, info: owned >= MAX_PER_ANIMAL ? 'Dein Garten ist voll davon!' : 'Wohnt in deinem Garten',
       }, bi);
     }).join('');
   } else if (shopTab === 'deco') {
     cards = Object.entries(DECOS).map(([k, d]) => shopCard({
-      kind: 'deco', id: k, artHTML: art.deco(k), title: d.name, pt: d.pt, price: d.price, belt: 0,
+      kind: 'deco', id: k, artHTML: art.book(k === 'rainbow' ? 'room-rainbow' : k), title: d.name, pt: d.pt, price: d.price, belt: 0,
       owned: 0, max: !!state.deco[k], info: state.deco[k] ? 'Steht in deinem Garten' : 'Schmückt deinen Garten',
     }, bi)).join('');
   } else if (shopTab === 'sell') {
@@ -35,7 +35,7 @@ function renderShop() {
   } else {
     const n = state.beds.length;
     cards = n < MAX_BEDS
-      ? shopCard({ kind: 'bed', id: 'bed', artHTML: `<div class="mini-bed"><div class="soil"></div></div>`, title: 'Neues Beet', pt: 'o canteiro', price: BED_PRICES[n - START_BEDS], belt: 0, owned: n, info: `Du hast ${n} von ${MAX_BEDS} Beeten` }, bi)
+      ? shopCard({ kind: 'bed', id: 'bed', artHTML: art.book('bedsoil'), title: 'Neues Beet', pt: 'o canteiro', price: BED_PRICES[n - START_BEDS], belt: 0, owned: n, info: `Du hast ${n} von ${MAX_BEDS} Beeten` }, bi)
       : `<div class="card"><h3>Alle Beete gekauft! 🎉</h3><p class="info">Mehr Deko kommt bald.</p></div>`;
   }
   const tab = (id, label) => `<button class="tab ${shopTab === id ? 'active' : ''}" data-act="tab" data-tab="${id}">${label}</button>`;
@@ -55,7 +55,7 @@ function shopCard(c, bi) {
   let btn;
   if (locked) btn = `<div class="lock-note"><span class="belt-ico">${art.beltIcon(BELTS[c.belt].color)}</span>ab ${BELTS[c.belt].de}</div>`;
   else if (c.max) btn = `<div class="lock-note">✓ ${c.kind === 'deco' ? 'gekauft' : 'voll'}</div>`;
-  else btn = `<button class="btn buy ${afford ? 'primary' : 'poor'}" data-act="buy" data-kind="${c.kind}" data-id="${c.id}">${c.price} <span class="bi">${art.star()}</span></button>`;
+  else btn = `<button class="btn buy ${afford ? 'primary' : 'poor'}" data-act="buy" data-kind="${c.kind}" data-id="${c.id}">${c.price} <span class="bi">${art.book('star')}</span></button>`;
   const ownedBadge = c.kind === 'bed' || !c.owned ? '' : `<span class="owned">${c.owned}×</span>`;
   return `<div class="card ${locked ? 'locked' : ''}">
     ${ownedBadge}

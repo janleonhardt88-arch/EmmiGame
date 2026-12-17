@@ -16,18 +16,15 @@ function renderGarden() {
   const lanes = [[], []];
   state.animals.forEach((a, i) => {
     lanes[i % 2].push(`<button class="animal" data-act="animal" data-i="${i}" aria-label="${ANIMALS[a.type].name}"
-      style="--d:${5 + i % 4}s;--delay:-${i * 1.37}s"><span class="animal-inner">${art.animal(a.type)}</span></button>`);
+      style="--d:${5 + i % 4}s;--delay:-${i * 1.37}s"><span class="animal-inner" data-kind="${a.type}">
+        ${art.book(a.type, 'rest')}${art.book(a.type + '-move', 'gesture')}${art.book(a.type + '-hello', 'hello')}
+      </span></button>`);
   });
-  const twoLanes = lanes[1].length > 0;
   const animals = lanes.map((lane) => `<div class="lane">${lane.join('')}</div>`).join('');
   $('#screen').innerHTML = `
     <div class="garden">
-      <div class="garden-top${twoLanes ? ' two-lanes' : ''}">
-        <div class="sun">${art.sun()}</div>
-        <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-        <div class="hills">${art.hills()}</div>
+      <div class="garden-top">
         ${state.deco.rainbow ? decoBtn('rainbow') : ''}
-        <div class="fence">${art.fence(twoLanes)}</div>
         ${['birdhouse', 'bench', 'balloons', 'pond'].filter((d) => state.deco[d]).map(decoBtn).join('')}
         <div class="animal-talk" hidden></div>
         <div class="animals">${state.animals.length ? animals : '<div class="hint-bubble">Im Laden warten Tiere auf dich! 🐣</div>'}</div>
@@ -37,7 +34,7 @@ function renderGarden() {
 }
 
 function decoBtn(id) {
-  return `<button class="deco d-${id}" data-act="say" data-lang="pt-PT" data-text="${DECOS[id].pt}" aria-label="${DECOS[id].name}">${art.deco(id)}</button>`;
+  return `<button class="deco d-${id}" data-act="say" data-lang="pt-PT" data-text="${DECOS[id].pt}" aria-label="${DECOS[id].name}">${art.book(id === 'rainbow' ? 'room-rainbow' : id)}</button>`;
 }
 
 function bedHTML(bed, i) {
@@ -46,10 +43,10 @@ function bedHTML(bed, i) {
   }
   const p = PLANTS[bed.plant];
   const ready = bed.water >= p.water;
-  const drops = ready ? '' : `<div class="drops">${Array.from({ length: p.water }, (_, k) => `<span class="${k < bed.water ? 'full' : ''}">${art.drop()}</span>`).join('')}</div>`;
+  const drops = ready ? '' : `<div class="drops">${Array.from({ length: p.water }, (_, k) => `<span class="${k < bed.water ? 'full' : ''}">${art.book('drop')}</span>`).join('')}</div>`;
   return `<button class="bed ${ready ? 'ready' : 'thirsty'}" data-act="bed" data-i="${i}">
     <div class="soil"></div>
-    <div class="plant">${ready ? art.plant(bed.plant) : art.sprout(bed.plant, bed.water / p.water)}</div>
+    <div class="plant">${ready ? art.book(bed.plant) : art.sprout(bed.plant, bed.water / p.water)}</div>
     ${drops}
     ${ready ? '<span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>' : ''}
     <span class="bed-label">${ready ? 'Ernten!' : 'Gießen'}</span>
@@ -69,7 +66,7 @@ function onBed(i) {
 function seedPicker(i) {
   const owned = Object.entries(state.seeds).filter(([, n]) => n > 0);
   if (!owned.length) {
-    openModal(`<div class="big-ico">${art.basket()}</div><h2>Keine Samen mehr</h2>
+    openModal(`<div class="big-ico">${art.book('basket')}</div><h2>Keine Samen mehr</h2>
       <p>Im Laden kannst du mit Sternen neue Samen kaufen.</p>
       <button class="btn primary big" data-act="goto" data-to="shop">Zum Laden</button>`);
     return;
@@ -78,7 +75,7 @@ function seedPicker(i) {
     <div class="seed-grid">${owned.map(([k, n]) => `
       <button class="seed-card" data-k="${k}">
         <span class="count">${n}×</span>
-        <div class="art">${art.plant(k)}</div>
+        <div class="art">${art.book(k)}</div>
         <b>${PLANTS[k].name}</b><small class="pt">${PLANTS[k].pt}</small>
       </button>`).join('')}</div>`);
   m.querySelectorAll('.seed-card').forEach((b) => b.addEventListener('click', () => {
@@ -99,7 +96,7 @@ function waterTask(i) {
   const p = PLANTS[state.beds[i].plant];
   numberTask({
     title: `Gieß ${p.deAkk}!`,
-    icon: art.wateringCan(),
+    icon: art.book('can'),
     task: gardenTask(currentMathLevel()),
     onFinish: ({ correct, tries }) => {
       state.beds[i].water++;
@@ -158,11 +155,11 @@ function harvest(i) {
   sfx.harvest();
   renderGarden();
   openModal(`
-    <div class="harvest-art">${art.plant(k)}</div>
+    <div class="harvest-art">${art.book(k)}</div>
     <h2>Du hast ${p.deIndef} geerntet!</h2>
     ${wordRows(p)}
     <p class="note">🧺 Liegt jetzt auch im Erntekorb – im Hofladen kannst du sie verkaufen.</p>
-    <button class="btn primary big" data-act="collect" data-n="${p.reward}">+${p.reward} <span class="bi">${art.star()}</span> einsammeln</button>`, { closable: false, cls: 'celebrate' });
+    <button class="btn primary big" data-act="collect" data-n="${p.reward}">+${p.reward} <span class="bi">${art.book('star')}</span> einsammeln</button>`, { closable: false, cls: 'celebrate' });
   setTimeout(() => { speak(p.pt, 'pt-PT'); speak(p.en, 'en-GB', { queue: true }); }, 500);
 }
 
@@ -184,7 +181,7 @@ function onAnimal(el, lang = animalLang) {
   panel.hidden = false;
   panel.innerHTML = `
     <button class="repeat-word" data-act="animal-repeat" aria-label="Noch einmal hören: ${info[lang]}">
-      ${art.iconSpeaker()}<span lang="${animalLangs[lang]}">${info[lang]}</span>
+      ${art.book('sound')}<span lang="${animalLangs[lang]}">${info[lang]}</span>
     </button>
     ${Object.keys(animalLangs).map((key) => `<button data-act="animal-lang" data-key="${key}" aria-pressed="${lang === key}">${key.toUpperCase()}</button>`).join('')}`;
   speak(info[lang], animalLangs[lang]);

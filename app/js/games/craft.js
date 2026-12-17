@@ -116,11 +116,11 @@ function render() {
           <p>Was möchtest du heute basteln?</p>
           <div class="craft-choice">
             <button class="ctile" data-act="craft-start"><span>📿</span><b>Perlen-Armband</b><small>Finde die nächste Perle im Muster</small></button>
-            <button class="ctile" data-act="craft-beads"><span>🎨</span><b>Bügelperlen-Bild</b><small>Steck die andere Hälfte wie im Spiegel</small></button>
-            <button class="ctile" data-act="craft-origami"><span>🦢</span><b>Origami falten</b><small>Bring die Faltschritte in die richtige Reihenfolge</small></button>
+            <button class="ctile" data-act="craft-beads"><span>${art.book('paint')}</span><b>Bügelperlen-Bild</b><small>Steck die andere Hälfte wie im Spiegel</small></button>
+            <button class="ctile" data-act="craft-origami"><span>${art.book('origami')}</span><b>Origami falten</b><small>Bring die Faltschritte in die richtige Reihenfolge</small></button>
           </div>
           <div class="jewel-box">
-            <div class="jb-head"><span class="jb-ico">${art.box()}</span> Meine Bastelwerke</div>
+            <div class="jb-head"><span class="jb-ico">${art.book('chest')}</span> Meine Bastelwerke</div>
             <div class="jb-list">${works.length ? works.join('') : '<p class="note">Noch leer – bastel dein erstes Werk!</p>'}</div>
           </div>
         </div>

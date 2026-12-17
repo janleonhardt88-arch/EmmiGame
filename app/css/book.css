@@ -211,3 +211,38 @@ button:focus-visible, input:focus-visible { outline: 4px solid #49346b; outline-
   .animal-inner .gesture { display: none; }
   .animal-inner .rest { animation: none; }
 }
+
+/* Kleine Gegenstände und große, gut unterscheidbare Antwortfelder */
+.choice:not(.right,.wrong), .qopt:not(.right,.wrong), .opt:not(.right,.wrong), .mode-btn, .cat-btn {
+  background: var(--paper); border: 2px solid #d5a064; box-shadow: var(--edge);
+}
+.choice.right { background: #267466; }
+.choice.wrong { color: #962744; }
+.stand {
+  background: repeating-linear-gradient(86deg, #5c32182b 1px, transparent 3px 8px), linear-gradient(90deg, #a65932, #d49558 48%, #9f5931);
+  border: 3px solid #7e4528; box-shadow: inset 0 5px 1px #67351945, 0 5px 3px #50281547;
+}
+.airport .wmap { border-color: #ffdf97; box-shadow: 0 0 0 2px #a66532; }
+.harbor-tiles .htile span { height: 32px; width: 32px; }
+.harbor-emmi { left: 60%; bottom: 36%; width: 19%; height: 26%; animation: bob 3s ease-in-out infinite; }
+.cabin-shop { padding: 8px; background: #fff4dbee; border-radius: 20px; }
+.cshop.poor, .furn-card.poor { opacity: 1; background: #f3eadc; }
+.cshop.poor img, .furn-card.poor .fc-art { opacity: .65; }
+.game-card, .modal, .shop, .furn-list, .w-grid { scrollbar-color: #cc9858 #fff1d6; scrollbar-width: thin; }
+@media (min-width: 700px) {
+  .stage .game-card { width: min(67vw, 780px); max-width: none; }
+  .stage .cat-grid { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 9px; }
+  .cat-btn { padding: 6px 3px; font-size: 15px; line-height: 1.15; justify-content: center; }
+  .cat-ico { width: 44px; height: 44px; }
+}
+@media (max-height: 700px) {
+  .welcome-cover { margin-bottom: 8px; }
+  .welcome-cover .avatar-mid { height: 15vh; }
+  .welcome .big-input { padding-block: 4px; }
+  .welcome .chips { gap: 4px; }
+  .welcome .chip { font-size: 15px; padding: 7px 10px; }
+  .cat-ico { width: 35px; height: 35px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .harbor-emmi, .harbor-ship, .house-big.grow img, .furn.hop img { animation: none; }
+}

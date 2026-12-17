@@ -132,7 +132,7 @@ function finish({ first, total }) {
   api.roundResult({
     stars: first + 1,
     title: `Toller Waldspaziergang, ${esc(state.name)}!`,
-    picture: `<div class="big-ico">${art.emoji('🌲')}</div>`,
+    picture: `<div class="big-ico">${art.book('place-forest')}</div>`,
     details: `<p class="big"><b>${first}</b> von ${total} beim ersten Versuch.</p>
     <div class="result-row"><span>Gesammeltes Holz</span><b>+${gotWood} 🪵</b></div>
     ${finds ? `<div class="result-row"><span>Gefunden</span><b>${finds}</b></div>` : ''}`,

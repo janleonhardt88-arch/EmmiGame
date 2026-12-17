@@ -36,7 +36,7 @@ function render() {
           <h1>Ballettstudio</h1>
           <p>Was möchtest du heute üben?</p>
           <div class="mode-grid">
-            <button class="mode-btn" data-act="ballet-dance"><span class="mi">🩰</span><b>Tanz merken</b><small>Schau zu und tanz nach!</small></button>
+            <button class="mode-btn" data-act="ballet-dance"><span class="mi mi-svg">${art.book('slippers')}</span><b>Tanz merken</b><small>Schau zu und tanz nach!</small></button>
             <button class="mode-btn" data-act="ballet-clock"><span class="mi mi-svg">${art.clock(3, 0)}</span><b>Uhr-Ballett</b><small>Wie spät ist es?</small></button>
           </div>
           ${state.danceBest ? `<p class="best">Längster Tanz: ${state.danceBest} Schritte</p>` : ''}

@@ -173,23 +173,23 @@ export const CATEGORIES = {
     words: [...NUMBERS, ...MORE_NUMBERS].map(([de, en, pt], i) => ({ id: 'n-' + (i + 1), de, en, pt, art: () => art.numberCard(i + 1) })),
   },
   animals: {
-    de: 'Tiere', icon: () => art.thing('cat'),
+    de: 'Tiere', icon: () => art.book('bunny'),
     words: [
-      ...Object.entries(ANIMALS).map(([id, a]) => ({ id: 'a-' + id, de: a.de, en: a.en, pt: a.pt, art: () => art.animal(id) })),
+      ...Object.entries(ANIMALS).map(([id, a]) => ({ id: 'a-' + id, de: a.de, en: a.en, pt: a.pt, art: () => art.book(id) })),
       ...EXTRA_ANIMALS.map(([id, de, en, pt]) => ({ id: 'a-' + id, de, en, pt, art: () => art.thing(id) })),
       ...emojiWords('a', FARM),
     ],
   },
   food: {
-    de: 'Obst & Gemüse', icon: () => art.thing('apple'),
+    de: 'Obst & Gemüse', icon: () => art.book('strawberry'),
     words: [
-      ...Object.entries(PLANTS).filter(([id]) => id !== 'sunflower').map(([id, p]) => ({ id: 'f-' + id, de: p.de, en: p.en, pt: p.pt, art: () => art.plant(id) })),
+      ...Object.entries(PLANTS).filter(([id]) => id !== 'sunflower').map(([id, p]) => ({ id: 'f-' + id, de: p.de, en: p.en, pt: p.pt, art: () => art.book(id) })),
       ...FOOD.map(([id, de, en, pt]) => ({ id: 'f-' + id, de, en, pt, art: () => art.thing(id) })),
       ...emojiWords('f', FRUIT),
     ],
   },
   nature: {
-    de: 'Rund ums Haus', icon: () => art.thing('house'),
+    de: 'Rund ums Haus', icon: () => art.book('build-5'),
     words: NATURE.map(([id, de, en, pt]) => ({ id: 'w-' + id, de, en, pt, art: () => art.thing(id) })),
   },
   ...Object.fromEntries(Object.entries(EMOJI_CATS).map(([key, [de, ico, list]]) => [key, { de, icon: () => art.emoji(ico), words: emojiWords(key, list) }])),

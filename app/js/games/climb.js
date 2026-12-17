@@ -114,7 +114,7 @@ function renderRound() {
       <div class="climb-round">
         <div class="route">
           <div class="climb-wall">${wallDecor()}</div>
-          <div class="bell" id="bell">${art.bell()}</div>
+          <div class="bell" id="bell">${art.book('bell')}</div>
           ${holds}
           <div class="climber" id="climber" style="left:${pos.x}%;bottom:${pos.y}%">${art.avatar(api.hairColor(), '#fff', { outfit: 'casual' })}</div>
         </div>
@@ -178,7 +178,7 @@ function top() {
     api.roundResult({
       stars: first + 2,
       title: `Ganz oben, ${esc(state.name)}! 🧗‍♀️`,
-      picture: `<div class="big-ico">${art.bell()}</div>`,
+      picture: `<div class="big-ico">${art.book('bell')}</div>`,
       fanfare: false,
       details: `<p class="big"><b>${first}</b> von ${HOLDS} Griffen beim ersten Versuch.</p>`,
       actions: `<button class="btn big" data-act="close">Fertig</button>

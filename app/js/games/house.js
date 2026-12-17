@@ -18,8 +18,10 @@ const house = () => {
   return h;
 };
 const done = () => house().stage >= HOUSE_STAGES.length;
-// Emojis stehen unten bündig, damit Möbel auf dem Boden stehen statt zu schweben
-const furnArt = (f) => (f.svg ? art[f.svg]() : art.emoji(f.ico, 86, f.zone === 'floor' ? 52 : 50));
+function furnArt(k) {
+  const f = FURNITURE[k];
+  return f.svg ? art[f.svg]() : art.book(k === 'star' ? 'star' : 'room-' + k);
+}
 // Eigene Position/Größe aus dem Einrichten-Modus hat Vorrang vor dem Vorschlag in house-data.js
 const place = (k) => { const f = FURNITURE[k]; const p = house().pos[k] || {}; return { x: p.x ?? f.x, y: p.y ?? f.y, b: p.b ?? f.b, s: f.s * (p.k || 1), flip: !!p.flip }; };
 function furnStyle(f, k) {
@@ -61,7 +63,7 @@ function render() {
       <div class="map-sky"></div>
       ${woodBar()}
       <div class="stage-start">
-        <div class="house-big" id="house-big">${art.homeStage(h.stage)}</div>
+        <div class="house-big" id="house-big">${art.book('build-' + h.stage)}</div>
         <div class="game-card">${card}</div>
       </div>
     </div>`;
@@ -104,7 +106,7 @@ function renderInside() {
       <button class="btn primary" data-act="house-edit">✏️ Einrichten</button>
       <div class="furn-list">${shop.length ? shop.map(([k, f]) => `
         <button class="furn-card ${canPay(f.wood, f.stars) ? '' : 'poor'}" data-act="house-buy" data-k="${k}">
-          <span class="fc-art">${furnArt(f)}</span><b>${esc(f.de.replace(/^(der|die|das) /, ''))}</b><small>${price(f.wood, f.stars)}</small>
+          <span class="fc-art">${furnArt(k)}</span><b>${esc(f.de.replace(/^(der|die|das) /, ''))}</b><small>${price(f.wood, f.stars)}</small>
         </button>`).join('') : '<p class="note">Alles gekauft – wie schön! 🌟</p>'}
       </div>`;
   } else {
@@ -116,7 +118,7 @@ function renderInside() {
     let list = '';
     if (panel === 'wall') list = Object.entries(WALLS).map(([id, w]) => `<button class="swatch-card ${h.wall === id || (!h.wall && id === 'pink') ? 'sel' : ''}" data-act="house-wall" data-id="${id}"><span style="background:${w.css}"></span><b>${esc(w.de)}</b></button>`).join('');
     else if (panel === 'floor') list = Object.entries(FLOORS).map(([id, w]) => `<button class="swatch-card ${h.floor === id || (!h.floor && id === 'wood') ? 'sel' : ''}" data-act="house-floor" data-id="${id}"><span style="background:${w.css}"></span><b>${esc(w.de)}</b></button>`).join('');
-    else list = stored.length ? stored.map((k) => `<button class="furn-card" data-act="house-unstore" data-k="${k}"><span class="fc-art">${furnArt(FURNITURE[k])}</span><b>${esc(FURNITURE[k].de.replace(/^(der|die|das) /, ''))}</b><small>aufstellen</small></button>`).join('') : '<p class="note">Die Kiste ist leer. Wenn du ein Möbelstück wegräumst, landet es hier.</p>';
+    else list = stored.length ? stored.map((k) => `<button class="furn-card" data-act="house-unstore" data-k="${k}"><span class="fc-art">${furnArt(k)}</span><b>${esc(FURNITURE[k].de.replace(/^(der|die|das) /, ''))}</b><small>aufstellen</small></button>`).join('') : '<p class="note">Die Kiste ist leer. Wenn du ein Möbelstück wegräumst, landet es hier.</p>';
     bar = `<button class="btn primary" data-act="house-edit-done">✓ Fertig</button>
       <div class="edit-panel">${tabs}<div class="furn-list">${list}</div></div>`;
   }
@@ -133,7 +135,7 @@ function renderInside() {
       <div class="room-wrap"><div class="room" id="room">
         <div class="room-wall" style="background:${wall.css}"><div class="room-window"></div></div>
         <div class="room-floor" style="background:${floor.css}"></div>
-        ${shown.map((k) => { const f = FURNITURE[k]; return `<button class="furn z-${f.zone} ${sel === k ? 'sel' : ''}" ${edit ? '' : 'data-act="house-say"'} data-k="${k}" style="${furnStyle(f, k)}">${furnArt(f)}<span class="bubble"></span></button>`; }).join('')}
+        ${shown.map((k) => { const f = FURNITURE[k]; return `<button aria-label="${esc(f.de)}" class="furn z-${f.zone} ${sel === k ? 'sel' : ''}" ${edit ? '' : 'data-act="house-say"'} data-k="${k}" style="${furnStyle(f, k)}">${furnArt(k)}<span class="bubble"></span></button>`; }).join('')}
         ${tools}
         ${owned.length ? '' : '<div class="room-empty">Noch leer! Kauf unten deine ersten Möbel.</div>'}
       </div></div>
